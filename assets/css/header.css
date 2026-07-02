@@ -51,6 +51,39 @@
   opacity: 0.8;
 }
 
+/* Burger menu: hidden on desktop/tablet, shown only at <=576px (see responsive.css).
+   .head-top-links is a transparent wrapper so the desktop top-bar layout is
+   byte-identical to the previous flat <a> row. */
+.head-top-burger {
+  display: none;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  margin: 0 8px 0 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+.head-top-burger span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 1px;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.head-top-links {
+  display: contents;
+}
+
 .head-main {
   padding: 15px 0;
 }

@@ -23,6 +23,17 @@ const headerMount = document.getElementById('header-top-mount');
 if (headerMount) {
   const isProduct = document.body.classList.contains('product-page');
   headerMount.innerHTML = getHeaderTopHtml(isProduct);
+
+  // Burger menu toggle for the top-bar links (only visible at <=576px via
+  // responsive.css). Runs after innerHTML so the button exists in the DOM.
+  const burger = headerMount.querySelector('.head-top-burger');
+  const headTop = headerMount.querySelector('.head-top');
+  if (burger && headTop) {
+    burger.addEventListener('click', () => {
+      const open = headTop.classList.toggle('head-top-open');
+      burger.setAttribute('aria-expanded', String(open));
+    });
+  }
 }
 
 // Home category grid (index.html only).

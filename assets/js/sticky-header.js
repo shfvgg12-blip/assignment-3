@@ -28,6 +28,12 @@ function updateHeader() {
 
   if (headTop) {
     headTop.classList.toggle("head-top-hidden", isCompact);
+    // Close the burger panel when the bar collapses on scroll.
+    if (isCompact) {
+      headTop.classList.remove("head-top-open");
+      const burger = headTop.querySelector(".head-top-burger");
+      if (burger) burger.setAttribute("aria-expanded", "false");
+    }
   }
 
   if (header) {

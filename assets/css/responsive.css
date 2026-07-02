@@ -253,10 +253,11 @@
     float: left;
   }
 
-  .product-info-filter-sort {
+  /*.product-info-filter-sort {
     flex-wrap: wrap;
     gap: 8px;
-  }
+    height: auto;
+  }*/
 
   /* ── Seller info ── */
   .seller-container {
@@ -267,6 +268,10 @@
   .load-more-button {
     width: 100%;
     max-width: 389px;
+  }
+
+  .breadcrumb-list::-webkit-scrollbar {
+    display: none;
   }
 }
 
@@ -389,7 +394,7 @@
     scrollbar-width: none;
   }
 
-  .hot-keywords-container::-webkit-scrollbar {
+  .hot-keywords-container {
     display: none;
   }
 
@@ -602,7 +607,7 @@
   .thumb-slider {
     width: 100%;
     max-width: 100%;
-    overflow-x: auto;
+    /*overflow-x: auto;*/
   }
 
   .thumb-slider-inner {
@@ -619,7 +624,7 @@
     display: flex;
     gap: 6px;
     max-width: 100%;
-    overflow-x: auto;
+    overflow: hidden;
   }
 
   /* Product title */
@@ -632,6 +637,7 @@
   .product-page .product-cart-concern {
     width: 100%;
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
   }
 
@@ -680,10 +686,10 @@
     float: left;
   }
 
-  .product-info-filter-sort {
+  /*.product-info-filter-sort {
     flex-wrap: wrap;
     gap: 8px;
-  }
+  }*/
 
   /* ── QNA ── */
   .product-block-qna {
@@ -746,7 +752,7 @@
   }
 
   /* ── Breadcrumb ── */
-  .breadcrumb-list {
+  .breadcrumb-list::-webkit-scrollbar {
     width: 100%;
     max-width: 100%;
     box-sizing: border-box;
@@ -828,6 +834,66 @@
   /* Header */
   .head-main {
     gap: 8px;
+  }
+
+  /* Top-bar links contract into a burger menu at <=576px.
+     Overrides the <=991 wrap behaviour: collapse to a single 25px line,
+     hide the link row, show the burger button. */
+  .head-top {
+    flex-wrap: nowrap;
+    height: 25px;
+    max-height: 25px;
+    overflow: hidden;
+    justify-content: flex-end;
+    align-items: center;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .head-top-links {
+    display: none;
+  }
+
+  .head-top-burger {
+    display: inline-flex;
+  }
+
+  /* Open state: drop the links down as a vertical panel. */
+  .head-top.head-top-open {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding-top: 2px;
+    padding-bottom: 6px;
+  }
+
+  .head-top.head-top-open .head-top-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    width: 100%;
+    padding: 4px 12px 0;
+  }
+
+  .head-top.head-top-open .head-top-links a {
+    line-height: 28px;
+    padding: 0;
+  }
+
+  /* Burger -> X when open. */
+  .head-top.head-top-open .head-top-burger span:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .head-top.head-top-open .head-top-burger span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .head-top.head-top-open .head-top-burger span:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
   }
 
   .logo-img {
@@ -975,9 +1041,13 @@
   }
 
   /* Breadcrumb */
-  .breadcrumb-list {
+  /*.breadcrumb-list {
     height: auto;
     padding: 8px 12px;
+  }
+  */
+  .breadcrumb-list {
+    display: none;
   }
 
   /* ── Auth modal: fluidize the fixed 444×445px container + 396/372px forms ── */

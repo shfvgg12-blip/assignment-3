@@ -21,12 +21,19 @@ export function getHeaderTopHtml(product) {
   // Built at the product page's 6-space base indent.
   var html =
 '      <div class="d-flex justify-content-end align-items-end head-top m-auto">\n' +
-'        <a href="/">SAVE MORE ON APP</a>\n' +
-'        <a href="/">SELL ON DARAZ</a>\n' +
-'        <a href="/">HELP &amp; SUPPORT</a>\n' +
-'        <a href="/" class="auth-trigger">LOGIN</a>\n' +
-'        <a href="/" class="signup-trigger">SIGN UP</a>\n' +
-'        <a href="/" lang="ur" dir="rtl">زبان تبدیل کریں</a>\n' +
+'        <button class="head-top-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="head-top-links">\n' +
+'          <span></span>\n' +
+'          <span></span>\n' +
+'          <span></span>\n' +
+'        </button>\n' +
+'        <div class="head-top-links" id="head-top-links">\n' +
+'          <a href="/">SAVE MORE ON APP</a>\n' +
+'          <a href="/">SELL ON DARAZ</a>\n' +
+'          <a href="/">HELP &amp; SUPPORT</a>\n' +
+'          <a href="/" class="auth-trigger">LOGIN</a>\n' +
+'          <a href="/" class="signup-trigger">SIGN UP</a>\n' +
+'          <a href="/" lang="ur" dir="rtl">زبان تبدیل کریں</a>\n' +
+'        </div>\n' +
 '      </div>\n' +
 '      <div class="d-flex align-items-end ' + headMainClass + ' m-auto">\n' +
 '        <a href="/" class="nav-logo">\n' +
