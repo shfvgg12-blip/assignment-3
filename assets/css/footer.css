@@ -185,8 +185,9 @@ body {
 
 .footer-venture-list {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   margin-top: 0;
+  row-gap: 10px;
 }
 
 .footer-country {
@@ -481,7 +482,7 @@ body {
 
 .footer-fourth .footer-venture-list {
   display: flex;
-  white-space: nowrap;
+  /*white-space: nowrap;*/
 }
 
 .footer-fourth .footer-venture-list .footer-country {
