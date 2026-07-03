@@ -1135,22 +1135,27 @@
 
 .gallery-slider {
   position: relative;
-  padding: 0 24px;
+}
+
+.thumb-slider-inner {
+  position: relative;
 }
 
 .thumb-slider-list {
   margin: 0;
-  padding: 0;
+  padding: 0 24px;
   display: block;
   position: relative;
   overflow: hidden;
 }
 
 .thumb-slider-track {
-  display: block;
+  display: flex;
   position: relative;
+  overflow: hidden;
   top: 0;
   left: 0;
+  white-space: nowrap;
 }
 
 .thumb-slider-slide {

@@ -129,7 +129,6 @@
   .gallery-slider {
     max-width: 100%;
     overflow: hidden;
-    padding: 0 12px;
   }
 
   /* Zoom pane hidden below desktop */
@@ -141,18 +140,23 @@
 
   .thumb-slider-outer,
   .thumb-slider,
-  .thumb-slider-inner,
+  .thumb-slider-inner {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
   .thumb-slider-list {
     width: 100%;
     max-width: 100%;
     overflow: hidden;
+    box-sizing: border-box;
   }
 
   .thumb-slider-track {
     display: flex;
     gap: 6px;
     max-width: 100%;
-    overflow-x: auto;
   }
 
   /* ── PDP title / buttons / SKU ── */
@@ -365,7 +369,7 @@
 
   .head-search {
     flex: 1;
-    min-width: 0;
+    min-width: 30px;
   }
 
   .head-search form {
@@ -376,7 +380,7 @@
   .head-search input[type="search"],
   .head-search input[type="search"]:focus {
     width: 100%;
-    min-width: 0;
+    /*min-width: 300px;*/
   }
 
   .logo-img {
@@ -435,6 +439,7 @@
   /* ── Flash Sale ── */
   .flash-sale-section .card-flash-content {
     overflow-x: auto;
+    height: auto;
   }
 
   .card-flash-content-header {
@@ -592,7 +597,6 @@
   .gallery-slider {
     max-width: 100%;
     overflow: hidden;
-    padding: 0 12px;
   }
 
   /* Zoom pane hidden below desktop */
@@ -618,6 +622,7 @@
   .thumb-slider-list {
     max-width: 100%;
     overflow: hidden;
+    box-sizing: border-box;
   }
 
   .thumb-slider-track {
@@ -834,6 +839,10 @@
   /* Header */
   .head-main {
     gap: 8px;
+  }
+
+  .head-search {
+    min-width: 200px;
   }
 
   /* Top-bar links contract into a burger menu at <=576px.
