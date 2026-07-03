@@ -9,7 +9,8 @@ let switchTimeout = null;
 let pendingContent = null;
 
 function openModal() {
-  const sbWidth = authScrollContainer.offsetWidth - authScrollContainer.clientWidth;
+  const sbWidth =
+    authScrollContainer.offsetWidth - authScrollContainer.clientWidth;
   authScrollContainer.classList.add("overflow-y-hidden");
   const msgBtn = document.querySelector(".messages-button-container");
   if (msgBtn) msgBtn.style.right = `calc(65px - ${sbWidth}px)`;
@@ -120,6 +121,20 @@ document.querySelectorAll(".switch-to-login").forEach((el) => {
     e.preventDefault();
     showLogin();
   });
+});
+
+const loginPassIcon = document.querySelector(".login-password-icon");
+let clicked = false;
+loginPassIcon.addEventListener("click", () => {
+  if (clicked) {
+    loginPassIcon.innerHTML =
+      '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 36 36" width="100%" height="100%" style="display: block"><path d="M32.711 11c-3.166 4.841-8.573 8.03-14.71 8.03-6.139 0-11.546-3.189-14.712-8.03M9.79 17.5l-3 5m8.5-3-1 5.5m12.5-7.5 3 5m-8.5-3 1 5.5"></path></svg>';
+    clicked = false;
+  } else {
+    loginPassIcon.innerHTML =
+      '<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 36 36" fill="none" style="display: block;"><circle cx="18" cy="17.5" r="4" stroke="#858b9c" stroke-width="3"/><path d="M3.284 18.47a1.77 1.77 0 0 1 0-1.94c3.167-4.84 8.573-8.03 14.711-8.03s11.545 3.19 14.711 8.03a1.77 1.77 0 0 1 0 1.94c-3.166 4.84-8.573 8.03-14.71 8.03-6.139 0-11.545-3.19-14.712-8.03" stroke="#555" stroke-width="3"/></svg>';
+    clicked = true;
+  }
 });
 
 document.querySelectorAll(".login-tab").forEach((tab) => {
