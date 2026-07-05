@@ -1,0 +1,782 @@
+{
+  "hotKeywords": ["watch for boys", "makeup", "kashmiri bangles", "bags for girls", "airpods"],
+  "heroSlides": [
+    { "src": "39cc303b-41ad-4cb7-ac23-9d8ce76b9c8c_PK-1976-688.jpg", "alt": "Tech Tuesday" },
+    { "src": "cff38faf-af9a-450e-a29c-35f824d279ba_PK-1976-688.jpg", "alt": "Hot Deal 4.4" },
+    { "src": "ce239e0d-6444-4f63-be6d-548f40afded9_PK-1976-688.jpg", "alt": "Flash Sale" },
+    { "src": "6c15c569-a023-4554-a07a-6e48d251eb6d_PK-1976-688.jpg", "alt": "Sale Banner" },
+    { "src": "73d433aa-f0c8-49f6-bb3e-5ed5d9f1aaeb_PK-1976-688.jpg", "alt": "Sale Banner" },
+    { "src": "8c2b123f-d24e-44d0-8604-297b686a1526_PK-1976-688.jpg", "alt": "Sale Banner" },
+    { "src": "07c76b0c-c48a-4a83-ad38-09feced8b7b1_PK-1976-688.jpg", "alt": "Sale Banner" },
+    { "src": "9982ee88-54cf-4e98-aaf0-b48516e573e5_PK-1976-688.jpg", "alt": "Sale Banner" },
+    { "src": "535dd818-e979-4b11-82e2-42e0f220e18f_PK-1976-688.jpg", "alt": "Sale Banner" },
+    { "src": "6cd12443-88f0-437e-aeab-771aba83bdb1_PK-1976-688.jpg", "alt": "Sale Banner" },
+    { "src": "3f4723db-7f0b-468e-9ae5-5f2107ab896c_PK-1976-688.jpg", "alt": "Sale Banner" },
+    { "src": "9f2509d8-af12-4a79-ac8c-e31a4515f44c_PK-1976-688.jpg", "alt": "Sale Banner" },
+    { "src": "557cbe5f-9f30-40e5-af39-d490242bbdc4_PK-1976-688.jpg", "alt": "Sale Banner" },
+    { "src": "6d797d8b-7619-4c66-b2ad-0f3f8a5926d1_PK-1976-688.jpg", "alt": "Sale Banner" },
+    { "src": "947cfc0e-a6ec-4c42-b0e9-5ca7b9be607c_PK-1976-688.jpg", "alt": "Sale Banner" }
+  ],
+  "heroSidebar": {
+    "logo": "https://img.lazcdn.com/us/domino/1ee015d6a5c62fd0339c88c657c1c183.jpg_120x120q80.jpg",
+    "logoAlt": "Daraz",
+    "title": "TRY DARAZ APP",
+    "starIcon": "https://img.lazcdn.com/g/tps/imgextra/i4/O1CN01cAMOjU1zqQJZU8EbT_!!6000000006765-2-tps-19-18.png_80x80q80.png",
+    "starAlt": "Star",
+    "ratedText": "4.8 Rated",
+    "enjoyTips": "Download the App now",
+    "features": [
+      {
+        "icon": "https://img.lazcdn.com/g/tps/imgextra/i2/O1CN01n3PMa828kJZVuCbPp_!!6000000007970-2-tps-72-72.png_150x150q80.png",
+        "alt": "Free Shipping",
+        "text": "Free Shipping"
+      },
+      {
+        "icon": "https://img.lazcdn.com/g/tps/imgextra/i3/O1CN01J03SMW1lebTE7xkaN_!!6000000004844-2-tps-72-72.png_150x150q80.png",
+        "alt": "Vouchers",
+        "text": "Exclusive Vouchers"
+      }
+    ],
+    "qrCode": "https://img.drz.lazcdn.com/g/tps/imgextra/i2/O1CN01jHjmpl1pxcRVgFrYS_!!6000000005427-0-tps-150-150.jpg_360x360q80.jpg",
+    "qrAlt": "QR Code",
+    "downloadTips": "Download the App Now!"
+  },
+  "saleBanner": {
+    "src": "https://img.lazcdn.com/us/domino/ac9dc866-3c9c-4e52-a789-681835ae7ebb_PK-1188-140.gif",
+    "alt": "Summer Sale"
+  },
+  "header": {
+    "logo": "https://lzd-img-global.slatic.net/us/domino/3b870cb043c7f8a9741cbf66329e294e.png",
+    "logoAlt": "Daraz.pk",
+    "navLinks": [
+      { "text": "SAVE MORE ON APP", "href": "/" },
+      { "text": "SELL ON DARAZ", "href": "/" },
+      { "text": "HELP & SUPPORT", "href": "/" },
+      { "text": "LOGIN", "href": "/", "class": "auth-trigger" },
+      { "text": "SIGN UP", "href": "/", "class": "signup-trigger" },
+      { "text": "زبان تبدیل کریں", "href": "/", "lang": "ur", "dir": "rtl" }
+    ]
+  },
+  "footer": {
+    "sections": [
+      {
+        "title": "Customer Care",
+        "links": [
+          { "text": "Help Center", "href": "/" },
+          { "text": "How to Buy", "href": "/" },
+          { "text": "Corporate &amp; Bulk Purchasing", "href": "/" },
+          { "text": "Returns &amp; Refunds", "href": "/" },
+          { "text": "Daraz Shop", "href": "/" },
+          { "text": "Contact Us", "href": "/" },
+          { "text": "Purchase Protection", "href": "/" },
+          { "text": "Daraz Pick up Points", "href": "/" }
+        ]
+      },
+      {
+        "title": "Daraz",
+        "links": [
+          { "text": "About Us", "href": "/" },
+          { "text": "Digital Payments", "href": "/" },
+          { "text": "Daraz Donates", "href": "/" },
+          { "text": "Daraz Blog", "href": "/" },
+          { "text": "Terms &amp; Conditions", "href": "/" },
+          { "text": "Privacy Policy", "href": "/" },
+          { "text": "NTN Number : 4012118-6", "href": null },
+          { "text": "STRN Number : 1700401211818", "href": null },
+          { "text": "Online Shopping App", "href": "/" },
+          { "text": "Online Grocery Shopping", "href": "/" },
+          { "text": "Daraz Exclusive", "href": "/" },
+          { "text": "Daraz University", "href": "/" },
+          { "text": "Sell on Daraz", "href": "/" },
+          { "text": "Join Daraz Affiliate Program", "href": "/" }
+        ]
+      }
+    ],
+    "appDownload": {
+      "icon": "https://img.lazcdn.com/us/domino/e07f9602-da7e-4d31-9c4f-df69a2e95325_PK-60-60.png",
+      "iconAlt": "Download App",
+      "title": "Happy Shopping",
+      "subtitle": "Download App",
+      "stores": [
+        {
+          "src": "https://img.lazcdn.com/us/domino/2db6633b-c83c-48b7-9f7d-1262ee87cc80_PK-126-42.png",
+          "alt": "Apple App Download",
+          "href": "/"
+        },
+        {
+          "src": "https://img.lazcdn.com/us/domino/4812f06f-072d-45be-a930-640edf4caeee_PK-126-42.png",
+          "alt": "Android App Download",
+          "href": "/"
+        },
+        {
+          "src": "https://img.lazcdn.com/us/domino/7d216fe8-1bac-4ac9-81d3-072a9fbf32fc_PK-126-42.png",
+          "alt": "Huawei App Download",
+          "href": "/"
+        }
+      ]
+    },
+    "paymentMethods": [
+      { "src": "https://img.lazcdn.com/us/domino/ee9913f8-8258-4382-b97e-e2047ce93012_PK-139-84.png", "alt": "cod" },
+      { "src": "https://img.lazcdn.com/us/domino/78355368-8518-4b88-9f8e-e5751ee0863a_PK-140-84.png", "alt": "visa" },
+      { "src": "https://img.lazcdn.com/us/domino/5ba8a652-1445-45cb-a2a5-ed6043004243_PK-63-48.png", "alt": "ms" },
+      { "src": "https://img.lazcdn.com/us/domino/dd8e0447-8052-44f3-8ab2-b24c56a2491f_PK-139-84.png", "alt": "easy-pay" },
+      { "src": "https://img.lazcdn.com/us/domino/e5c3cd93-b796-410f-9bfd-fbfdaa055149_PK-144-84.png", "alt": "daraz-wallet" },
+      { "src": "https://img.lazcdn.com/us/domino/56915ba8-b2c0-4caf-b3a1-7e0f3d2d45cf_PK-139-84.png", "alt": "jazz-cash" },
+      { "src": "https://img.lazcdn.com/us/domino/75489476-3c86-44ed-bf81-8b0579d56e1c_PK-139-84.png", "alt": "union-pay-mm" },
+      { "src": "https://img.lazcdn.com/us/domino/6668ff96-bf9a-40bd-8ce4-f7f7c0bee385_PK-144-84.png", "alt": "hbl" },
+      { "src": "https://img.lazcdn.com/us/domino/7237a412-04cc-4571-a200-44f6f847a9da_PK-144-84.png", "alt": "easy-monthly-installments" }
+    ],
+    "verifiedBy": {
+      "src": "https://img.drz.lazcdn.com/g/tps/imgextra/i4/O1CN01ZaMORP1I3qlBom0V2_!!6000000000838-2-tps-73-41.png",
+      "alt": "Daraz"
+    },
+    "seoContent": true,
+    "topCategories": {
+      "MOBILE PHONES IN PAKISTAN": ["Apple iPhones", "Honor Mobiles", "Huawei Mobiles", "Tecno Mobiles", "Redmi Mobiles", "Xiaomi Mi&nbsp;Mobiles", "Nokia Mobiles", "OnePlus Mobiles", "Oppo&nbsp;Mobile Phones", "Realme Mobiles", "Samsung Mobile Phones", "Vivo Mobile Phones", "Mobile Accessories", "Smart Watches"],
+      "LATEST LAPTOPS": ["Dell Laptops", "HP Laptops", "Lenovo Laptops", "Mouse", "Gaming Graphic Cards", "lenovo ideapad 3", "Macbook Pro 13", "Hp Probook 650 G2"],
+      "LED TV": ["Changhong Led Tv", "LG Led Tv", "Samsung Led Tv", "Sony Led Tv", "TCL LED TVs"],
+      "HOME APPLIANCES": ["Microwave oven", "Geyser", "Heater", "Refrigerators", "Deep Freezers", "Generators", "Water Dispensers", "Fans", "Room Cooler", "Table Fans", "Wall Fans", "Exhaust Fans", "Pedestal Fans", "Window Ac", "Solar Panel", "Washing Machine"],
+      "DSLR CAMERAS": ["Camera Tripods", "Drones", "IP &amp; CCTV Cameras", "Nikon D7000", "Nikon D5600", "Canon 200D", "Canon 1200D", "Fujifilm Instax Mini 11", "Canon M50"],
+      "HEALTH &amp; BEAUTY": ["sunisa foundation", "Biofad", "janssen facial kit", "Glutathione Injection", "Glutathione Cream", "Sauvage", "Glutathione Tablets", "Glutathione Soap", "Infrared Thermometers", "N95 Mask"],
+      "TRENDING": ["Online Bills", "Core I5 Laptop", "Gtx 1060", "Samsung A32", "Samsung A51", "Samsung A52", "Samsung A71", "Samsung A72", "Samsung M31", "Samsung S20", "Samsung S20 Ultra 5G", "Samsung S21", "Samsung S21 Ultra", "Samsung Z Flip", "Tecno Camon 17", "Tecno Spark 6", "Vivo V20", "Poco X3 Pro", "Vivo V21", "Vivo V21E", "Vivo X70 Pro", "Vivo Y12", "Vivo Y12S", "Vivo Y1S", "Vivo Y20", "Vivo Y51", "Vivo Y51S", "Oppo F19 Pro", "Oppo Reno 6", "Xiaomi Poco F3", "Xiaomi Poco M3", "Xiaomi Poco X3", "Xiaomi Poco X3 Gt", "Xiaomi Redmi 9C", "Xiaomi Redmi Note 10 Pro", "Sharp Aquos R2"],
+      "WOMEN'S FASHION": ["Al-Karam Studio", "Warda", "Salitex", "Bonanza Satrangi", "Edenrobe", "Firdous", "Junaid Jamshed", "Limelight", "Sana Safinaz", "Mahru", "Pushup Bra", "Women Undergarments"],
+      "MEN'S FASHION": ["Men's Shirts", "Men's T-Shirts"],
+      "ONLINE GROCERY STORE": ["Oil &amp; Ghee", "Basmati Rice", "Dried Fruits", "Chocolates", "Mattresses"],
+      "ONLINE BOOK STORE": ["English Books", "Islamic Books", "History Books", "English Literature Books", "Kids Urdu Stories", "Pride &amp; Prejudice", "Harry Potter Story Books", "Namal Novel", "Nimra Ahmed Novels"],
+      "AIR CONDITIONERS": ["Kenwood Ac", "Haier Ac", "Gree Ac", "Dawlance Ac", "Orient Ac", "Ecostar Ac", "Inverex Solar Ac", "Pel Ac"],
+      "TOP MOBILE PHONES": ["Nokia G20", "redmi 9", "realme 7 pro", "realme c15", "realme c21", "vivo y20s", "realme c11 Price in Pakistan", "itel vision 1 pro price in pakistan", "samsung galaxy a02 price in pakistan", "Infinix Hot 10", "Infinix Hot 8", "Infinix Hot 9", "Infinix Note 10 Pro", "Infinix Note 7", "Infinix Note 8", "Infinix Zero 8", "Inifnix Smart 5", "iPhone 11", "iPhone 12", "iphone 12 Pro Max", "iPhone 12 Pro", "iPhone 6", "Itel A25", "Mi 10T", "Nokia 105", "Oppo A15", "Oppo A15S", "Oppo A53", "Oppo A54", "Infinix Zero X Pro", "Infinix Zero X Neo", "Oppo F19", "Oppo Reno 5", "Oppo Reno 5 Pro", "Xiaomi Poco M3 Pro", "Realme 6 Pro", "Realme 8", "Realme Narzo 30A", "Samsung A02S", "Samsung A11", "Samsung A12", "Samsung A31", "Vivo Y33s", "Infinix Note 11", "Tecno Spark 6 Go", "Samsung A52s", "Samsung Tab A7 Lite"],
+      "SHOP WORLDWIDE WITH LAZADA": ["Singapore", "Malaysia", "Philippines", "Indonesia", "Vietnam", "Thailand"],
+      "SHOP WORLDWIDE WITH MIRAVIA": ["Spain", "Portugal"]
+    },
+    "countries": [
+      { "code": "pk", "name": "Pakistan", "flag": "https://img.lazcdn.com/us/domino/1fe7d756-2469-4d8e-82b2-d5eb7cbad875_PK-84-84.png" },
+      { "code": "bd", "name": "Bangladesh", "flag": "https://img.lazcdn.com/us/domino/05a4ef2c-095c-407d-9295-aa45b5412de0_PK-84-84.png" },
+      { "code": "lk", "name": "Sri Lanka", "flag": "https://img.lazcdn.com/us/domino/5536488d-c32a-44eb-8307-ed6651d907da_PK-84-84.png" },
+      { "code": "mm", "name": "Myanmar", "flag": "https://img.lazcdn.com/us/domino/8896f696-b36f-4cb1-8576-2e86eed05046_PK-84-84.png" },
+      { "code": "np", "name": "Nepal", "flag": "https://img.lazcdn.com/us/domino/39f7f111-619f-47cd-993c-a551aaed15fd_PK-86-86.png" }
+    ],
+    "followUs": [
+      {
+        "platform": "facebook",
+        "src": "https://img.lazcdn.com/g/tps/imgextra/i3/O1CN01Wdetn224xMIRNihao_!!6000000007457-2-tps-34-34.png",
+        "alt": "facebook",
+        "href": "/"
+      },
+      {
+        "platform": "x",
+        "src": "https://img.lazcdn.com/us/domino/53d2eeea-55ed-4da7-99d6-31f9814b8e3e_PK-75-76.png",
+        "alt": "X",
+        "href": "/"
+      },
+      {
+        "platform": "instagram",
+        "src": "https://img.lazcdn.com/us/domino/f03a43e7-3655-4049-8c12-b1614ac2a2d4_PK-75-76.png",
+        "alt": "instagram",
+        "href": "/"
+      },
+      {
+        "platform": "youtube",
+        "src": "https://img.lazcdn.com/us/domino/6bf9555a-40ae-466d-a756-907f70aa3461_PK-76-76.png",
+        "alt": "youtube",
+        "href": "/"
+      }
+    ],
+    "copyright": "© Daraz 2026"
+  },
+  "homeCategories": [
+    { "src": "https://img.drz.lazcdn.com/static/pk/p/79eee1bb813d5641006f949693e8ddac.png_170x170q80.png", "name": "3D Printers" },
+    { "src": "https://img.drz.lazcdn.com/static/pk/p/ef7bbcb7f09bda1dc8141e3186f83f5b.jpg_170x170q80.jpg", "name": "Pasta, Noodle & Pizza Tools" },
+    { "src": "https://img.drz.lazcdn.com/static/pk/p/eb24729ada7367ba286bd9a1106f5794.jpg_170x170q80.jpg", "name": "Screen Protectors" },
+    { "src": "https://img.drz.lazcdn.com/static/pk/p/8753c48009ef69f6369835eef4e7e55c.jpg_170x170q80.jpg", "name": "Casserole Pots" },
+    { "src": "https://img.drz.lazcdn.com/static/pk/p/0d994c4238b17284f2699f83a5f0c82d.jpg_170x170q80.jpg", "name": "Hoodies & Sweatshirts" },
+    { "src": "https://img.drz.lazcdn.com/g/kf/S471638c4573e489ea3dd7d8f5a876270w.jpg_170x170q80.jpg", "name": "Toy Boxes & Organisers" },
+    { "src": "https://img.drz.lazcdn.com/static/pk/p/c8ed001df64363aaeb3f8364ccb8f797.jpg_170x170q80.jpg", "name": "Pepper" },
+    { "src": "https://img.drz.lazcdn.com/collect/sg/p/d80414ab4ca90792680ed321b6b5208e.jpg_170x170q80.jpg", "name": "Dining Sets" },
+    { "src": "https://img.drz.lazcdn.com/static/pk/p/aba332825aae6f8be2c78ac8eb9ff7a3.jpg_170x170q80.jpg", "name": "Microphones" },
+    { "src": "https://img.drz.lazcdn.com/static/pk/p/d7c6da20512a60d5eea68d7dfc1ecec8.jpg_170x170q80.jpg", "name": "Leashes & Harnesses" },
+    { "src": "https://img.drz.lazcdn.com/static/pk/p/3d0ed906e093468fbeedf37f3a37eaff.jpg_170x170q80.jpg", "name": "Donate to Educate" },
+    { "src": "https://img.drz.lazcdn.com/static/pk/p/33e449072df1ca5b35d2628a8f9a66e9.jpg_170x170q80.jpg", "name": "Coloring & Drawing" },
+    { "src": "https://img.drz.lazcdn.com/static/pk/p/0bc0c8034c12d51041a2b48a116b3794.jpg_170x170q80.jpg", "name": "Heatsinks" },
+    { "src": "https://img.drz.lazcdn.com/static/pk/p/2f9923d3dac8ca8a7a687603fedd98f8.png_170x170q80.png", "name": "Others" },
+    { "src": "https://img.drz.lazcdn.com/static/pk/p/0f98800784829e6807b13e81467da0e9.jpg_170x170q80.jpg", "name": "Air Dryers, Blowers & Blades" },
+    { "src": "https://img.drz.lazcdn.com/g/kf/S1847b6ea45d64d71809cfaa9a94e4b21v.jpg_170x170q80.jpg", "name": "Everyday Glassware" }
+  ],
+  "categories": [
+    {
+      "name": "Electronic Accessories",
+      "children": [
+        {
+          "name": "Mobile Accessories",
+          "children": [
+            { "name": "Tablet Accessories" },
+            { "name": "Cables & Converters" },
+            { "name": "Phone Cases" },
+            { "name": "Car Mounts" },
+            { "name": "Parts & Tools" },
+            { "name": "Screen Protectors" },
+            { "name": "Power Banks" },
+            { "name": "Selfie Sticks" }
+          ]
+        },
+        {
+          "name": "Camera Accessories",
+          "children": [
+            { "name": "Gimbals & Stabilizers" },
+            { "name": "Action Camera Accessories" },
+            { "name": "Lenses" },
+            { "name": "Tripods & Monopods" },
+            { "name": "Memory Cards" },
+            { "name": "Batteries" }
+          ]
+        },
+        {
+          "name": "Wearable",
+          "children": [
+            { "name": "Fitness & Activity Trackers" },
+            { "name": "Virtual Reality" }
+          ]
+        },
+        {
+          "name": "Network Components",
+          "children": [
+            { "name": "Access Points" }
+          ]
+        },
+        {
+          "name": "Computer Components",
+          "children": [
+            { "name": "Motherboards" },
+            { "name": "Processors" },
+            { "name": "Fans & Heatsinks" },
+            { "name": "Graphic Cards" },
+            { "name": "Desktop Casings" }
+          ]
+        },
+        {
+          "name": "Headphones & Headsets",
+          "children": [
+            { "name": "Bluetooth Headsets" },
+            { "name": "Wired Headsets" },
+            { "name": "In-Ear Headphones" },
+            { "name": "Over-Ear Headphones" },
+            { "name": "Wireless Earbuds" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TV & Home Appliances",
+      "children": [
+        { "name": "Air Conditioner" },
+        { "name": "Washing Machine" },
+        {
+          "name": "Refrigerators & Freezers",
+          "children": [
+            { "name": "Freezers" }
+          ]
+        },
+        {
+          "name": "Cooling & Heating",
+          "children": [
+            { "name": "Air Cooler" },
+            { "name": "Air Purifier" },
+            { "name": "Dehumidifier" },
+            { "name": "Humidifier" },
+            { "name": "Fan" },
+            { "name": "Room Heater" },
+            { "name": "Water Heater" }
+          ]
+        },
+        {
+          "name": "Irons & Garment Care",
+          "children": [
+            { "name": "Irons" },
+            { "name": "Garment Steamer" },
+            { "name": "Sewing Machine" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Health & Beauty",
+      "children": [
+        {
+          "name": "Men's Care",
+          "children": [
+            { "name": "Shaving & Grooming" }
+          ]
+        },
+        {
+          "name": "Medical Supplies",
+          "children": [
+            { "name": "Stethoscopes" },
+            { "name": "Surgical Masks" },
+            { "name": "Health Monitors & Tests" },
+            { "name": "Ointments and Creams" }
+          ]
+        },
+        {
+          "name": "Personal Care",
+          "children": [
+            { "name": "Adult Diapers" },
+            { "name": "Oral Care" },
+            { "name": "Eye Care" },
+            { "name": "Pads & Tampons" },
+            { "name": "Deodorants" }
+          ]
+        },
+        {
+          "name": "Hair Care",
+          "children": [
+            { "name": "Oil & Serums" },
+            { "name": "Shampoo & Conditioner" },
+            { "name": "Hair Treatments" },
+            { "name": "Hair Styling" },
+            { "name": "Hair Coloring" }
+          ]
+        },
+        {
+          "name": "Beauty Tools",
+          "children": [
+            { "name": "Foot Relief Tools" },
+            { "name": "Slimming & Electric Massagers" },
+            { "name": "Hair Removal Appliances" },
+            { "name": "Hair Styling Appliances" },
+            { "name": "Skin Care Tools" }
+          ]
+        },
+        {
+          "name": "Makeup",
+          "children": [
+            { "name": "Eyes" },
+            { "name": "Makeup Accessories" },
+            { "name": "Lips" },
+            { "name": "Nails" },
+            { "name": "Face" }
+          ]
+        },
+        {
+          "name": "Fragrances",
+          "children": [
+            { "name": "Women" },
+            { "name": "Men" },
+            { "name": "Unisex" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mother & Baby",
+      "children": [
+        {
+          "name": "Clothing & Accessories",
+          "children": [
+            { "name": "Newborn" },
+            { "name": "Accessories" },
+            { "name": "Girls (Under 3 Years)" },
+            { "name": "Boys (Under 3 Years)" }
+          ]
+        },
+        {
+          "name": "Maternity Care",
+          "children": [
+            { "name": "Pregnancy Pillows" },
+            { "name": "Maternity Accessories" },
+            { "name": "Breast Pumps" },
+            { "name": "Maternity Wear" }
+          ]
+        },
+        {
+          "name": "Baby Gear",
+          "children": [
+            { "name": "Backpacks & Carriers" },
+            { "name": "Swings, Jumpers & Bouncers" },
+            { "name": "Walkers" },
+            { "name": "Car Seats" },
+            { "name": "Strollers" }
+          ]
+        },
+        {
+          "name": "Feeding",
+          "children": [
+            { "name": "Bottle-Feeding" },
+            { "name": "Breastfeeding" },
+            { "name": "Food Blenders" },
+            { "name": "Utensils" }
+          ]
+        },
+        {
+          "name": "Diapering & Potty",
+          "children": [
+            { "name": "Disposable diapers" },
+            { "name": "Diaper Bags" },
+            { "name": "Diapering Care" },
+            { "name": "Cloth Diapers" },
+            { "name": "Wipes & Holders" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Electronic Devices",
+      "children": [
+        { "name": "Smart Phones" },
+        { "name": "Tablets" },
+        { "name": "Laptops" },
+        { "name": "Desktops" },
+        {
+          "name": "Gaming Consoles",
+          "children": [
+            { "name": "Playstation Games" },
+            { "name": "Playstation Consoles" },
+            { "name": "Nintendo Games" },
+            { "name": "Xbox Games" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Groceries & Pets",
+      "children": [
+        {
+          "name": "Frozen Food",
+          "children": [
+            { "name": "Chicken" },
+            { "name": "Beef" }
+          ]
+        },
+        {
+          "name": "Dog Supplies",
+          "children": [
+            { "name": "Food" },
+            { "name": "Toys" },
+            { "name": "Beds, Mats & Houses" },
+            { "name": "Grooming" }
+          ]
+        },
+        {
+          "name": "Cat Supplies",
+          "children": [
+            { "name": "Food" },
+            { "name": "Toys" },
+            { "name": "Litter & Toilet" }
+          ]
+        },
+        {
+          "name": "Breakfast, Choco & Snacks",
+          "children": [
+            { "name": "Biscuit & Cookies" },
+            { "name": "Chocolate & Candy" },
+            { "name": "Chips & Crisps" },
+            { "name": "Nuts & Legumes" }
+          ]
+        },
+        {
+          "name": "Beverages",
+          "children": [
+            { "name": "Soft Drinks" },
+            { "name": "Water" },
+            { "name": "Juices" },
+            { "name": "Coffee" },
+            { "name": "Tea" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Home & Lifestyle",
+      "children": [
+        {
+          "name": "Laundry & Cleaning",
+          "children": [
+            { "name": "Brushes, Sponges & Wipers" },
+            { "name": "Brooms, Mops & Sweepers" },
+            { "name": "Laundry Baskets & Hampers" }
+          ]
+        },
+        {
+          "name": "Bedding",
+          "children": [
+            { "name": "Comforters, Quilts & Duvets" },
+            { "name": "Blankets & Throws" },
+            { "name": "Pillows & Bolsters" },
+            { "name": "Bed Sheets" }
+          ]
+        },
+        {
+          "name": "Bath",
+          "children": [
+            { "name": "Bathroom Scales" },
+            { "name": "Bath Towels" },
+            { "name": "Bath Mats" }
+          ]
+        },
+        {
+          "name": "Decor",
+          "children": [
+            { "name": "Mirrors" },
+            { "name": "Cushions & Covers" },
+            { "name": "Rugs & Carpets" },
+            { "name": "Curtains" },
+            { "name": "Clocks" }
+          ]
+        },
+        {
+          "name": "Lighting",
+          "children": [
+            { "name": "Ceiling Lights" },
+            { "name": "Table Lamps" },
+            { "name": "Floor Lamps" },
+            { "name": "Light Bulbs" }
+          ]
+        },
+        {
+          "name": "Furniture",
+          "children": [
+            { "name": "Kitchen Furniture" },
+            { "name": "Living Room" },
+            { "name": "Bedroom" },
+            { "name": "Home Office" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Women's Fashion",
+      "children": [
+        {
+          "name": "Girls Clothing",
+          "children": [
+            { "name": "Dresses" },
+            { "name": "Tops" },
+            { "name": "Bottoms" },
+            { "name": "Jackets & Coats" },
+            { "name": "Underwear & Sleepwear" }
+          ]
+        },
+        {
+          "name": "Sleepwear & Innerwear",
+          "children": [
+            { "name": "Tanks & Camisoles" },
+            { "name": "Nightwear" },
+            { "name": "Shapewear" }
+          ]
+        },
+        {
+          "name": "Bras, Panties & Lingerie",
+          "children": [
+            { "name": "Bras" },
+            { "name": "Panties" },
+            { "name": "Lingerie Sets" },
+            { "name": "Beachwear and Bikinis" }
+          ]
+        },
+        {
+          "name": "Kurtas & Shalwar Kameez",
+          "children": [
+            { "name": "Kurtis" },
+            { "name": "Shalwar Kameez" },
+            { "name": "Trousers & Palazzos" }
+          ]
+        },
+        {
+          "name": "Dresses & Skirts",
+          "children": [
+            { "name": "Dresses" },
+            { "name": "Skirts" },
+            { "name": "Formal Wear" }
+          ]
+        },
+        {
+          "name": "Tops",
+          "children": [
+            { "name": "Tunics" },
+            { "name": "Blouses & Shirts" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Men's Fashion",
+      "children": [
+        {
+          "name": "Kurtas & Shalwar Kameez",
+          "children": [
+            { "name": "Kurtas" },
+            { "name": "Shalwar" },
+            { "name": "Unstitched Fabric" }
+          ]
+        },
+        {
+          "name": "Winter Clothing",
+          "children": [
+            { "name": "Jackets & Coats" },
+            { "name": "Hoodies & Sweatshirts" }
+          ]
+        },
+        {
+          "name": "Shirts & Polo",
+          "children": [
+            { "name": "Casual Shirts" },
+            { "name": "Formal Shirts" },
+            { "name": "Polos" }
+          ]
+        },
+        { "name": "T-Shirts & Tanks" },
+        {
+          "name": "Pants & Jeans",
+          "children": [
+            { "name": "Jeans" },
+            { "name": "Cargo" },
+            { "name": "Chinos" }
+          ]
+        },
+        {
+          "name": "Inner Wear",
+          "children": [
+            { "name": "Vests" },
+            { "name": "Briefs" },
+            { "name": "Trunk & Boxers" },
+            { "name": "Socks" },
+            { "name": "Thermal" }
+          ]
+        },
+        {
+          "name": "Shoes",
+          "children": [
+            { "name": "Sneakers" },
+            { "name": "Formal Shoes" },
+            { "name": "Flip Flops & Sandals" },
+            { "name": "Boots" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Watches, Bags & Jewellery",
+      "children": [
+        {
+          "name": "Women's Watches",
+          "children": [
+            { "name": "Analog" },
+            { "name": "Digital" },
+            { "name": "Accessories" }
+          ]
+        },
+        {
+          "name": "Men's Watches",
+          "children": [
+            { "name": "Analog" },
+            { "name": "Digital" },
+            { "name": "Chronograph" }
+          ]
+        },
+        {
+          "name": "Women's Jewellery",
+          "children": [
+            { "name": "Necklaces" },
+            { "name": "Earrings" },
+            { "name": "Rings" },
+            { "name": "Bracelets" }
+          ]
+        },
+        {
+          "name": "Men's Jewellery",
+          "children": [
+            { "name": "Chains" },
+            { "name": "Rings" },
+            { "name": "Bracelets" }
+          ]
+        },
+        {
+          "name": "Sunglasses & Eyewear",
+          "children": [
+            { "name": "Men Sunglasses" },
+            { "name": "Women Sunglasses" },
+            { "name": "Kids Sunglasses" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Sports & Outdoor",
+      "children": [
+        {
+          "name": "Racket Sports",
+          "children": [
+            { "name": "Badminton" },
+            { "name": "Tennis" },
+            { "name": "Squash" }
+          ]
+        },
+        {
+          "name": "Shoes & Clothing",
+          "children": [
+            { "name": "Mens Shoes" },
+            { "name": "Womens Shoes" },
+            { "name": "Mens Clothing" },
+            { "name": "Womens Clothing" }
+          ]
+        },
+        {
+          "name": "Fitness Gadgets",
+          "children": [
+            { "name": "Fitness Trackers" },
+            { "name": "Fitness Trackers Accessories" }
+          ]
+        },
+        {
+          "name": "Outdoor Recreation",
+          "children": [
+            { "name": "Camping / Hiking" },
+            { "name": "Cycling" },
+            { "name": "Fishing" }
+          ]
+        },
+        {
+          "name": "Team Sports",
+          "children": [
+            { "name": "Cricket" },
+            { "name": "Football" },
+            { "name": "Basket Ball" },
+            { "name": "Volley balls" }
+          ]
+        },
+        {
+          "name": "Exercise & Fitness",
+          "children": [
+            { "name": "Treadmills" },
+            { "name": "Exercise Bikes" },
+            { "name": "Yoga" },
+            { "name": "Weight" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Automotive & Motorbike",
+      "children": [
+        {
+          "name": "Automotive",
+          "children": [
+            { "name": "Car Tools & Equipment" },
+            { "name": "Car Tires & Wheels" },
+            { "name": "Car Oils & Fluids" },
+            { "name": "Car Care" },
+            { "name": "Car Exterior Accessories" },
+            { "name": "Car Interior Accessories" }
+          ]
+        },
+        {
+          "name": "Motorcycle",
+          "children": [
+            { "name": "Motorcycle Helmets" },
+            { "name": "Motorcycle Parts & Spares" },
+            { "name": "Motorcycle Oil & Fluids" },
+            { "name": "Riding Gear" }
+          ]
+        }
+      ]
+    }
+  ]
+}
