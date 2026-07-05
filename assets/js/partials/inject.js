@@ -17,15 +17,11 @@ if (footerMount) {
   footerMount.innerHTML = getFooterHtml(includeThird);
 }
 
-// Header top bar (both pages). Reserved min-height in header.css prevents
-// layout shift while this deferred module fills the mount.
 const headerMount = document.getElementById('header-top-mount');
 if (headerMount) {
   const isProduct = document.body.classList.contains('product-page');
   headerMount.innerHTML = getHeaderTopHtml(isProduct);
 
-  // Burger menu toggle for the top-bar links (only visible at <=576px via
-  // responsive.css). Runs after innerHTML so the button exists in the DOM.
   const burger = headerMount.querySelector('.head-top-burger');
   const headTop = headerMount.querySelector('.head-top');
   if (burger && headTop) {
@@ -36,15 +32,11 @@ if (headerMount) {
   }
 }
 
-// Home category grid (index.html only).
 const catMount = document.getElementById('category-list-mount');
 if (catMount) {
   catMount.innerHTML = getCategoryListHtml();
 }
 
-// Mega-menu tree (product.html only). The mount is a placeholder <li> inside
-// <ul class="site-menu-root">; outerHTML replaces it with the real <li> tree
-// (a <div> mount inside a <ul> would be invalid HTML).
 const megaMenuMount = document.getElementById('mega-menu-mount');
 if (megaMenuMount) {
   megaMenuMount.outerHTML = getMegaMenuTreeHtml();

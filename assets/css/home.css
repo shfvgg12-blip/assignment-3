@@ -54,7 +54,7 @@
 
 .hero-swiper .swiper-button-next::after,
 .hero-swiper .swiper-button-prev::after {
-  content: "";
+  content: '';
   font-size: 0;
 }
 
@@ -130,7 +130,7 @@
 }
 
 .pc-download-module .module-content {
-  background-image: url("https://img.lazcdn.com/g/tps/imgextra/i2/O1CN01tceZus1IewufOY1tZ_!!6000000000919-2-tps-364-316.png");
+  background-image: url('https://img.lazcdn.com/g/tps/imgextra/i2/O1CN01tceZus1IewufOY1tZ_!!6000000000919-2-tps-364-316.png');
   background-repeat: no-repeat;
   background-size: 100%;
   width: 188px;
@@ -237,7 +237,7 @@
 }
 
 .pc-download-module .module-qr .download-btn .btn {
-  background-image: url("https://img.lazcdn.com/g/tps/imgextra/i4/O1CN01uAl8kB1wEv2DNjdhB_!!6000000006277-2-tps-125-36.png");
+  background-image: url('https://img.lazcdn.com/g/tps/imgextra/i4/O1CN01uAl8kB1wEv2DNjdhB_!!6000000006277-2-tps-125-36.png');
   background-size: 100%;
   background-color: transparent;
   border: none;
@@ -255,7 +255,7 @@
 }
 
 .pc-download-module .module-qr .download-btn .btn-2 {
-  background-image: url("https://img.lazcdn.com/g/tps/imgextra/i1/O1CN01QJGFfc1S0mKngu4rQ_!!6000000002185-2-tps-125-36.png");
+  background-image: url('https://img.lazcdn.com/g/tps/imgextra/i1/O1CN01QJGFfc1S0mKngu4rQ_!!6000000002185-2-tps-125-36.png');
 }
 
 .pc-download-module .module-qr .download-tips {
@@ -276,7 +276,6 @@
   align-items: center;
 }
 
-/* Live homepage often omits the mid-page GIF; hide when absent */
 .sale-banner-section {
   display: none;
   padding: 16px 0 0;
@@ -323,7 +322,6 @@
 .card-flash-content-header {
   display: flex;
   justify-content: space-between;
-  /*align-items: center;*/
   padding: 0;
   margin: 0 0 10px;
   border-bottom: 1px solid #d5d5d5;
@@ -342,14 +340,12 @@
   width: 100%;
   max-width: 1188px;
   height: 375px;
-  /*display: block;*/
   position: static;
   overflow: visible;
   box-sizing: border-box;
 }
 
 .flash-sale-section .card-rec-wrapper {
-  /*display: block;*/
   font-size: 0;
 }
 
@@ -453,7 +449,6 @@
 
 .jfy-card-load-more {
   padding: 24px 0 9px;
-  /*display: block;*/
   text-align: center;
 }
 
@@ -474,26 +469,8 @@
   max-width: 100%;
 }
 
-/* ------------------------------------------------------------------
-   Home page auth (login/signup) modal only
-   Scoped with .home-page so it never matches the product page modal
-   (product <body> has .product-page, and home.css is not even loaded
-   on the product page).
-
-   Changes EVERYTHING in the modal to NotoSans-Regular EXCEPT the actual
-   <input> fields, which keep their original sans-serif from auth-modal.css
-   (we simply do not override .login-input / .login-phone-input /
-   .signup-phone-input here, so their base sans-serif rules still apply).
-
-   .modal-container sets the inherited font for all non-hardcoded text
-   (titles, tabs, buttons, hints, links, social labels, terms text, etc.)
-   via the `.modal-container * { font-family: inherit }` rule.
-   The two prefixes are <div> elements (the +92 country-code box), not
-   inputs, so they are overridden too.
-   Specificity (0,2,0) beats the base (0,1,0). Nothing else changes.
-   ------------------------------------------------------------------ */
 .home-page .modal-container,
 .home-page .login-phone-prefix,
 .home-page .signup-phone-prefix {
-  font-family: "NotoSans-Regular";
+  font-family: 'NotoSans-Regular';
 }

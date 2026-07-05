@@ -11,7 +11,16 @@ export function getCurrentProductId() {
 const DATA_URL = 'data/products.json';
 let dataPromise = null;
 export function getProductsData() {
-  return dataPromise = dataPromise || fetch(DATA_URL)
-    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-    .catch(e => { console.error('Products load failed:', e.message); dataPromise = null; return null; });
+  return (dataPromise =
+    dataPromise ||
+    fetch(DATA_URL)
+      .then((r) => {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .catch((e) => {
+        console.error('Products load failed:', e.message);
+        dataPromise = null;
+        return null;
+      }));
 }

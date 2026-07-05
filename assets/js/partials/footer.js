@@ -742,7 +742,5 @@ export function getFooterHtml(includeThirdSection) {
         </div>
       </footer>
 `;
-  return includeThirdSection
-    ? footerOpen + footerThird + footerClose
-    : footerOpen + footerClose;
+  return includeThirdSection ? footerOpen + footerThird + footerClose : footerOpen + footerClose;
 }

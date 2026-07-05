@@ -49,7 +49,7 @@ export const authModalHtml = `    <div
           </svg>
         </div>
 
-        <!-- Login Content -->
+        
         <div class="modal-content login-content active">
           <div>
             <div class="login-tabs-wrapper">
@@ -59,7 +59,7 @@ export const authModalHtml = `    <div
               <div class="login-tab-divider"></div>
               <div class="login-tab" data-tab="phone">Phone Number</div>
             </div>
-            <!-- Password Tab Content -->
+            
             <div class="login-tab-content login-tab-password">
               <div class="login-form-wrapper">
                 <input
@@ -99,7 +99,7 @@ export const authModalHtml = `    <div
                 >
               </div>
             </div>
-            <!-- Phone Number Tab Content -->
+            
             <div class="login-tab-content login-tab-phone" style="display: none">
               <div class="login-phone-form-wrapper">
                 <div class="login-phone-row">
@@ -133,7 +133,7 @@ ${socialButtonsHtml}
           </div>
         </div>
 
-        <!-- Signup Content -->
+        
         <div class="modal-content signup-content">
           <div>
             <div class="signup-title">Sign up</div>

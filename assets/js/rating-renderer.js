@@ -16,37 +16,66 @@ export function buildStarSvg(starIndex, rating, prefix) {
 
   const grayPath =
     '<path fill-rule="evenodd" clip-rule="evenodd" d="' +
-    STAR_PATH + '" style="fill: ' + STAR_EMPTY_COLOR + ';"></path>';
+    STAR_PATH +
+    '" style="fill: ' +
+    STAR_EMPTY_COLOR +
+    ';"></path>';
 
   let svgInner = '';
   if (fullGold) {
-    svgInner = grayPath +
-      '<path fill-rule="evenodd" clip-rule="evenodd" d="' + STAR_PATH +
-      '" style="fill: ' + STAR_FILLED_COLOR + ';"></path>';
-  } else if (isPartial) {
-    const maskId = prefix + '_' + starIndex + '_' + fillPercentage +
-      '_' + Math.random().toString(36).slice(2, 8);
     svgInner =
-      '<defs><mask id="' + maskId + '">' +
+      grayPath +
+      '<path fill-rule="evenodd" clip-rule="evenodd" d="' +
+      STAR_PATH +
+      '" style="fill: ' +
+      STAR_FILLED_COLOR +
+      ';"></path>';
+  } else if (isPartial) {
+    const maskId =
+      prefix +
+      '_' +
+      starIndex +
+      '_' +
+      fillPercentage +
+      '_' +
+      Math.random().toString(36).slice(2, 8);
+    svgInner =
+      '<defs><mask id="' +
+      maskId +
+      '">' +
       '<rect x="0" y="0" width="100%" height="100%" fill="white"></rect>' +
-      '<rect x="' + fillPercentage + '%" y="0" width="100%" height="100%" fill="black"></rect>' +
-      '</mask></defs>' + grayPath +
-      '<path mask="url(#' + maskId + ')" fill-rule="evenodd" clip-rule="evenodd" d="' +
-      STAR_PATH + '" style="fill: ' + STAR_FILLED_COLOR + ';"></path>';
+      '<rect x="' +
+      fillPercentage +
+      '%" y="0" width="100%" height="100%" fill="black"></rect>' +
+      '</mask></defs>' +
+      grayPath +
+      '<path mask="url(#' +
+      maskId +
+      ')" fill-rule="evenodd" clip-rule="evenodd" d="' +
+      STAR_PATH +
+      '" style="fill: ' +
+      STAR_FILLED_COLOR +
+      ';"></path>';
   } else {
     svgInner = grayPath;
   }
 
-  return '<svg width="100%" height="100%" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-    svgInner + '</svg>';
+  return (
+    '<svg width="100%" height="100%" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+    svgInner +
+    '</svg>'
+  );
 }
 
 export function buildStarsInnerHtml(rating, extraStarClass, prefix) {
   let inner = '';
-  const starClass = 'rating-star rating-star-readonly' + (extraStarClass ? ' ' + extraStarClass : '');
+  const starClass =
+    'rating-star rating-star-readonly' + (extraStarClass ? ' ' + extraStarClass : '');
   for (let i = 1; i <= 5; i++) {
     inner +=
-      '<div class="' + starClass + '">' +
+      '<div class="' +
+      starClass +
+      '">' +
       '<div class="rating-star-item">' +
       buildStarSvg(i, rating, prefix || 'star') +
       '</div></div>';
@@ -69,8 +98,13 @@ export function buildSimpleStarsHtml(rating) {
 }
 
 export function buildSolidStarSvg(starIndex, targetValue) {
-  return '<path fill-rule="evenodd" clip-rule="evenodd" d="' + STAR_PATH +
-    '" style="fill: ' + (starIndex <= targetValue ? STAR_FILLED_COLOR : STAR_EMPTY_COLOR) + ';"></path>';
+  return (
+    '<path fill-rule="evenodd" clip-rule="evenodd" d="' +
+    STAR_PATH +
+    '" style="fill: ' +
+    (starIndex <= targetValue ? STAR_FILLED_COLOR : STAR_EMPTY_COLOR) +
+    ';"></path>'
+  );
 }
 
 export function buildStarsPdpHtml(rating) {

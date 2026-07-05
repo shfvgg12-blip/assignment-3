@@ -1,45 +1,44 @@
-import { formatPrice } from "./utils.js";
+import { formatPrice } from './utils.js';
 
 export function createJfyCard(product, isFlashSale) {
-  const hasDiscount = product.discount && product.discount !== "0%";
+  const hasDiscount = product.discount && product.discount !== '0%';
 
-  let priceSectionHtml = "";
+  let priceSectionHtml = '';
 
   if (isFlashSale && hasDiscount) {
-    const discountBadge =
-      '<span class="item-discount">-' + product.discount + "</span>";
+    const discountBadge = '<span class="item-discount">-' + product.discount + '</span>';
     priceSectionHtml =
       '<div class="home-price d-flex flex-column">' +
       '<div class="home-price-first-line">' +
       '<span class="currency">' +
       product.currency +
-      "</span>" +
+      '</span>' +
       '<span class="price">' +
       formatPrice(product.price) +
-      "</span>" +
-      "</div>" +
+      '</span>' +
+      '</div>' +
       '<div class="fs-card-origin-price">' +
       '<div class="fs-origin-price">' +
       '<span class="currency">' +
       product.currency +
-      "</span>" +
+      '</span>' +
       '<span class="price">' +
       formatPrice(product.originalPrice) +
-      "</span>" +
-      "</div>" +
+      '</span>' +
+      '</div>' +
       discountBadge +
-      "</div>" +
-      "</div>";
+      '</div>' +
+      '</div>';
   } else {
     const discount = hasDiscount
-      ? '<span class="home-discount"> -' + product.discount + "</span>"
-      : "";
+      ? '<span class="home-discount"> -' + product.discount + '</span>'
+      : '';
 
     const ratingSummary = product.reviews?.summary;
     const rating = ratingSummary ? ratingSummary.averageRating : product.rating;
     const ratingCount = ratingSummary ? ratingSummary.totalRatings : product.ratingCount;
 
-    let ratingHtml = "";
+    let ratingHtml = '';
     if (rating) {
       const ratingWidth = Math.round((rating / 5) * 100);
       ratingHtml =
@@ -49,15 +48,15 @@ export function createJfyCard(product, isFlashSale) {
         ratingWidth +
         '%;">' +
         '<span class="rating"></span>'.repeat(5) +
-        "</div>" +
+        '</div>' +
         '<div class="card-rec-rating-layer">' +
         '<span class="rating"></span>'.repeat(5) +
-        "</div>" +
-        "</div>" +
+        '</div>' +
+        '</div>' +
         '<div class="card-rec-ratings-comment">(' +
-        (Number(ratingCount) || "") +
-        ")</div>" +
-        "</div>";
+        (Number(ratingCount) || '') +
+        ')</div>' +
+        '</div>';
     }
 
     priceSectionHtml =
@@ -65,19 +64,19 @@ export function createJfyCard(product, isFlashSale) {
       '<div class="home-price-first-line">' +
       '<span class="currency">' +
       product.currency +
-      "</span>" +
+      '</span>' +
       '<span class="price">' +
       formatPrice(product.price) +
-      "</span>" +
+      '</span>' +
       discount +
-      "</div>" +
-      "</div>" +
+      '</div>' +
+      '</div>' +
       ratingHtml;
   }
 
-  const productUrl = "product.html?id=" + Number(product.id);
-  const a = document.createElement("a");
-  a.className = "jfy-item text-decoration-none";
+  const productUrl = 'product.html?id=' + Number(product.id);
+  const a = document.createElement('a');
+  a.className = 'jfy-item text-decoration-none';
   a.href = productUrl;
 
   a.innerHTML =
@@ -87,13 +86,13 @@ export function createJfyCard(product, isFlashSale) {
     '" alt="' +
     product.title +
     '" onerror="this.style.display=\'none\'">' +
-    "</div>" +
+    '</div>' +
     '<div class="card-rec-item-desc">' +
     '<div class="card-rec-title two-line-clamp">' +
     product.title +
-    "</div>" +
+    '</div>' +
     priceSectionHtml +
-    "</div>";
+    '</div>';
 
   return a;
 }

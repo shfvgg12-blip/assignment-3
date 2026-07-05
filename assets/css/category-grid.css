@@ -49,7 +49,6 @@
 .category-grid-container .category-image {
   width: 80px;
   height: 80px;
-  /*display: block;*/
 }
 
 .category-grid-container .category-image img {
@@ -100,9 +99,6 @@
   position: relative;
 }
 
-/* Reserved space for the deferred inject.js category mount, to prevent layout
-   shift before the module fills #category-list-mount. Matches .category-list
-   min-height (297px); reset on mobile where the grid is fluid. */
 #category-list-mount {
   min-height: 297px;
 }

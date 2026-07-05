@@ -1,16 +1,12 @@
 @font-face {
   font-family: brand-icons;
-  src: url("https://g.lazcdn.com/g/lzdfe/static/0.0.48/iconfont-hp.eot");
+  src: url('https://g.lazcdn.com/g/lzdfe/static/0.0.48/iconfont-hp.eot');
   src:
-    url("https://g.lazcdn.com/g/lzdfe/static/0.0.48/iconfont-hp.eot?#iefix")
-      format("embedded-opentype"),
-    url("https://g.lazcdn.com/g/lzdfe/static/0.0.48/iconfont-hp.woff")
-      format("woff"),
-    url("https://g.lazcdn.com/g/lzdfe/static/0.0.48/iconfont-hp.ttf")
-      format("truetype");
+    url('https://g.lazcdn.com/g/lzdfe/static/0.0.48/iconfont-hp.eot?#iefix')
+      format('embedded-opentype'),
+    url('https://g.lazcdn.com/g/lzdfe/static/0.0.48/iconfont-hp.woff') format('woff'),
+    url('https://g.lazcdn.com/g/lzdfe/static/0.0.48/iconfont-hp.ttf') format('truetype');
 }
-
-/* Roboto-Regular @font-face removed — consolidated in styles.css */
 
 #component {
   font-weight: 400;
@@ -114,7 +110,6 @@ i {
 .lift-nav-container .lift-nav-text:hover {
   cursor: pointer;
 }
-
 
 .app-icon {
   font-size: 16px;

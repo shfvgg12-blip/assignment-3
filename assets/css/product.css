@@ -1,8 +1,8 @@
 .product-page {
   background-color: #eff0f5;
   --font-primary:
-    Roboto, "Noto Nastaliq Urdu", "Noto Sans Arabic", -apple-system,
-    BlinkMacSystemFont, "Helvetica Neue", Helvetica, sans-serif;
+    Roboto, 'Noto Nastaliq Urdu', 'Noto Sans Arabic', -apple-system, BlinkMacSystemFont,
+    'Helvetica Neue', Helvetica, sans-serif;
 }
 
 .product-main {
@@ -13,15 +13,14 @@
   border-radius: 0;
 }
 
-/* PDP typography baseline */
 .product-page {
   font-family:
     Roboto,
-    "Noto Nastaliq Urdu",
-    "Noto Sans Arabic",
+    'Noto Nastaliq Urdu',
+    'Noto Sans Arabic',
     -apple-system,
     BlinkMacSystemFont,
-    "Helvetica Neue",
+    'Helvetica Neue',
     Helvetica,
     sans-serif;
   font-size: 14px;
@@ -88,7 +87,7 @@
 }
 
 .breadcrumb-list .breadcrumb {
-  --bs-breadcrumb-divider: "";
+  --bs-breadcrumb-divider: '';
   white-space: nowrap;
   height: 48px;
   line-height: 13.8px;
@@ -116,11 +115,7 @@
   display: inline-block;
 }
 
-.breadcrumb-list
-  .breadcrumb
-  .breadcrumb-item
-  .breadcrumb-item-text
-  .breadcrumb-item-anchor {
+.breadcrumb-list .breadcrumb .breadcrumb-item .breadcrumb-item-text .breadcrumb-item-anchor {
   vertical-align: middle;
   color: #1a9cb7;
   white-space: nowrap;
@@ -134,11 +129,7 @@
   overflow: hidden;
 }
 
-.breadcrumb-list
-  .breadcrumb
-  .breadcrumb-item
-  .breadcrumb-item-text
-  .breadcrumb-item-anchor-last {
+.breadcrumb-list .breadcrumb .breadcrumb-item .breadcrumb-item-text .breadcrumb-item-anchor-last {
   color: #757575;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -149,11 +140,7 @@
   display: inline-block;
 }
 
-.breadcrumb-list
-  .breadcrumb
-  .breadcrumb-item
-  .breadcrumb-item-text
-  .breadcrumb-right-arrow {
+.breadcrumb-list .breadcrumb .breadcrumb-item .breadcrumb-item-text .breadcrumb-right-arrow {
   vertical-align: middle;
   background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAABGdBTUEAALGPC/xhBQAAAAFzUkdCAK7OHOkAAACKUExURUxpcYGBgYGBgYWFhYCAgICAgICAgIKCgv///4GBgZWVlYyMjIGBgYCAgIKCgoGBgYGBgaqqqoODg7+/v4GBgZKSko6OjoGBgYWFhYGBgYSEhIGBgZmZmYCAgIGBgYGBgYCAgICAgIGBgYCAgICAgIiIiICAgIeHh4GBgYSEhIODg4GBgYGBgYCAgPLijmAAAAAtdFJOUwCS7jCDi/E1AbYMFJrrK9ToAycEugcJtBfYG64Fp+S+vb+god0e4SLcHyPgwPJLUkAAAAB6SURBVDjLY2AYYoCdkwu/AgVdHTG8Crj5dUVE8aqQkNQVl8GrQkpDV1oYrwpVbV1ZQbwq1OV0lTnwqhAS0OXBr4KPV5cRf3AwM+myEghRNl0WihQQsoKQIwl5U0tOVwmfvKYa/qCWUsEfWYSim2CCkddVFKMs0Q5aAABM4wlSQJ87yAAAAABJRU5ErkJggg==);
   background-repeat: no-repeat;
@@ -182,25 +169,15 @@
   visibility: visible;
 }
 
-.site-nav-menu
-  .site-menu-nav-category
-  .site-menu-nav-menu
-  .site-nav-menu-dropdown {
+.site-nav-menu .site-menu-nav-category .site-menu-nav-menu .site-nav-menu-dropdown {
   visibility: inherit;
   padding: 0;
 }
 
-.site-nav-menu
-  .site-menu-nav-category
-  .site-menu-nav-menu
-  .site-nav-menu-dropdown
-  .site-menu-root {
+.site-nav-menu .site-menu-nav-category .site-menu-nav-menu .site-nav-menu-dropdown .site-menu-root {
   overflow: hidden;
 }
 
-/* Hide the #mega-menu-mount placeholder <li> until inject.js replaces it
-   (via outerHTML) with the real category <li> tree. Kept in CSS rather than
-   an inline style attribute, so the HTML stays free of inline styles. */
 #mega-menu-mount {
   display: none;
 }
@@ -220,10 +197,7 @@
   line-height: 40px;
 }
 
-.site-nav-menu
-  .site-menu-nav-container
-  .site-menu-nav-category
-  .site-menu-nav-category-label {
+.site-nav-menu .site-menu-nav-container .site-menu-nav-category .site-menu-nav-category-label {
   cursor: pointer;
   width: 100%;
   height: 100%;
@@ -235,10 +209,7 @@
   border-radius: 0;
 }
 
-.site-nav-menu
-  .site-menu-nav-container
-  .site-menu-nav-category
-  .site-menu-nav-category-text {
+.site-nav-menu .site-menu-nav-container .site-menu-nav-category .site-menu-nav-category-text {
   color: #0f136d;
   letter-spacing: normal;
   opacity: 1;
@@ -248,7 +219,7 @@
     Roboto,
     -apple-system,
     BlinkMacSystemFont,
-    "Helvetica Neue",
+    'Helvetica Neue',
     Helvetica,
     Arial,
     sans-serif;
@@ -257,11 +228,8 @@
   line-height: 40px;
 }
 
-.site-nav-menu
-  .site-menu-nav-container
-  .site-menu-nav-category
-  .site-menu-nav-category-text:after {
-  content: "";
+.site-nav-menu .site-menu-nav-container .site-menu-nav-category .site-menu-nav-category-text:after {
+  content: '';
   display: inline-block;
   width: 16px;
   height: 16px;
@@ -334,10 +302,7 @@
   position: relative;
 }
 
-.site-nav-menu-dropdown
-  .site-menu-root-item
-  > .site-menu-root-item-link
-  > span {
+.site-nav-menu-dropdown .site-menu-root-item > .site-menu-root-item-link > span {
   color: #757575;
   cursor: pointer;
   text-overflow: ellipsis;
@@ -479,10 +444,8 @@
   background: #eceff1;
 }
 
-.site-nav-menu-dropdown
-  .site-menu-sub-item:not(.sub-item-remove-arrow)
-  > a:after {
-  content: "";
+.site-nav-menu-dropdown .site-menu-sub-item:not(.sub-item-remove-arrow) > a:after {
+  content: '';
   position: absolute;
   right: 8px;
   top: 50%;
@@ -496,14 +459,12 @@
   transition: opacity 0.12s ease;
 }
 
-.site-nav-menu-dropdown
-  .site-menu-sub-item:not(.sub-item-remove-arrow):hover
-  > a:after {
+.site-nav-menu-dropdown .site-menu-sub-item:not(.sub-item-remove-arrow):hover > a:after {
   opacity: 1;
 }
 
 .site-nav-menu-dropdown .site-menu-root-item > .site-menu-root-item-link:after {
-  content: "";
+  content: '';
   position: absolute;
   right: 8px;
   top: 50%;
@@ -530,10 +491,7 @@
   visibility: visible;
 }
 
-.site-nav-menu
-  .site-menu-nav-container
-  .site-menu-nav-category.label-hovered
-  .site-menu-nav-menu {
+.site-nav-menu .site-menu-nav-container .site-menu-nav-category.label-hovered .site-menu-nav-menu {
   visibility: visible;
 }
 
@@ -545,7 +503,6 @@
   visibility: visible;
 }
 
-/* Third Column - Delivery & Seller Styles */
 .product-block-delivery-seller {
   vertical-align: top;
   display: inline-block;
@@ -648,12 +605,7 @@
 }
 
 .location-link-change {
-  font-family:
-    /*Roboto,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Helvetica Neue",
-    Helvetica,*/ sans-serif;
+  font-family: sans-serif;
   font-size: 13px;
   font-weight: 500;
 }
@@ -782,10 +734,9 @@
 }
 
 .guide-app-mobile:before {
-  content: ".";
+  content: '.';
   position: absolute;
   top: -3px;
-  /*left: -4px;*/
   right: 2px;
 }
 
@@ -814,7 +765,7 @@
 
 .guide-app-wrap:before {
   z-index: 1;
-  content: "";
+  content: '';
   background-color: #fff;
   width: 8px;
   height: 8px;
@@ -825,7 +776,6 @@
   transform: rotate(45deg);
 }
 
-/* Seller Info Styles */
 .seller-name {
   background-color: #fafafa;
   flex-direction: row;
@@ -923,7 +873,6 @@
   color: #212121;
 }
 
-/* seller-size icon no longer used in PDP clone */
 .product-seller-info-pc .info-content .seller-size-icon {
   display: none;
 }
@@ -1021,7 +970,6 @@
   padding: 10px 16px;
 }
 
-/* SVG Icon Styles */
 .svg-font {
   fill: currentColor;
   width: 1em;
@@ -1030,7 +978,6 @@
   display: inline-block;
 }
 
-/* Link Styles */
 .product-link,
 .product-link:visited {
   color: #136cff;
@@ -1073,7 +1020,6 @@
   font-size: 16px;
 }
 
-/* Gallery Styles */
 .product-block-gallery {
   vertical-align: top;
   width: 338px;
@@ -1219,7 +1165,6 @@
   pointer-events: none;
 }
 
-/* Product Title */
 .product-product-title {
   margin-top: 13px;
   margin-bottom: 11px;
@@ -1235,7 +1180,7 @@
     Roboto,
     -apple-system,
     BlinkMacSystemFont,
-    "Helvetica Neue",
+    'Helvetica Neue',
     Helvetica,
     sans-serif;
   font-size: 22px;
@@ -1243,7 +1188,6 @@
   line-height: 1.15;
 }
 
-/* Rating Styles */
 .product-review-summary {
   display: table;
   width: 100%;
@@ -1302,7 +1246,6 @@
   display: inline-block;
 }
 
-/* Brand Styles */
 .product-product-brand {
   border-bottom: 1px solid #eff0f5;
   width: 100%;
@@ -1350,7 +1293,6 @@
   line-height: 18px;
 }
 
-/* Price Styles */
 .product-info-price {
   position: relative;
 }
@@ -1409,7 +1351,6 @@
   overflow: hidden;
 }
 
-/* SKU Selector */
 .sku-prop-selection {
   padding-top: 25px;
   padding-bottom: 0;
@@ -1451,7 +1392,7 @@
 }
 
 .sku-prop-content-header:after {
-  content: "";
+  content: '';
   clear: both;
   display: block;
 }
@@ -1509,7 +1450,7 @@
 
 .sku-prop-content .sku-variable-img-wrap:after,
 .sku-prop-content .sku-variable-img-wrap-selected:after {
-  content: "";
+  content: '';
   vertical-align: middle;
   width: 0;
   height: 100%;
@@ -1594,7 +1535,6 @@
   border-top: 1px solid #eff0f5;
 }
 
-/* Quantity Picker */
 .sku-quantity-selection {
   padding-top: 24px;
   display: flex;
@@ -1755,7 +1695,6 @@
   font-size: 12px;
 }
 
-/* Action Buttons */
 .product-cart-concern {
   color: #fff;
   text-align: left;
@@ -1821,7 +1760,6 @@
   border-color: #26abd4;
 }
 
-/* Share & Wishlist */
 .product-share-share-button {
   display: flex;
   align-items: center;
@@ -1876,19 +1814,18 @@
   color: #f57224;
 }
 
-/* UI Icon Font */
 @font-face {
   font-family: UIIcon;
   src: url(//laz-g-cdn.alicdn.com/lzd/assets/0.0.7/dpl-buyeruikit/2.0.1/font_482437_i9tqljab236p3nmi.eot);
   src:
     url(//laz-g-cdn.alicdn.com/lzd/assets/0.0.7/dpl-buyeruikit/2.0.1/font_482437_i9tqljab236p3nmi.eot?#iefix)
-      format("embedded-opentype"),
+      format('embedded-opentype'),
     url(//laz-g-cdn.alicdn.com/lzd/assets/0.0.7/dpl-buyeruikit/2.0.1/font_482437_i9tqljab236p3nmi.woff)
-      format("woff"),
+      format('woff'),
     url(//laz-g-cdn.alicdn.com/lzd/assets/0.0.7/dpl-buyeruikit/2.0.1/font_482437_i9tqljab236p3nmi.ttf)
-      format("truetype"),
+      format('truetype'),
     url(//laz-g-cdn.alicdn.com/lzd/assets/0.0.7/dpl-buyeruikit/2.0.1/font_482437_i9tqljab236p3nmi.svg#articonsvg)
-      format("svg");
+      format('svg');
 }
 
 .ui-icon:before {
@@ -1906,19 +1843,18 @@
   line-height: inherit;
 }
 
-/* NextIcon font used by product-gallery arrows */
 @font-face {
   font-family: NextIcon;
-  src: url("//laz-g-cdn.alicdn.com/lzd/assets/0.0.7/dpl-buyeruikit/2.0.1/font_482437_i9tqljab236p3nmi.eot");
+  src: url('//laz-g-cdn.alicdn.com/lzd/assets/0.0.7/dpl-buyeruikit/2.0.1/font_482437_i9tqljab236p3nmi.eot');
   src:
-    url("//laz-g-cdn.alicdn.com/lzd/assets/0.0.7/dpl-buyeruikit/2.0.1/font_482437_i9tqljab236p3nmi.eot?#iefix")
-      format("embedded-opentype"),
-    url("//laz-g-cdn.alicdn.com/lzd/assets/0.0.7/dpl-buyeruikit/2.0.1/font_482437_i9tqljab236p3nmi.woff")
-      format("woff"),
-    url("//laz-g-cdn.alicdn.com/lzd/assets/0.0.7/dpl-buyeruikit/2.0.1/font_482437_i9tqljab236p3nmi.ttf")
-      format("truetype"),
-    url("//laz-g-cdn.alicdn.com/lzd/assets/0.0.7/dpl-buyeruikit/2.0.1/font_482437_i9tqljab236p3nmi.svg#articonsvg")
-      format("svg");
+    url('//laz-g-cdn.alicdn.com/lzd/assets/0.0.7/dpl-buyeruikit/2.0.1/font_482437_i9tqljab236p3nmi.eot?#iefix')
+      format('embedded-opentype'),
+    url('//laz-g-cdn.alicdn.com/lzd/assets/0.0.7/dpl-buyeruikit/2.0.1/font_482437_i9tqljab236p3nmi.woff')
+      format('woff'),
+    url('//laz-g-cdn.alicdn.com/lzd/assets/0.0.7/dpl-buyeruikit/2.0.1/font_482437_i9tqljab236p3nmi.ttf')
+      format('truetype'),
+    url('//laz-g-cdn.alicdn.com/lzd/assets/0.0.7/dpl-buyeruikit/2.0.1/font_482437_i9tqljab236p3nmi.svg#articonsvg')
+      format('svg');
 }
 
 .next-icon {
@@ -1943,14 +1879,13 @@
 }
 
 .next-icon-arrow-left:before {
-  content: "\E682";
+  content: '\E682';
 }
 
 .next-icon-arrow-right:before {
-  content: "\E603";
+  content: '\E603';
 }
 
-/* Product gallery arrow buttons (pixel-perfect) */
 .next-slick-arrow,
 .thumb-slider-arrow {
   position: absolute;
@@ -1993,38 +1928,37 @@
 }
 
 .ui-icon-arrow-right:before {
-  content: "\e003";
+  content: '\e003';
 }
 
 .ui-icon-arrow-left:before {
-  content: "\e002";
+  content: '\e002';
 }
 
 .ui-icon-add:before {
-  content: "\e06f";
+  content: '\e06f';
 }
 
 .ui-icon-minus:before {
-  content: "\e070";
+  content: '\e070';
 }
 
 .product-page .ui-icon-add:before {
-  content: "+";
+  content: '+';
 }
 
 .product-page .ui-icon-minus:before {
-  content: "-";
+  content: '-';
 }
 
 .product-page .ui-icon-arrow-left:before {
-  content: "\e002";
+  content: '\e002';
 }
 
 .product-page .ui-icon-arrow-right:before {
-  content: "\e003";
+  content: '\e003';
 }
 
-/* Common Image */
 .product-info-common-image {
   text-align: center;
   width: 100%;
@@ -2033,7 +1967,7 @@
 }
 
 .product-info-common-image:before {
-  content: "";
+  content: '';
   vertical-align: middle;
   width: 0;
   height: 100%;
@@ -2049,7 +1983,6 @@
   display: inline-block;
 }
 
-/* Input Styles */
 .qty-field {
   border-collapse: separate;
   border-spacing: 0;
@@ -2107,10 +2040,6 @@
   padding: 0 8px;
   font-size: 14px;
 }
-
-/* ======================
-   Reviews Section CSS
-   ====================== */
 
 .product-info-review {
   margin-top: 20px;
@@ -2183,7 +2112,6 @@
 
 .mod-rating .detail {
   flex: 1;
-  /*padding-left: 30px;*/
 }
 
 .mod-rating .detail ul {
@@ -2415,7 +2343,6 @@
   line-height: 1.5;
 }
 
-/* Pagination */
 .pager {
   display: flex;
   justify-content: center;
@@ -2513,7 +2440,6 @@
   font-size: 14px;
 }
 
-/* Filter Dropdown */
 .filter-dropdown {
   position: relative;
   display: inline-block;
@@ -2536,7 +2462,6 @@
 }
 
 .filter-option {
-  /*padding: 2px 15px;*/
   cursor: pointer;
   font-size: 14px;
   color: #666;
@@ -2550,7 +2475,6 @@
   color: #f57224;
 }
 
-/* Sort Dropdown */
 .sort-dropdown {
   position: relative;
   display: inline-block;
@@ -2586,7 +2510,6 @@
   color: #f57224;
 }
 
-/* Reviews Loading State */
 .reviews-loading {
   display: flex;
   justify-content: center;
@@ -2595,12 +2518,10 @@
   color: #999;
 }
 
-/* Breadcrumb strip full-width white bar above PDP */
 .product-page #component {
   background: #eff0f5;
 }
 
-/* PDP header stars (SVG partial fill) */
 .product-page .rating-product-header {
   display: inline-block;
   vertical-align: middle;
@@ -2689,7 +2610,6 @@
   line-height: 20px;
 }
 
-/* PDP desktop reference alignment */
 .product-page .header-main {
   height: 95px;
   padding-top: 12px;
@@ -2957,7 +2877,6 @@
   border-radius: 2px;
 }
 
-/* Pixel-perfect product details section (semantic BEM naming) */
 .product-detail__section {
   width: 100%;
   max-width: 988px;
@@ -2998,9 +2917,6 @@
 .product-detail__content.is-collapsed {
   overflow: hidden;
 }
-
-/* .product-detail__content.is-expanded removed: keep base overflow:hidden so
-   content never leaks outside the box during/after the expand animation. */
 
 .product-detail__highlights {
   padding: 11px 0 16px;

@@ -1,102 +1,84 @@
-/* ============================================================
-   Consolidated @font-face declarations (single source of truth)
-   ============================================================ */
-
-/* NotoSans-Regular — mapped to Euclid Circular A fonts (brand standard) */
-
 @font-face {
-  font-family: "NotoSans-Regular";
+  font-family: 'NotoSans-Regular';
   font-weight: 400;
-  src: url("//g.lazcdn.com/g/lzd/assets/1.2.13/font/EuclidCircularA-Regular.woff2")
-    format("woff2");
+  src: url('//g.lazcdn.com/g/lzd/assets/1.2.13/font/EuclidCircularA-Regular.woff2') format('woff2');
   font-display: fallback;
 }
 
 @font-face {
-  font-family: "NotoSans-Regular";
+  font-family: 'NotoSans-Regular';
   font-weight: 500;
-  src: url("//g.lazcdn.com/g/lzd/assets/1.2.13/font/EuclidCircularA-Medium.woff2")
-    format("woff2");
+  src: url('//g.lazcdn.com/g/lzd/assets/1.2.13/font/EuclidCircularA-Medium.woff2') format('woff2');
   font-display: fallback;
 }
 
 @font-face {
-  font-family: "NotoSans-Regular";
+  font-family: 'NotoSans-Regular';
   font-weight: 600;
-  src: url("//g.lazcdn.com/g/lzd/assets/1.2.13/font/EuclidCircularA-Bold.woff2")
-    format("woff2");
+  src: url('//g.lazcdn.com/g/lzd/assets/1.2.13/font/EuclidCircularA-Bold.woff2') format('woff2');
   font-display: fallback;
 }
 
 @font-face {
-  font-family: "NotoSans-Regular";
+  font-family: 'NotoSans-Regular';
   font-weight: 700;
-  src: url("//g.lazcdn.com/g/lzd/assets/1.2.13/font/EuclidCircularA-Bold.woff2")
-    format("woff2");
+  src: url('//g.lazcdn.com/g/lzd/assets/1.2.13/font/EuclidCircularA-Bold.woff2') format('woff2');
   font-display: fallback;
 }
 
 @font-face {
-  font-family: "Roboto";
+  font-family: 'Roboto';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
   src:
-    local("Roboto"),
-    local("Roboto-Regular"),
-    url("https://g.lazcdn.com/g/lzdfe/static/0.0.29/Roboto/latin.woff2")
-      format("woff2"),
-    url("https://g.lazcdn.com/g/lzdfe/static/0.0.29/Roboto/latin-ext.woff2")
-      format("woff2");
+    local('Roboto'),
+    local('Roboto-Regular'),
+    url('https://g.lazcdn.com/g/lzdfe/static/0.0.29/Roboto/latin.woff2') format('woff2'),
+    url('https://g.lazcdn.com/g/lzdfe/static/0.0.29/Roboto/latin-ext.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: "Roboto";
+  font-family: 'Roboto';
   font-style: normal;
   font-weight: 500;
   font-display: swap;
   src:
-    local("Roboto Medium"),
-    local("Roboto-Medium"),
-    url("https://g.lazcdn.com/g/lzdfe/static/0.0.29/Roboto-Medium/latin.woff2")
-      format("woff2");
+    local('Roboto Medium'),
+    local('Roboto-Medium'),
+    url('https://g.lazcdn.com/g/lzdfe/static/0.0.29/Roboto-Medium/latin.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: "Roboto-Regular";
+  font-family: 'Roboto-Regular';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
   src:
-    local("Roboto"),
-    local("Roboto-Regular"),
-    url("https://g.lazcdn.com/g/lzdfe/static/0.0.29/Roboto/latin.woff2")
-      format("woff2"),
-    url("https://g.lazcdn.com/g/lzdfe/static/0.0.29/Roboto/latin-ext.woff2")
-      format("woff2");
+    local('Roboto'),
+    local('Roboto-Regular'),
+    url('https://g.lazcdn.com/g/lzdfe/static/0.0.29/Roboto/latin.woff2') format('woff2'),
+    url('https://g.lazcdn.com/g/lzdfe/static/0.0.29/Roboto/latin-ext.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: "Roboto-Medium";
+  font-family: 'Roboto-Medium';
   font-style: normal;
   font-weight: 500;
   font-display: swap;
   src:
-    local("Roboto Medium"),
-    local("Roboto-Medium"),
-    url("https://g.lazcdn.com/g/lzdfe/static/0.0.29/Roboto-Medium/latin.woff2")
-      format("woff2");
+    local('Roboto Medium'),
+    local('Roboto-Medium'),
+    url('https://g.lazcdn.com/g/lzdfe/static/0.0.29/Roboto-Medium/latin.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: "lazada";
+  font-family: 'lazada';
   src:
-    url("https://g.lazcdn.com/g/lzdfe/static/0.0.48/iconfont-hp.eot?#iefix")
-      format("embedded-opentype"),
-    url("https://g.lazcdn.com/g/lzdfe/static/0.0.48/iconfont-hp.woff")
-      format("woff"),
-    url("https://g.lazcdn.com/g/lzdfe/static/0.0.48/iconfont-hp.ttf")
-      format("truetype");
+    url('https://g.lazcdn.com/g/lzdfe/static/0.0.48/iconfont-hp.eot?#iefix')
+      format('embedded-opentype'),
+    url('https://g.lazcdn.com/g/lzdfe/static/0.0.48/iconfont-hp.woff') format('woff'),
+    url('https://g.lazcdn.com/g/lzdfe/static/0.0.48/iconfont-hp.ttf') format('truetype');
   font-display: swap;
 }
 
@@ -176,7 +158,6 @@ body.product-page {
   text-decoration: none;
 }
 
-/* Preserve strikethrough on original prices */
 .home-price-deleted,
 .jfy-item:hover .home-price-deleted {
   text-decoration: line-through;
@@ -272,7 +253,7 @@ body.product-page {
 }
 
 .card-rec-rating-layer .rating::before {
-  content: "\e77e";
+  content: '\e77e';
 }
 
 .card-rec-rating-layer.checked .rating {

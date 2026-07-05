@@ -1,7 +1,3 @@
-/* Product Reviews Component Styles */
-
-/* @font-face declarations removed — consolidated in styles.css */
-
 .ui-icon {
   font-feature-settings: normal;
   font-variant: normal;
@@ -14,7 +10,6 @@
 }
 
 .ui-icon:before {
-  /* speak: none; - Removed as it's not a standard CSS property */
   vertical-align: middle;
   text-align: center;
   font-size: 16px;
@@ -29,11 +24,11 @@
 }
 
 .ui-icon-arrow-right:before {
-  content: "";
+  content: '';
 }
 
 .ui-icon-arrow-left:before {
-  content: "";
+  content: '';
 }
 
 .pager-btn {
@@ -108,7 +103,7 @@
 
 .pager-btn:after {
   text-align: center;
-  filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=0)";
+  filter: 'progid:DXImageTransform.Microsoft.Alpha(Opacity=0)';
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.5s;
@@ -183,14 +178,12 @@
 
 .pager:after {
   visibility: hidden;
-  content: " ";
+  content: ' ';
   clear: both;
   height: 0;
   font-size: 0;
   display: block;
 }
-
-/* .pager-pages base styling handled by more specific rules below */
 
 .pager-list {
   vertical-align: top;
@@ -277,7 +270,7 @@
 }
 
 .product-common-image:before {
-  content: "";
+  content: '';
   vertical-align: middle;
   width: 0;
   height: 100%;
@@ -293,7 +286,6 @@
   display: inline-block;
 }
 
-/* Container star display fix */
 .container-star {
   display: inline-flex;
   align-items: center;
@@ -386,7 +378,6 @@
   font-weight: 500;
 }
 
-/* Verified purchase styling */
 .product-page .product-info-review .mod-reviews .verify {
   color: #4caf50;
   font-size: 12px;
@@ -401,7 +392,6 @@
   height: 16px;
 }
 
-/* Star rating improvements */
 .product-page .product-info-review .rating-star {
   margin: 0;
   vertical-align: top;
@@ -412,7 +402,6 @@
   display: block;
 }
 
-/* Force horizontal star layout */
 .product-page .product-info-review .mod-rating .average .i-rate {
   display: inline-flex;
   flex-direction: row;
@@ -425,7 +414,6 @@
   vertical-align: top;
 }
 
-/* Progress bar styling */
 .product-page .product-review-progress {
   width: 138px;
   height: 12px;
@@ -457,7 +445,6 @@
   width: calc(var(--fill-percent, 0) * 1%);
 }
 
-/* Review item structure */
 .product-info-review .mod-reviews .item {
   color: gray;
   border-bottom: 1px solid #eff0f5;
@@ -543,7 +530,7 @@
 
 .product-info-review .mod-rating .content:after,
 .product-info-review .mod-rating .content:before {
-  content: "";
+  content: '';
   display: table;
 }
 
@@ -557,7 +544,7 @@
 
 .product-info-review .mod-rating .left:after,
 .product-info-review .mod-rating .left:before {
-  content: "";
+  content: '';
   display: table;
 }
 
@@ -591,8 +578,6 @@
   display: inline-flex;
   align-items: center;
 }
-
-/* .product-info-review .mod-rating .detail li .progress-title - display property removed due to float conflict */
 
 .product-page .product-info-review .mod-rating .detail li .percent {
   color: #212121;
@@ -637,12 +622,10 @@
   margin-bottom: 8px;
   font-size: 12px;
   line-height: 16px;
-  /* display: inline-block; - Removed due to float conflict */
 }
 
 .product-info-review .mod-reviews .item-title span {
   vertical-align: bottom;
-  /* display: inline-block; - Removed due to float conflict */
 }
 
 .product-info-review .mod-reviews .left {
@@ -655,7 +638,7 @@
 
 .product-info-review .mod-reviews .top:after,
 .product-info-review .mod-reviews .top:before {
-  content: "";
+  content: '';
   display: table;
 }
 
@@ -673,7 +656,7 @@
   float: right;
   font-size: 12px;
   line-height: 1.15;
-  /* display: inline-block; - Removed due to float conflict */
+
   overflow: hidden;
 }
 
@@ -684,7 +667,7 @@
 
 .product-info-review .mod-reviews .bottom:after,
 .product-info-review .mod-reviews .bottom:before {
-  content: "";
+  content: '';
   display: table;
 }
 
@@ -726,7 +709,7 @@
 }
 
 .seller-reply-wrapper:before {
-  content: " ";
+  content: ' ';
   border-bottom: 16px solid #f8f8f8;
   border-left: 8px solid transparent;
   border-right: 8px solid transparent;
@@ -742,10 +725,8 @@
   width: 20px;
   height: 20px;
   margin-right: 8px;
-  /* display: inline-block; - Removed due to float conflict */
 }
 
-/* Reviews pagination geometry */
 .product-page #pagination-container.review-pagination {
   height: 40px;
   min-height: 40px;
@@ -771,14 +752,10 @@
   margin: 0 4px;
 }
 
-.product-page
-  #pagination-container.review-pagination
-  .pager-item
-  + .pager-item {
+.product-page #pagination-container.review-pagination .pager-item + .pager-item {
   margin-left: 4px;
 }
 
-/* Pagination styling improvements */
 .product-page #pagination-container.review-pagination .pager-item {
   min-width: 32px;
   height: 32px;
@@ -795,17 +772,13 @@
   transition: all 0.2s ease;
 }
 
-.product-page
-  #pagination-container.review-pagination
-  .pager-item:hover:not([disabled]) {
+.product-page #pagination-container.review-pagination .pager-item:hover:not([disabled]) {
   background-color: #dadada;
   border-color: #dadada;
 }
 
 .product-page #pagination-container.review-pagination .pager-item.current,
-.product-page
-  #pagination-container.review-pagination
-  .pager-item.current:focus {
+.product-page #pagination-container.review-pagination .pager-item.current:focus {
   color: #fff;
   border-color: #1a9cb7;
   background: #1a9cb7;
@@ -818,7 +791,6 @@
   cursor: not-allowed;
 }
 
-/* Force arrow glyphs instead of icon-font fallback */
 .product-page #pagination-container.review-pagination .pager-item.prev,
 .product-page #pagination-container.review-pagination .pager-item.next {
   width: 32px;
@@ -829,10 +801,7 @@
 }
 
 .product-page #pagination-container.review-pagination .pager-item.prev .ui-icon,
-.product-page
-  #pagination-container.review-pagination
-  .pager-item.next
-  .ui-icon {
+.product-page #pagination-container.review-pagination .pager-item.next .ui-icon {
   display: none;
 }
 
@@ -848,27 +817,22 @@
   font-size: 18px;
   line-height: 30px;
   text-align: center;
-  content: "";
+  content: '';
 }
 
 .product-page #pagination-container.review-pagination .pager-item.prev::before {
-  content: "‹";
+  content: '‹';
 }
 
 .product-page #pagination-container.review-pagination .pager-item.next::before {
-  content: "›";
+  content: '›';
 }
 
-.product-page
-  #pagination-container.review-pagination
-  .pager-item.prev[disabled]::before,
-.product-page
-  #pagination-container.review-pagination
-  .pager-item.next[disabled]::before {
+.product-page #pagination-container.review-pagination .pager-item.prev[disabled]::before,
+.product-page #pagination-container.review-pagination .pager-item.next[disabled]::before {
   color: #d9d9d9;
 }
 
-/* Review item content structure */
 .product-info-review .mod-reviews .item-content {
   display: block;
   width: 100%;
@@ -882,7 +846,6 @@
   line-height: 1.15;
 }
 
-/* Review image styles (scoped to override styles.css conflicts) */
 .product-info-review .mod-reviews .review-image {
   padding: 16px 0 8px;
   display: block;
@@ -930,7 +893,6 @@
   background-size: contain;
 }
 
-/* PDP review section desktop alignment */
 .product-page .product-info-review {
   width: 100%;
   max-width: 988px;
@@ -1179,7 +1141,6 @@
   width: 1em;
   height: 1em;
   font-size: 1em;
-  /* display: inline-block; - Removed due to float conflict */
 }
 
 .product-info-review .mod-rating .average .container-star {
@@ -1204,7 +1165,6 @@
 
 .rating-star {
   position: relative;
-  /* display: inline-block; - Removed due to float conflict */
 }
 
 .rating-star-item {
@@ -1224,7 +1184,6 @@
 }
 
 .app-icon {
-  /* display: inline-block; - Removed due to float conflict */
   width: 1em;
   height: 1em;
 }
@@ -1251,11 +1210,10 @@ button {
 }
 
 button,
-#component [type="button"] {
+#component [type='button'] {
   appearance: button;
 }
 
-/* Review pagination additional styles */
 .product-info-review .pager-pages {
   display: inline-block;
 }
@@ -1283,7 +1241,6 @@ button,
 
 .product-info-review .pager-ellipsis {
   color: #1a9cb7;
-  /* display: inline-block; - Removed due to float conflict */
 }
 
 .product-info-review .pager-item:hover:not([disabled]) {
@@ -1332,9 +1289,6 @@ button,
   height: 94px;
 }
 
-/* ========================================================================
-   Questions about this product
-   ======================================================================== */
 .product-page .product-block-qna {
   width: 100%;
   max-width: 988px;
@@ -1361,10 +1315,7 @@ button,
   display: block;
 }
 
-.product-page
-  .product-block-qna
-  .mod-title
-  .product-info-section-title.outer-title {
+.product-page .product-block-qna .mod-title .product-info-section-title.outer-title {
   font-size: 16px;
   font-weight: 500;
   color: #212121;
@@ -1385,7 +1336,6 @@ button,
   color: #000;
 }
 
-/* ===== Empty state ===== */
 .product-page .product-block-qna .qna-empty {
   text-align: center;
   display: block;
@@ -1438,7 +1388,6 @@ button,
   font-size: inherit;
 }
 
-/* ===== Login tips ===== */
 .product-page .product-block-qna .qna-login-tips {
   margin-top: 10px;
 }
@@ -1452,7 +1401,6 @@ button,
   text-decoration: underline;
 }
 
-/* ===== Section title ===== */
 .product-page .product-block-qna .qna-section-title {
   color: #212121;
   border-bottom: 1px solid #eff0f5;
@@ -1461,7 +1409,6 @@ button,
   font-size: 15px;
 }
 
-/* ===== Populated state (questions list) ===== */
 .product-page .product-block-qna .qna-list {
   list-style: none;
   margin: 0;

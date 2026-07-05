@@ -6,14 +6,14 @@ import {
   buildStarsInnerHtml,
   buildSimpleStarsHtml,
   buildSolidStarSvg,
-} from "./rating-renderer.js";
-import { getCurrentProductId } from "./utils.js";
+} from './rating-renderer.js';
+import { getCurrentProductId } from './utils.js';
 
 let currentProduct = null;
 let currentPage = 1;
 let reviewsPerPage = 20;
-let currentFilter = "all";
-let currentSort = "relevance";
+let currentFilter = 'all';
+let currentSort = 'relevance';
 
 function toSafeNumber(value, fallback = 0) {
   const parsed = Number(value);
@@ -22,7 +22,7 @@ function toSafeNumber(value, fallback = 0) {
 
 function normalizeReviewRating(rawRating) {
   const rating = clampRating(rawRating);
-  // Distribution buckets are integer star levels (1..5)
+
   return Math.max(1, Math.min(5, Math.round(rating)));
 }
 
@@ -56,13 +56,10 @@ function calculateSummaryFromReviews(reviews) {
 
 function getReviewSummary(product) {
   const fromData = product?.reviews?.summary;
-  if (fromData && typeof fromData === "object") {
+  if (fromData && typeof fromData === 'object') {
     return {
       averageRating: clampRating(fromData.averageRating),
-      totalRatings: Math.max(
-        0,
-        Math.floor(toSafeNumber(fromData.totalRatings)),
-      ),
+      totalRatings: Math.max(0, Math.floor(toSafeNumber(fromData.totalRatings))),
       starDistribution: Object.fromEntries(
         [1, 2, 3, 4, 5].map((n) => [
           n,
@@ -77,15 +74,15 @@ function getReviewSummary(product) {
 function renderStarsForDisplay(rating) {
   return (
     '<div class="i-rate"><div class="container-star" style="width: 166.25px; height: 33.25px;">' +
-    buildStarsInnerHtml(rating, "", "review_summary_star") +
-    "</div></div>"
+    buildStarsInnerHtml(rating, '', 'review_summary_star') +
+    '</div></div>'
   );
 }
 
 function renderRatingSummary(summary) {
-  const avgRating = document.getElementById("avg-rating");
-  const totalRatings = document.getElementById("total-ratings");
-  const avgStars = document.getElementById("avg-stars");
+  const avgRating = document.getElementById('avg-rating');
+  const totalRatings = document.getElementById('total-ratings');
+  const avgStars = document.getElementById('avg-stars');
   const safeSummary = summary || {};
   const averageRating = clampRating(safeSummary.averageRating);
   const total = Math.max(0, Math.floor(toSafeNumber(safeSummary.totalRatings)));
@@ -96,7 +93,7 @@ function renderRatingSummary(summary) {
 }
 
 function renderStarDistribution(distribution) {
-  const container = document.getElementById("star-distribution");
+  const container = document.getElementById('star-distribution');
   if (!container) return;
   const safeDistribution = distribution || {};
   const counts = [1, 2, 3, 4, 5].map((n) =>
@@ -105,12 +102,12 @@ function renderStarDistribution(distribution) {
   const total = counts.reduce((sum, c) => sum + c, 0);
 
   const stars = [5, 4, 3, 2, 1].map((value) => ({
-    label: value + " star",
+    label: value + ' star',
     count: counts[value - 1],
     value,
   }));
 
-  let html = "";
+  let html = '';
   stars.forEach((star) => {
     const percentage = total > 0 ? (star.count / total) * 100 : 0;
     html += `
@@ -129,7 +126,7 @@ function renderStarDistribution(distribution) {
               </div>
             `,
               )
-              .join("")}
+              .join('')}
           </div>
         </div>
         <span class="progress-wrap">
@@ -173,10 +170,10 @@ function buildReviewBottomHtml(helpfulCount) {
 function renderReviewItem(review) {
   const verifiedImg = review.verified
     ? '<img class="verify-image" width="15" height="16" src="https://img.lazcdn.com/g/tps/tfs/TB1bOqBeb_I8KJjy1XaXXbsxpXa-30-32.png"><span class="verify">Verified Purchase</span>'
-    : "";
+    : '';
 
   let html = `
-    <div class="item" data-review-id="${review.id || ""}">
+    <div class="item" data-review-id="${review.id || ''}">
       <div class="top">
         <div class="container-star star-container left" style="width: 83.125px; height: 16.625px;">
           ${buildSimpleStarsHtml(review.rating)}
@@ -205,7 +202,7 @@ function renderReviewItem(review) {
             </div>
           `,
             )
-            .join("")}
+            .join('')}
         </div>
       </div>
     `;
@@ -233,35 +230,35 @@ function renderReviewItem(review) {
     `;
   }
 
-  html += "</div>";
+  html += '</div>';
   return html;
 }
 
 function formatDate(dateStr) {
-  if (!dateStr) return "";
+  if (!dateStr) return '';
   const date = new Date(dateStr);
-  const day = String(date.getDate()).padStart(2, "0");
-  const month = date.toLocaleDateString("en-GB", { month: "short" });
+  const day = String(date.getDate()).padStart(2, '0');
+  const month = date.toLocaleDateString('en-GB', { month: 'short' });
   const year = date.getFullYear();
-  return day + " " + month + " " + year;
+  return day + ' ' + month + ' ' + year;
 }
 
 function filterAndSortReviews(reviews) {
   let filtered = [...reviews];
 
-  if (currentFilter !== "all") {
+  if (currentFilter !== 'all') {
     const starValue = parseInt(currentFilter, 10);
     filtered = filtered.filter((r) => r.rating === starValue);
   }
 
   switch (currentSort) {
-    case "most-recent":
+    case 'most-recent':
       filtered.sort((a, b) => new Date(b.date) - new Date(a.date));
       break;
-    case "rating-high-low":
+    case 'rating-high-low':
       filtered.sort((a, b) => (b.rating || 0) - (a.rating || 0));
       break;
-    case "rating-low-high":
+    case 'rating-low-high':
       filtered.sort((a, b) => (a.rating || 0) - (b.rating || 0));
       break;
     default:
@@ -272,7 +269,7 @@ function filterAndSortReviews(reviews) {
 }
 
 function renderReviews(reviews) {
-  const container = document.getElementById("reviews-list");
+  const container = document.getElementById('reviews-list');
   if (!container) return;
 
   if (!Array.isArray(reviews) || reviews.length === 0) {
@@ -285,7 +282,7 @@ function renderReviews(reviews) {
   const endIndex = startIndex + reviewsPerPage;
   const pageReviews = processedReviews.slice(startIndex, endIndex);
 
-  let html = "";
+  let html = '';
   pageReviews.forEach((review) => {
     html += renderReviewItem(review);
   });
@@ -296,20 +293,20 @@ function renderReviews(reviews) {
 }
 
 function renderPagination(totalReviews) {
-  const container = document.getElementById("pagination-container");
+  const container = document.getElementById('pagination-container');
   if (!container) return;
 
   const totalPages = Math.ceil(totalReviews / reviewsPerPage);
 
   if (totalPages <= 1) {
-    container.querySelector(".pager-pages").innerHTML = "";
+    container.querySelector('.pager-pages').innerHTML = '';
     return;
   }
 
-  const pagesContainer = container.querySelector(".pager-pages");
+  const pagesContainer = container.querySelector('.pager-pages');
   let html =
     '<button type="button" class="pager-btn pager-btn-normal pager-btn-medium pager-item prev" ' +
-    (currentPage === 1 ? "disabled" : "") +
+    (currentPage === 1 ? 'disabled' : '') +
     ' data-page="' +
     (currentPage - 1) +
     '"><i class="ui-icon ui-icon-arrow-left ui-icon-medium ui-icon-first"></i></button>';
@@ -317,10 +314,10 @@ function renderPagination(totalReviews) {
   html += '<div class="pager-list">';
   const pageNumbers = getPageNumbers(currentPage, totalPages);
   pageNumbers.forEach((page) => {
-    if (page === "...") {
+    if (page === '...') {
       html += '<span class="pager-ellipsis">...</span>';
     } else {
-      const isCurrent = page === currentPage ? "current" : "";
+      const isCurrent = page === currentPage ? 'current' : '';
       html +=
         '<button type="button" class="pager-btn pager-btn-normal pager-btn-medium pager-item ' +
         isCurrent +
@@ -328,22 +325,22 @@ function renderPagination(totalReviews) {
         page +
         '">' +
         page +
-        "</button>";
+        '</button>';
     }
   });
-  html += "</div>";
+  html += '</div>';
 
   html +=
     '<button type="button" class="pager-btn pager-btn-normal pager-btn-medium pager-item next" ' +
-    (currentPage === totalPages ? "disabled" : "") +
+    (currentPage === totalPages ? 'disabled' : '') +
     ' data-page="' +
     (currentPage + 1) +
     '"><i class="ui-icon ui-icon-arrow-right ui-icon-medium ui-icon-last"></i></button>';
 
   pagesContainer.innerHTML = html;
 
-  pagesContainer.querySelectorAll("[data-page]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
+  pagesContainer.querySelectorAll('[data-page]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
       goToPage(Number(btn.dataset.page));
     });
   });
@@ -359,7 +356,7 @@ function getPageNumbers(current, total) {
     pages.push(1);
 
     if (current > delta + 2) {
-      pages.push("...");
+      pages.push('...');
     }
 
     const start = Math.max(2, current - delta);
@@ -370,7 +367,7 @@ function getPageNumbers(current, total) {
     }
 
     if (current < total - delta - 1) {
-      pages.push("...");
+      pages.push('...');
     }
 
     pages.push(total);
@@ -382,10 +379,7 @@ function getPageNumbers(current, total) {
 function goToPage(page) {
   const reviews = currentProduct?.reviews?.reviews;
   if (!Array.isArray(reviews)) return;
-  const totalPages = Math.max(
-    1,
-    Math.ceil(filterAndSortReviews(reviews).length / reviewsPerPage),
-  );
+  const totalPages = Math.max(1, Math.ceil(filterAndSortReviews(reviews).length / reviewsPerPage));
   if (page < 1 || page > totalPages) return;
   currentPage = page;
   renderReviews(currentProduct.reviews.reviews);
@@ -393,34 +387,34 @@ function goToPage(page) {
 }
 
 function scrollToReviews() {
-  const reviewsSection = document.getElementById("reviews-section");
+  const reviewsSection = document.getElementById('reviews-section');
   if (reviewsSection) {
-    reviewsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    reviewsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 }
 
 function openDropdown(dropdown) {
   if (!dropdown) return;
-  dropdown.classList.remove("closing", "opening");
-  dropdown.classList.add("show");
+  dropdown.classList.remove('closing', 'opening');
+  dropdown.classList.add('show');
   void dropdown.offsetWidth;
-  dropdown.classList.add("opening");
-  dropdown.addEventListener("animationend", function onOpenEnd(e) {
-    if (e.animationName === "expandInDown") {
-      dropdown.classList.remove("opening");
-      dropdown.removeEventListener("animationend", onOpenEnd);
+  dropdown.classList.add('opening');
+  dropdown.addEventListener('animationend', function onOpenEnd(e) {
+    if (e.animationName === 'expandInDown') {
+      dropdown.classList.remove('opening');
+      dropdown.removeEventListener('animationend', onOpenEnd);
     }
   });
 }
 
 function closeDropdown(dropdown) {
-  if (!dropdown || !dropdown.classList.contains("show")) return;
-  dropdown.classList.remove("opening");
-  dropdown.classList.add("closing");
-  dropdown.addEventListener("animationend", function onCloseEnd(e) {
-    if (e.animationName === "expandOutUp") {
-      dropdown.classList.remove("show", "closing");
-      dropdown.removeEventListener("animationend", onCloseEnd);
+  if (!dropdown || !dropdown.classList.contains('show')) return;
+  dropdown.classList.remove('opening');
+  dropdown.classList.add('closing');
+  dropdown.addEventListener('animationend', function onCloseEnd(e) {
+    if (e.animationName === 'expandOutUp') {
+      dropdown.classList.remove('show', 'closing');
+      dropdown.removeEventListener('animationend', onCloseEnd);
     }
   });
 }
@@ -432,9 +426,9 @@ function setDropdownState(dropdown, show) {
 
 function wireDropdown(oper, dropdown, other) {
   if (!oper || !dropdown) return;
-  oper.addEventListener("click", (e) => {
+  oper.addEventListener('click', (e) => {
     e.stopPropagation();
-    const show = !dropdown.classList.contains("show");
+    const show = !dropdown.classList.contains('show');
     setDropdownState(dropdown, show);
     if (show && other) setDropdownState(other, false);
   });
@@ -443,14 +437,14 @@ function wireDropdown(oper, dropdown, other) {
 function wireOptions(selector, key, setVal, labelId, dropdown) {
   const options = document.querySelectorAll(selector);
   options.forEach((option) => {
-    option.addEventListener("click", (e) => {
+    option.addEventListener('click', (e) => {
       e.stopPropagation();
       setVal(option.dataset[key]);
       currentPage = 1;
       options.forEach((opt) => {
-        opt.classList.remove("active");
+        opt.classList.remove('active');
       });
-      option.classList.add("active");
+      option.classList.add('active');
       document.getElementById(labelId).textContent = option.textContent;
       if (dropdown) setDropdownState(dropdown, false);
       if (currentProduct && currentProduct.reviews) {
@@ -461,16 +455,15 @@ function wireOptions(selector, key, setVal, labelId, dropdown) {
 }
 
 function initDropdowns() {
-  const filterOper = document.getElementById("filter-oper");
-  const filterDropdown = document.getElementById("filter-dropdown");
-  const sortOper = document.getElementById("sort-oper");
-  const sortDropdown = document.getElementById("sort-dropdown");
+  const filterOper = document.getElementById('filter-oper');
+  const filterDropdown = document.getElementById('filter-dropdown');
+  const sortOper = document.getElementById('sort-oper');
+  const sortDropdown = document.getElementById('sort-dropdown');
 
   wireDropdown(filterOper, filterDropdown, sortDropdown);
   wireDropdown(sortOper, sortDropdown, filterDropdown);
 
-  // Close dropdowns when clicking outside
-  document.addEventListener("click", (e) => {
+  document.addEventListener('click', (e) => {
     [
       [filterOper, filterDropdown],
       [sortOper, sortDropdown],
@@ -482,19 +475,13 @@ function initDropdowns() {
   });
 
   wireOptions(
-    ".filter-option",
-    "filter",
+    '.filter-option',
+    'filter',
     (v) => (currentFilter = v),
-    "filter-current",
+    'filter-current',
     filterDropdown,
   );
-  wireOptions(
-    ".sort-option",
-    "sort",
-    (v) => (currentSort = v),
-    "sort-current",
-    sortDropdown,
-  );
+  wireOptions('.sort-option', 'sort', (v) => (currentSort = v), 'sort-current', sortDropdown);
 }
 
 export function initReviews(products) {
@@ -505,9 +492,8 @@ export function initReviews(products) {
 
   if (!currentProduct || !currentProduct.reviews) {
     const reviewsSection =
-      document.getElementById("reviews-section") ||
-      document.querySelector(".product-info-review");
-    if (reviewsSection) reviewsSection.style.display = "none";
+      document.getElementById('reviews-section') || document.querySelector('.product-info-review');
+    if (reviewsSection) reviewsSection.style.display = 'none';
     return;
   }
 
@@ -517,7 +503,7 @@ export function initReviews(products) {
   renderStarDistribution(summary.starDistribution || {});
   renderReviews(reviewItems);
 
-  const titleEl = document.getElementById("reviews-title");
+  const titleEl = document.getElementById('reviews-title');
   if (titleEl) {
     titleEl.textContent = `Ratings & Reviews of ${currentProduct.title}`;
   }
