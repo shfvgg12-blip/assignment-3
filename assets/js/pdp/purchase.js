@@ -1,5 +1,8 @@
-const SKU_CHECK_SVG =
-  '<svg class="app-icon-glyph app-icon svg-font" viewBox="0 0 1024 1024"><use href="#appicon_checkOrange"></use></svg>';
+import { cloneTemplate, setText, setSrc, clearNode } from '../template-utils.js';
+
+function createCheckSvg() {
+  return cloneTemplate('template-pdp-check-svg');
+}
 
 export function updateSKUSelection(product) {
   const skuProps = document.querySelectorAll('.sku-selector .sku-prop');
@@ -21,6 +24,7 @@ export function updateSKUSelection(product) {
   }
 
   const colorProp = skuProps[0];
+
   function renderColorOptions() {
     if (!colorOptions.length) {
       colorProp.style.display = 'none';
@@ -28,59 +32,50 @@ export function updateSKUSelection(product) {
     }
 
     const selectedOption =
-      colorOptions.find(function (option) {
-        return option.selected;
-      }) || colorOptions[0];
+      colorOptions.find((option) => option.selected) || colorOptions[0];
 
     colorProp.style.display = '';
-    colorProp.innerHTML =
-      '<div class="product-info-section sku-prop-selection"><h6 class="section-title">' +
-      (product.colorLabel || 'Color Family') +
-      '</h6>' +
-      '<div class="section-content"><div class="sku-prop-content-header"><span class="sku-name">' +
-      selectedOption.name +
-      '</span></div>' +
-      '<div class="sku-prop-content sku-prop-content-color">' +
-      colorOptions
-        .map(function (option, index) {
-          const className = option.selected
-            ? 'sku-variable-img-wrap-selected'
-            : 'sku-variable-img-wrap';
-          const check = option.selected
-            ? '<span class="svg-icon svg-icon-name-option-checked sku-variable-img-icon">' +
-              SKU_CHECK_SVG +
-              '</span>'
-            : '';
-          const image = normalizeImageUrl(option.image) || normalizeImageUrl(fallbackImage);
-          return (
-            '<span class="' +
-            className +
-            '" data-index="' +
-            index +
-            '" title="' +
-            option.name +
-            '"><div class="product-common-image sku-variable-img"><div class="lazyload-wrapper"><img class="image" alt="' +
-            option.name +
-            '" src="' +
-            image +
-            '" onerror="this.onerror=null;this.src=\'' +
-            normalizeImageUrl(fallbackImage) +
-            '\';"></div></div>' +
-            check +
-            '</span>'
-          );
-        })
-        .join('') +
-      '</div></div></div><span class="product-center-target"></span>';
+    clearNode(colorProp);
+
+    const sectionFrag = cloneTemplate('template-pdp-color-sku-section');
+    const title = sectionFrag.querySelector('.section-title');
+    if (title) title.textContent = product.colorLabel || 'Color Family';
+    const nameEl = sectionFrag.querySelector('.sku-name');
+    if (nameEl) nameEl.textContent = selectedOption.name;
+    const contentDiv = sectionFrag.querySelector('.sku-prop-content-color');
+
+    colorOptions.forEach(function (option, index) {
+      const optFrag = cloneTemplate('template-pdp-color-sku');
+      const span = optFrag.firstElementChild;
+      const selected = option.selected;
+      span.className = selected ? 'sku-variable-img-wrap-selected' : 'sku-variable-img-wrap';
+      span.setAttribute('data-index', index);
+      span.title = option.name;
+      const img = optFrag.querySelector('img');
+      if (img) {
+        img.alt = option.name;
+        img.src = normalizeImageUrl(option.image) || normalizeImageUrl(fallbackImage);
+      }
+      if (selected) {
+        const checkSpan = document.createElement('span');
+        checkSpan.className = 'svg-icon svg-icon-name-option-checked sku-variable-img-icon';
+        const svgFrag = createCheckSvg();
+        checkSpan.appendChild(svgFrag);
+        span.appendChild(checkSpan);
+      }
+      contentDiv.appendChild(optFrag);
+    });
+
+    colorProp.appendChild(sectionFrag);
   }
 
   renderColorOptions();
   if (colorOptions.length && !colorProp.dataset.colorListener) {
     colorProp.dataset.colorListener = 'true';
     colorProp.addEventListener('click', function (e) {
-      const wrap = e.target.closest('.sku-variable-img-wrap, .sku-variable-img-wrap-selected');
-      if (!wrap) return;
-      const index = Number(wrap.getAttribute('data-index'));
+      const wrapperElement = e.target.closest('.sku-variable-img-wrap, .sku-variable-img-wrap-selected');
+      if (!wrapperElement) return;
+      const index = Number(wrapperElement.getAttribute('data-index'));
       if (isNaN(index) || index < 0 || index >= colorOptions.length) return;
       colorOptions.forEach(function (option, i) {
         option.selected = i === index;
@@ -90,6 +85,7 @@ export function updateSKUSelection(product) {
   }
 
   const storageProp = skuProps[1];
+
   function renderStorageOptions() {
     if (!storageProp || !variantOptions.length) {
       if (storageProp) storageProp.style.display = 'none';
@@ -104,49 +100,44 @@ export function updateSKUSelection(product) {
     }
 
     storageProp.style.display = '';
-    storageProp.innerHTML =
-      '<div class="product-info-section sku-prop-selection"><h6 class="section-title">' +
-      variantLabel +
-      '</h6>' +
-      '<div class="section-content"><div class="sku-prop-content-header"><span class="sku-name">' +
-      variantOptions[selectedIndex] +
-      '</span></div>' +
-      '<div class="sku-prop-content sku-prop-content-storage">' +
-      variantOptions
-        .map(function (option, index) {
-          const className =
-            index === selectedIndex ? 'sku-variable-name-selected' : 'sku-variable-name';
-          const check =
-            index === selectedIndex
-              ? '<span class="svg-icon svg-icon-name-option-checked sku-variable-name-icon">' +
-                SKU_CHECK_SVG +
-                '</span>'
-              : '';
-          return (
-            '<span class="' +
-            className +
-            '" data-index="' +
-            index +
-            '" title="' +
-            option +
-            '"><span class="sku-variable-name-text">' +
-            option +
-            '</span>' +
-            check +
-            '</span>'
-          );
-        })
-        .join('') +
-      '</div></div></div><span class="product-center-target"></span>';
+    clearNode(storageProp);
+
+    const sectionFrag = cloneTemplate('template-pdp-storage-sku-section');
+    const title = sectionFrag.querySelector('.section-title');
+    if (title) title.textContent = variantLabel;
+    const nameEl = sectionFrag.querySelector('.sku-name');
+    if (nameEl) nameEl.textContent = variantOptions[selectedIndex];
+    const contentDiv = sectionFrag.querySelector('.sku-prop-content-storage');
+
+    variantOptions.forEach(function (option, index) {
+      const optFrag = cloneTemplate('template-pdp-storage-sku');
+      const span = optFrag.firstElementChild;
+      const selected = index === selectedIndex;
+      span.className = selected ? 'sku-variable-name-selected' : 'sku-variable-name';
+      span.setAttribute('data-index', index);
+      span.title = option;
+      const textSpan = optFrag.querySelector('.sku-variable-name-text');
+      if (textSpan) textSpan.textContent = option;
+      if (selected) {
+        const checkSpan = document.createElement('span');
+        checkSpan.className = 'svg-icon svg-icon-name-option-checked sku-variable-name-icon';
+        const svgFrag = createCheckSvg();
+        checkSpan.appendChild(svgFrag);
+        span.appendChild(checkSpan);
+      }
+      contentDiv.appendChild(optFrag);
+    });
+
+    storageProp.appendChild(sectionFrag);
   }
 
   renderStorageOptions();
   if (storageProp && variantOptions.length && !storageProp.dataset.storageListener) {
     storageProp.dataset.storageListener = 'true';
     storageProp.addEventListener('click', function (e) {
-      const wrap = e.target.closest('.sku-variable-name, .sku-variable-name-selected');
-      if (!wrap) return;
-      const index = Number(wrap.getAttribute('data-index'));
+      const wrapperElement = e.target.closest('.sku-variable-name, .sku-variable-name-selected');
+      if (!wrapperElement) return;
+      const index = Number(wrapperElement.getAttribute('data-index'));
       if (isNaN(index) || index < 0 || index >= variantOptions.length) return;
       product.selectedStorageIndex = index;
       renderStorageOptions();
@@ -158,22 +149,11 @@ export function updateCartButtons(product) {
   const cartConcern = document.querySelector('.product-cart-concern');
   if (!cartConcern) return;
 
+  clearNode(cartConcern);
+
   const inStock = product.inStock !== false;
-  if (inStock) {
-    cartConcern.innerHTML =
-      '<button class="add-to-cart-buy-now-btn product-button product-button-type-text product-button-theme-primary product-button-size-xl" type="button">' +
-      '<span class="product-button-text"><span>Buy Now</span></span>' +
-      '</button>' +
-      '<button class="add-to-cart-buy-now-btn product-button product-button-type-text product-button-theme-orange product-button-size-xl" type="button">' +
-      '<span class="product-button-text"><span>Add to Cart</span></span>' +
-      '</button>';
-  } else {
-    cartConcern.innerHTML =
-      '<div class="product-out-of-stock">Out of stock</div>' +
-      '<button class="add-to-cart-buy-now-btn product-button product-button-type-text product-button-theme-wishlist product-button-size-xl" type="button">' +
-      '<span class="product-button-text"><span><i class="wishlist-heart">♡</i> Add to Wishlist</span></span>' +
-      '</button>';
-  }
+  const fragment = cloneTemplate(inStock ? 'template-pdp-cart-instock' : 'template-pdp-cart-outofstock');
+  cartConcern.appendChild(fragment);
 }
 
 export function initQuantityControls() {

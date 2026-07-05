@@ -3092,7 +3092,7 @@
   margin: 0 -6px;
 }
 
-.product-page .product-related .jfy-item {
+.product-page .product-related .just-for-you-item {
   width: 188px;
   margin: 0 6px 12px;
   min-height: 0;
@@ -3100,7 +3100,7 @@
   vertical-align: top;
 }
 
-.product-page .product-related .jfy-item-image {
+.product-page .product-related .just-for-you-item-image {
   width: 188px;
   height: 188px;
   display: inline-block;
@@ -3108,7 +3108,7 @@
   overflow: hidden;
 }
 
-.product-page .product-related .jfy-item-image img {
+.product-page .product-related .just-for-you-item-image img {
   width: 100%;
   height: 100%;
   display: block;

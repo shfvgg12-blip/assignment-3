@@ -1,17 +1,12 @@
-import {
-  STAR_PATH,
-  STAR_FILLED_COLOR,
-  STAR_EMPTY_COLOR,
-  clampRating,
-  buildStarsInnerHtml,
-  buildSimpleStarsHtml,
-  buildSolidStarSvg,
-} from './rating-renderer.js';
+import { buildStarsInnerHtml, buildSimpleStarsHtml, buildSolidStarSvg, clampRating } from './rating-renderer.js';
 import { getCurrentProductId } from './utils.js';
+import { cloneTemplate, setText, clearNode } from './template-utils.js';
+
+const REVIEWS_PER_PAGE = 20;
+const PAGINATION_DELTA = 2;
 
 let currentProduct = null;
 let currentPage = 1;
-let reviewsPerPage = 20;
 let currentFilter = 'all';
 let currentSort = 'relevance';
 
@@ -21,9 +16,7 @@ function toSafeNumber(value, fallback = 0) {
 }
 
 function normalizeReviewRating(rawRating) {
-  const rating = clampRating(rawRating);
-
-  return Math.max(1, Math.min(5, Math.round(rating)));
+  return Math.max(1, Math.min(5, Math.round(clampRating(rawRating))));
 }
 
 function calculateSummaryFromReviews(reviews) {
@@ -101,137 +94,36 @@ function renderStarDistribution(distribution) {
   );
   const total = counts.reduce((sum, c) => sum + c, 0);
 
-  const stars = [5, 4, 3, 2, 1].map((value) => ({
-    label: value + ' star',
-    count: counts[value - 1],
-    value,
-  }));
+  clearNode(container);
 
-  let html = '';
-  stars.forEach((star) => {
-    const percentage = total > 0 ? (star.count / total) * 100 : 0;
-    html += `
-      <li>
-        <div class="container-star progress-title" style="width: 79.8px; height: 15.96px;">
-          <div class="i-rate">
-            ${[1, 2, 3, 4, 5]
-              .map(
-                (i) => `
-              <div class="rating-star rating-star-readonly">
-                <div class="rating-star-item">
-                  <svg width="100%" height="100%" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    ${buildSolidStarSvg(i, star.value)}
-                  </svg>
-                </div>
-              </div>
-            `,
-              )
-              .join('')}
-          </div>
-        </div>
-        <span class="progress-wrap">
-          <div class="product-review-progress">
-            <div class="bar bg"></div>
-            <div class="bar fg" style="--fill-percent:${Math.max(0, Math.min(100, percentage)).toFixed(5)};"></div>
-          </div>
-        </span>
-        <span class="percent">${star.count}</span>
-      </li>
-    `;
+  [5, 4, 3, 2, 1].forEach((starValue) => {
+    const count = counts[starValue - 1];
+    const percentage = total > 0 ? (count / total) * 100 : 0;
+
+    const fragment = cloneTemplate('template-star-dist-row');
+    const iRate = fragment.querySelector('.i-rate');
+    if (iRate) {
+      let starsHtml = '';
+      for (let i = 1; i <= 5; i++) {
+        starsHtml +=
+          '<div class="rating-star rating-star-readonly">' +
+          '<div class="rating-star-item">' +
+          '<svg width="100%" height="100%" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          buildSolidStarSvg(i, starValue) +
+          '</svg>' +
+          '</div></div>';
+      }
+      iRate.innerHTML = starsHtml;
+    }
+    const fgBar = fragment.querySelector('.bar.fg');
+    if (fgBar) {
+      fgBar.style.setProperty('--fill-percent', Math.max(0, Math.min(100, percentage)).toFixed(5));
+    }
+    const percentSpan = fragment.querySelector('.percent');
+    if (percentSpan) percentSpan.textContent = String(count);
+
+    container.appendChild(fragment);
   });
-  container.innerHTML = html;
-}
-
-const LIKE_SVG =
-  '<svg class="app-icon-glyph app-icon svg-font like-icon" viewBox="0 0 1024 1024"><path d="M136.533333 849.066667h140.8v-426.666667H136.533333v426.666667z m785.066667-388.266667c0-38.4-34.133333-72.533333-72.533333-72.533333h-226.133334l34.133334-162.133334V213.333333c0-12.8-4.266667-29.866667-17.066667-38.4l-38.4-38.4-230.4 234.666667c-12.8 12.8-21.333333 34.133333-21.333333 51.2v354.133333c0 38.4 34.133333 72.533333 72.533333 72.533334h320c29.866667 0 55.466667-17.066667 64-42.666667l106.666667-251.733333c4.266667-8.533333 4.266667-17.066667 4.266666-25.6v-68.266667h4.266667z"></path></svg>';
-
-const OPER_SVG =
-  '<svg class="app-icon-glyph app-icon svg-font oper-icon" viewBox="0 0 1024 1024"><path d="M512 682.666667c46.933333 0 85.333333 38.4 85.333333 85.333333s-38.4 85.333333-85.333333 85.333333-85.333333-38.4-85.333333-85.333333 38.4-85.333333 85.333333-85.333333z m0-85.333334c-46.933333 0-85.333333-38.4-85.333333-85.333333s38.4-85.333333 85.333333-85.333333 85.333333 38.4 85.333333 85.333333-38.4 85.333333-85.333333 85.333333z m0-256c-46.933333 0-85.333333-38.4-85.333333-85.333333s38.4-85.333333 85.333333-85.333333 85.333333 38.4 85.333333 85.333333-38.4 85.333333-85.333333 85.333333z"></path></svg>';
-
-function buildReviewBottomHtml(helpfulCount) {
-  return `
-        <div class="bottom">
-          <span class="left">
-            <span class="left-content">
-              ${LIKE_SVG}
-              <span class="">${helpfulCount}</span>
-            </span>
-          </span>
-          <span class="right">
-            <span class="oper-wrap">
-              <span>
-                ${OPER_SVG}
-              </span>
-            </span>
-          </span>
-        </div>`;
-}
-
-function renderReviewItem(review) {
-  const verifiedImg = review.verified
-    ? '<img class="verify-image" width="15" height="16" src="https://img.lazcdn.com/g/tps/tfs/TB1bOqBeb_I8KJjy1XaXXbsxpXa-30-32.png"><span class="verify">Verified Purchase</span>'
-    : '';
-
-  let html = `
-    <div class="item" data-review-id="${review.id || ''}">
-      <div class="top">
-        <div class="container-star star-container left" style="width: 83.125px; height: 16.625px;">
-          ${buildSimpleStarsHtml(review.rating)}
-        </div>
-        <span class="title right">${formatDate(review.date)}</span>
-      </div>
-      <div class="middle">
-        <span>${review.reviewerName}</span>
-        <span>${verifiedImg}</span>
-      </div>
-      <div class="item-content">
-        <div class="content">${review.content}</div>
-  `;
-
-  if (review.images && review.images.length > 0) {
-    html += `
-      <div class="review-image">
-        <div class="review-image-list">
-          ${review.images
-            .map(
-              (img) => `
-            <div class="product-common-image review-image-item">
-              <div class="lazyload-wrapper">
-                <div class="image" style="background-image: url('${img}');" onerror="this.parentElement.parentElement.style.display='none'"></div>
-              </div>
-            </div>
-          `,
-            )
-            .join('')}
-        </div>
-      </div>
-    `;
-  }
-
-  html += `
-        ${buildReviewBottomHtml(review.helpfulCount || 0)}
-        <div class="dialogs"></div>
-      </div>
-  `;
-
-  if (review.sellerReply) {
-    html += `
-      <div class="seller-reply-wrapper">
-        <div class="item-content item-content-seller-reply">
-          <div class="item-title">
-            <img class="seller-reply-badge" src="https://img.lazcdn.com/g/tps/tfs/TB1dNTKpqQoBKNjSZJnXXaw9VXa-24-24.png_80x80q80.png_.webp">
-            <span>Seller Response - ${formatDate(review.sellerReply.date)}</span>
-          </div>
-          <div class="content">${review.sellerReply.content}</div>
-          ${buildReviewBottomHtml(0)}
-          <div class="dialogs"></div>
-        </div>
-      </div>
-    `;
-  }
-
-  html += '</div>';
-  return html;
 }
 
 function formatDate(dateStr) {
@@ -241,6 +133,84 @@ function formatDate(dateStr) {
   const month = date.toLocaleDateString('en-GB', { month: 'short' });
   const year = date.getFullYear();
   return day + ' ' + month + ' ' + year;
+}
+
+function renderReviewItem(review) {
+  const fragment = cloneTemplate('template-review-item');
+
+  const itemDiv = fragment.querySelector('.item');
+  if (itemDiv) itemDiv.dataset.reviewId = String(review.id || '');
+
+  // Stars
+  const starContainer = fragment.querySelector('.container-star.star-container');
+  if (starContainer) {
+    starContainer.innerHTML = buildSimpleStarsHtml(review.rating);
+  }
+
+  // Date
+  const dateEl = fragment.querySelector('.title.right');
+  if (dateEl) dateEl.textContent = formatDate(review.date);
+
+  // Reviewer name
+  const middle = fragment.querySelector('.middle');
+  if (middle) {
+    const spans = middle.querySelectorAll('span');
+    if (spans[0]) spans[0].textContent = review.reviewerName || 'Anonymous';
+    if (spans[1]) {
+      if (review.verified) {
+        const verifiedWrap = document.createElement('span');
+        const vImg = document.createElement('img');
+        vImg.className = 'verify-image';
+        vImg.width = 15;
+        vImg.height = 16;
+        vImg.src = 'https://img.lazcdn.com/g/tps/tfs/TB1bOqBeb_I8KJjy1XaXXbsxpXa-30-32.png';
+        vImg.alt = '';
+        const vText = document.createElement('span');
+        vText.className = 'verify';
+        vText.textContent = 'Verified Purchase';
+        verifiedWrap.appendChild(vImg);
+        verifiedWrap.appendChild(vText);
+        spans[1].replaceWith(verifiedWrap);
+      } else {
+        spans[1].textContent = '';
+      }
+    }
+  }
+
+  // Content
+  const contentEl = fragment.querySelector('.item-content > .content');
+  if (contentEl) contentEl.textContent = review.content;
+
+  // Images
+  const imageContainer = fragment.querySelector('.review-image');
+  if (imageContainer && review.images && review.images.length > 0) {
+    imageContainer.style.display = '';
+    const list = imageContainer.querySelector('.review-image-list');
+    if (list) {
+      review.images.forEach((img) => {
+        const imgFrag = cloneTemplate('template-review-image');
+        const div = imgFrag.querySelector('.image');
+        if (div) div.style.backgroundImage = "url('" + img.replace(/'/g, "\\'") + "')";
+        list.appendChild(imgFrag);
+      });
+    }
+  }
+
+  // Helpful count
+  const helpfulEl = fragment.querySelector('.bottom .left-content .like-icon + span');
+  if (helpfulEl) helpfulEl.textContent = String(review.helpfulCount || 0);
+
+  // Seller reply
+  const replyWrapper = fragment.querySelector('.seller-reply-wrapper');
+  if (replyWrapper && review.sellerReply) {
+    replyWrapper.style.display = '';
+    const replyTitle = replyWrapper.querySelector('.item-title span');
+    if (replyTitle) replyTitle.textContent = 'Seller Response - ' + formatDate(review.sellerReply.date);
+    const replyContent = replyWrapper.querySelector('.item-content-seller-reply .content');
+    if (replyContent) replyContent.textContent = review.sellerReply.content;
+  }
+
+  return fragment;
 }
 
 function filterAndSortReviews(reviews) {
@@ -273,21 +243,25 @@ function renderReviews(reviews) {
   if (!container) return;
 
   if (!Array.isArray(reviews) || reviews.length === 0) {
-    container.innerHTML = '<div class="reviews-loading">No reviews yet</div>';
+    clearNode(container);
+    const div = document.createElement('div');
+    div.className = 'reviews-loading';
+    div.textContent = 'No reviews yet';
+    container.appendChild(div);
     return;
   }
 
   const processedReviews = filterAndSortReviews(reviews);
-  const startIndex = (currentPage - 1) * reviewsPerPage;
-  const endIndex = startIndex + reviewsPerPage;
+  const startIndex = (currentPage - 1) * REVIEWS_PER_PAGE;
+  const endIndex = startIndex + REVIEWS_PER_PAGE;
   const pageReviews = processedReviews.slice(startIndex, endIndex);
 
-  let html = '';
-  pageReviews.forEach((review) => {
-    html += renderReviewItem(review);
-  });
+  clearNode(container);
 
-  container.innerHTML = html;
+  pageReviews.forEach((review) => {
+    const el = renderReviewItem(review);
+    container.appendChild(el);
+  });
 
   renderPagination(processedReviews.length);
 }
@@ -296,49 +270,48 @@ function renderPagination(totalReviews) {
   const container = document.getElementById('pagination-container');
   if (!container) return;
 
-  const totalPages = Math.ceil(totalReviews / reviewsPerPage);
-
-  if (totalPages <= 1) {
-    container.querySelector('.pager-pages').innerHTML = '';
-    return;
-  }
-
+  const totalPages = Math.ceil(totalReviews / REVIEWS_PER_PAGE);
   const pagesContainer = container.querySelector('.pager-pages');
-  let html =
-    '<button type="button" class="pager-btn pager-btn-normal pager-btn-medium pager-item prev" ' +
-    (currentPage === 1 ? 'disabled' : '') +
-    ' data-page="' +
-    (currentPage - 1) +
-    '"><i class="ui-icon ui-icon-arrow-left ui-icon-medium ui-icon-first"></i></button>';
+  if (!pagesContainer) return;
 
-  html += '<div class="pager-list">';
+  clearNode(pagesContainer);
+
+  if (totalPages <= 1) return;
+
+  // Prev button
+  const prevFrag = cloneTemplate('template-pagination-prev');
+  const prevBtn = prevFrag.firstElementChild;
+  if (currentPage === 1) prevBtn.setAttribute('disabled', '');
+  prevBtn.dataset.page = String(currentPage - 1);
+  pagesContainer.appendChild(prevFrag);
+
+  // Page numbers wrapped in pager-list (matching original structure)
+  const pagerList = document.createElement('div');
+  pagerList.className = 'pager-list';
   const pageNumbers = getPageNumbers(currentPage, totalPages);
   pageNumbers.forEach((page) => {
     if (page === '...') {
-      html += '<span class="pager-ellipsis">...</span>';
+      const fragment = cloneTemplate('template-pagination-ellipsis');
+      pagerList.appendChild(fragment);
     } else {
-      const isCurrent = page === currentPage ? 'current' : '';
-      html +=
-        '<button type="button" class="pager-btn pager-btn-normal pager-btn-medium pager-item ' +
-        isCurrent +
-        '" data-page="' +
-        page +
-        '">' +
-        page +
-        '</button>';
+      const fragment = cloneTemplate('template-pagination-page');
+      const btn = fragment.firstElementChild;
+      btn.textContent = String(page);
+      btn.dataset.page = String(page);
+      if (page === currentPage) btn.classList.add('current');
+      pagerList.appendChild(fragment);
     }
   });
-  html += '</div>';
+  pagesContainer.appendChild(pagerList);
 
-  html +=
-    '<button type="button" class="pager-btn pager-btn-normal pager-btn-medium pager-item next" ' +
-    (currentPage === totalPages ? 'disabled' : '') +
-    ' data-page="' +
-    (currentPage + 1) +
-    '"><i class="ui-icon ui-icon-arrow-right ui-icon-medium ui-icon-last"></i></button>';
+  // Next button
+  const nextFrag = cloneTemplate('template-pagination-next');
+  const nextBtn = nextFrag.firstElementChild;
+  if (currentPage === totalPages) nextBtn.setAttribute('disabled', '');
+  nextBtn.dataset.page = String(currentPage + 1);
+  pagesContainer.appendChild(nextFrag);
 
-  pagesContainer.innerHTML = html;
-
+  // Wire events
   pagesContainer.querySelectorAll('[data-page]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       goToPage(Number(btn.dataset.page));
@@ -348,27 +321,21 @@ function renderPagination(totalReviews) {
 
 function getPageNumbers(current, total) {
   const pages = [];
-  const delta = 2;
+  const delta = PAGINATION_DELTA;
 
   if (total <= 7) {
     for (let i = 1; i <= total; i++) pages.push(i);
   } else {
     pages.push(1);
 
-    if (current > delta + 2) {
-      pages.push('...');
-    }
+    if (current > delta + 2) pages.push('...');
 
     const start = Math.max(2, current - delta);
     const end = Math.min(total - 1, current + delta);
 
-    for (let i = start; i <= end; i++) {
-      pages.push(i);
-    }
+    for (let i = start; i <= end; i++) pages.push(i);
 
-    if (current < total - delta - 1) {
-      pages.push('...');
-    }
+    if (current < total - delta - 1) pages.push('...');
 
     pages.push(total);
   }
@@ -379,7 +346,7 @@ function getPageNumbers(current, total) {
 function goToPage(page) {
   const reviews = currentProduct?.reviews?.reviews;
   if (!Array.isArray(reviews)) return;
-  const totalPages = Math.max(1, Math.ceil(filterAndSortReviews(reviews).length / reviewsPerPage));
+  const totalPages = Math.max(1, Math.ceil(filterAndSortReviews(reviews).length / REVIEWS_PER_PAGE));
   if (page < 1 || page > totalPages) return;
   currentPage = page;
   renderReviews(currentProduct.reviews.reviews);
@@ -424,9 +391,9 @@ function setDropdownState(dropdown, show) {
   else closeDropdown(dropdown);
 }
 
-function wireDropdown(oper, dropdown, other) {
-  if (!oper || !dropdown) return;
-  oper.addEventListener('click', (e) => {
+function wireDropdown(operator, dropdown, other) {
+  if (!operator || !dropdown) return;
+  operator.addEventListener('click', (e) => {
     e.stopPropagation();
     const show = !dropdown.classList.contains('show');
     setDropdownState(dropdown, show);
@@ -441,9 +408,7 @@ function wireOptions(selector, key, setVal, labelId, dropdown) {
       e.stopPropagation();
       setVal(option.dataset[key]);
       currentPage = 1;
-      options.forEach((opt) => {
-        opt.classList.remove('active');
-      });
+      options.forEach((opt) => opt.classList.remove('active'));
       option.classList.add('active');
       document.getElementById(labelId).textContent = option.textContent;
       if (dropdown) setDropdownState(dropdown, false);
@@ -455,32 +420,26 @@ function wireOptions(selector, key, setVal, labelId, dropdown) {
 }
 
 function initDropdowns() {
-  const filterOper = document.getElementById('filter-oper');
+  const filterOperator = document.getElementById('filter-oper');
   const filterDropdown = document.getElementById('filter-dropdown');
-  const sortOper = document.getElementById('sort-oper');
+  const sortOperator = document.getElementById('sort-oper');
   const sortDropdown = document.getElementById('sort-dropdown');
 
-  wireDropdown(filterOper, filterDropdown, sortDropdown);
-  wireDropdown(sortOper, sortDropdown, filterDropdown);
+  wireDropdown(filterOperator, filterDropdown, sortDropdown);
+  wireDropdown(sortOperator, sortDropdown, filterDropdown);
 
   document.addEventListener('click', (e) => {
     [
-      [filterOper, filterDropdown],
-      [sortOper, sortDropdown],
-    ].forEach(([oper, dd]) => {
-      if (dd && !oper.contains(e.target) && !dd.contains(e.target)) {
-        setDropdownState(dd, false);
+      [filterOperator, filterDropdown],
+      [sortOperator, sortDropdown],
+    ].forEach(([operator, dropdown]) => {
+      if (dropdown && !operator.contains(e.target) && !dropdown.contains(e.target)) {
+        setDropdownState(dropdown, false);
       }
     });
   });
 
-  wireOptions(
-    '.filter-option',
-    'filter',
-    (v) => (currentFilter = v),
-    'filter-current',
-    filterDropdown,
-  );
+  wireOptions('.filter-option', 'filter', (v) => (currentFilter = v), 'filter-current', filterDropdown);
   wireOptions('.sort-option', 'sort', (v) => (currentSort = v), 'sort-current', sortDropdown);
 }
 
@@ -491,8 +450,7 @@ export function initReviews(products) {
   currentProduct = products.find((p) => p.id === productId) || products[0];
 
   if (!currentProduct || !currentProduct.reviews) {
-    const reviewsSection =
-      document.getElementById('reviews-section') || document.querySelector('.product-info-review');
+    const reviewsSection = document.getElementById('reviews-section') || document.querySelector('.product-info-review');
     if (reviewsSection) reviewsSection.style.display = 'none';
     return;
   }
@@ -504,9 +462,7 @@ export function initReviews(products) {
   renderReviews(reviewItems);
 
   const titleEl = document.getElementById('reviews-title');
-  if (titleEl) {
-    titleEl.textContent = `Ratings & Reviews of ${currentProduct.title}`;
-  }
+  if (titleEl) titleEl.textContent = 'Ratings & Reviews of ' + currentProduct.title;
 
   initDropdowns();
 }

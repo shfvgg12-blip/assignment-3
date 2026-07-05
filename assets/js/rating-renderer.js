@@ -1,3 +1,5 @@
+import { cloneTemplate } from './template-utils.js';
+
 export const STAR_PATH =
   'M9 14.5805L13.2069 17.2685C13.8201 17.6603 14.6009 17.1155 14.4449 16.4047L13.3152 11.2589L17.1344 7.75247C17.6568 7.27284 17.3621 6.40099 16.6558 6.33678L11.6669 5.88326L9.7586 1.1132C9.48464 0.428413 8.51536 0.428414 8.2414 1.1132L6.33305 5.88326L1.34422 6.33678C0.637946 6.40099 0.343204 7.27284 0.865624 7.75247L4.68484 11.2589L3.55511 16.4047C3.39907 17.1155 4.17991 17.6603 4.79308 17.2685L9 14.5805Z';
 
@@ -8,7 +10,7 @@ export function clampRating(rating) {
   return Math.max(0, Math.min(5, Number(rating) || 0));
 }
 
-export function buildStarSvg(starIndex, rating, prefix) {
+function buildStarSvg(starIndex, rating, prefix) {
   const r = clampRating(rating);
   const fullGold = starIndex <= Math.floor(r);
   const isPartial = starIndex === Math.ceil(r) && r % 1 !== 0;

@@ -1,26 +1,38 @@
+import { htmlToFragment, cloneTemplate } from '../template-utils.js';
+import { getSiteData } from '../site-data.js';
 import { authModalHtml } from './auth-modal.js';
 import { messagesButtonHtml } from './messages-button.js';
 import { getFooterHtml } from './footer.js';
 import { getHeaderTopHtml } from './header.js';
-import { getCategoryListHtml } from './home-categories.js';
-import { getMegaMenuTreeHtml } from './mega-menu.js';
+
+// ── Static shell partials (header, footer, auth modal, messages) ──
+// These use htmlToFragment() which internally creates a <template> once
+// and returns its content for cloning — no innerHTML for rendering.
 
 const authMount = document.getElementById('auth-modal-mount');
-if (authMount) authMount.innerHTML = authModalHtml;
+if (authMount) {
+  const fragment = htmlToFragment(authModalHtml);
+  authMount.appendChild(fragment);
+}
 
 const msgMount = document.getElementById('messages-button-mount');
-if (msgMount) msgMount.innerHTML = messagesButtonHtml;
+if (msgMount) {
+  const fragment = htmlToFragment(messagesButtonHtml);
+  msgMount.appendChild(fragment);
+}
 
 const footerMount = document.getElementById('footer-mount');
 if (footerMount) {
   const includeThird = document.body.classList.contains('home-page');
-  footerMount.innerHTML = getFooterHtml(includeThird);
+  const fragment = htmlToFragment(getFooterHtml(includeThird));
+  footerMount.appendChild(fragment);
 }
 
 const headerMount = document.getElementById('header-top-mount');
 if (headerMount) {
   const isProduct = document.body.classList.contains('product-page');
-  headerMount.innerHTML = getHeaderTopHtml(isProduct);
+  const fragment = htmlToFragment(getHeaderTopHtml(isProduct));
+  headerMount.appendChild(fragment);
 
   const burger = headerMount.querySelector('.head-top-burger');
   const headTop = headerMount.querySelector('.head-top');
@@ -32,12 +44,125 @@ if (headerMount) {
   }
 }
 
-const catMount = document.getElementById('category-list-mount');
-if (catMount) {
-  catMount.innerHTML = getCategoryListHtml();
+// ── Data-driven partials (categories, hero sidebar, sale banner, mega menu) ──
+// These use <template> tags from the HTML and data from site.json
+
+const categoryMount = document.getElementById('category-list-mount');
+const sidebarMount = document.getElementById('hero-sidebar-mount');
+const bannerMount = document.getElementById('sale-banner-mount');
+
+if (categoryMount || sidebarMount || bannerMount) {
+  getSiteData().then((data) => {
+    if (!data) return;
+
+    // Categories
+    if (categoryMount && data.homeCategories) {
+      data.homeCategories.forEach((c) => {
+        const fragment = cloneTemplate('template-category-item');
+        const img = fragment.querySelector('img');
+        if (img) img.src = c.src;
+        const nameEl = fragment.querySelector('.category-name');
+        if (nameEl) nameEl.textContent = c.name;
+        categoryMount.appendChild(fragment);
+      });
+    }
+
+    // Hero sidebar
+    if (sidebarMount && data.heroSidebar) {
+      const s = data.heroSidebar;
+      const fragment = cloneTemplate('template-hero-sidebar');
+      const logo = fragment.querySelector('.common-img.logo img');
+      if (logo) { logo.src = s.logo; logo.alt = s.logoAlt || 'Daraz'; }
+      const title = fragment.querySelector('.title.two-line-clamp');
+      if (title) title.textContent = s.title;
+      const star = fragment.querySelector('.common-img.star img');
+      if (star) star.src = s.starIcon;
+      const rated = fragment.querySelector('.rated-txt');
+      if (rated) rated.textContent = s.ratedText;
+      const enjoy = fragment.querySelector('.enjoy-tips.two-line-clamp');
+      if (enjoy) enjoy.textContent = s.enjoyTips;
+      const featureContainer = fragment.querySelector('.free-voucher-icons');
+      if (featureContainer && Array.isArray(s.features)) {
+        s.features.forEach((f) => {
+          const fFrag = cloneTemplate('template-hero-sidebar-feature');
+          const fImg = fFrag.querySelector('img');
+          if (fImg) { fImg.src = f.icon; fImg.alt = f.alt || ''; }
+          const fText = fFrag.querySelector('.txt.two-line-clamp');
+          if (fText) fText.textContent = f.text;
+          featureContainer.appendChild(fFrag);
+        });
+      }
+      const qrImg = fragment.querySelector('.qr-code-image img');
+      if (qrImg) { qrImg.src = s.qrCode; qrImg.alt = s.qrAlt || 'QR Code'; }
+      const downloadTips = fragment.querySelector('.download-tips.two-line-clamp');
+      if (downloadTips) downloadTips.textContent = s.downloadTips;
+      sidebarMount.appendChild(fragment);
+    }
+
+    // Sale banner
+    if (bannerMount && data.saleBanner) {
+      const b = data.saleBanner;
+      const fragment = cloneTemplate('template-sale-banner');
+      const img = fragment.querySelector('img');
+      if (img) { img.src = b.src; img.alt = b.alt; }
+      bannerMount.appendChild(fragment);
+    }
+  });
 }
 
+// Mega menu (only on product page where the mount exists)
 const megaMenuMount = document.getElementById('mega-menu-mount');
 if (megaMenuMount) {
-  megaMenuMount.outerHTML = getMegaMenuTreeHtml();
+  getSiteData().then((data) => {
+    if (!data || !data.categories) return;
+    const ul = document.createElement('ul');
+    ul.className = 'site-menu-root';
+    data.categories.forEach((cat) => {
+      ul.appendChild(buildRootItem(cat));
+    });
+    megaMenuMount.replaceWith(ul);
+  });
+}
+
+function buildGrandItem(item) {
+  const fragment = cloneTemplate('template-mega-menu-grand');
+  const span = fragment.querySelector('span');
+  if (span) span.textContent = item.name;
+  return fragment;
+}
+
+function buildSubItem(item) {
+  const fragment = cloneTemplate('template-mega-menu-sub');
+  const span = fragment.querySelector('span');
+  if (span) span.textContent = item.name;
+  if (item.children && item.children.length) {
+    const li = fragment.querySelector('li');
+    if (li) {
+      const ul = document.createElement('ul');
+      ul.className = 'site-menu-grand';
+      item.children.forEach((child) => {
+        ul.appendChild(buildGrandItem(child));
+      });
+      li.appendChild(ul);
+    }
+  }
+  return fragment;
+}
+
+function buildRootItem(item) {
+  const fragment = cloneTemplate('template-mega-menu-root');
+  const span = fragment.querySelector('.site-menu-root-item-link span');
+  if (span) span.textContent = item.name;
+  if (item.children && item.children.length) {
+    const li = fragment.querySelector('li');
+    if (li) {
+      const ul = document.createElement('ul');
+      ul.className = 'site-menu-sub';
+      item.children.forEach((child) => {
+        ul.appendChild(buildSubItem(child));
+      });
+      li.appendChild(ul);
+    }
+  }
+  return fragment;
 }

@@ -1,3 +1,5 @@
+import { cloneTemplate, setText, setSrc, clearNode } from '../template-utils.js';
+
 function escapeHtml(str) {
   return String(str)
     .replace(/&/g, '&amp;')
@@ -7,209 +9,119 @@ function escapeHtml(str) {
     .replace(/'/g, '&#039;');
 }
 
-function splitDescription(description) {
-  return (description || '')
+export function renderProductDetails(product) {
+  const existing = document.querySelector('.product-detail__section');
+  if (existing) existing.remove();
+
+  const container = document.getElementById('container');
+  if (!container) return;
+
+  const detailSections = Array.isArray(product.details) ? product.details : [];
+
+  // Build highlights
+  const highlightsDiv = document.createElement('div');
+  highlightsDiv.className = 'product-detail__highlights';
+  const article = document.createElement('article');
+  article.className = 'product-detail__article';
+
+  const descriptionItems = (product.description || '')
     .split(/\r?\n|•/)
-    .map(function (line) {
-      return line.replace(/\s+/g, ' ').trim();
-    })
-    .filter(function (line) {
-      return line.length > 1 && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(line);
-    })
+    .map((l) => l.replace(/\s+/g, ' ').trim())
+    .filter((l) => l.length > 1 && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(l))
     .slice(0, 80);
-}
 
-function looksLikeKeyValue(text) {
-  const specKeywords = [
-    'Model',
-    'Color',
-    'Size',
-    'Weight',
-    'Material',
-    'Dimensions',
-    'Bluetooth',
-    'Warranty',
-    'Compatibility',
-    'Package',
-    'Features',
-    'Battery',
-    'Display',
-    'Audio',
-    'General',
-    'Product',
-    'Connectivity',
-    'Specifications',
-    'Details',
-  ];
-  const hasKeyword = new RegExp('\\b(?:' + specKeywords.join('|') + ')\\b', 'i').test(text);
-  return hasKeyword && /\s{2,}/.test(text);
-}
-
-function parseKeyValuePairs(text) {
-  if (!looksLikeKeyValue(text)) return [];
-
-  const sectionHeaders = [
-    'Specifications',
-    'General',
-    'Product Details',
-    'Connectivity Features',
-    'Display',
-    'Audio',
-    'Battery',
-    'Dimensions',
-    'Compatibility',
-    'In the Box',
-    'Features',
-    'Warranty',
-    'Package Contents',
-    'Product Information',
-  ];
-
-  const tokens = text
-    .split(/\s{2,}/)
-    .map(function (t) {
-      return t.trim();
-    })
-    .filter(Boolean);
-  const filtered = tokens.filter(function (t) {
-    return sectionHeaders.indexOf(t) === -1;
+  descriptionItems.forEach((item) => {
+    const p = document.createElement('p');
+    p.textContent = item;
+    article.appendChild(p);
   });
 
-  const pairs = [];
-  const startIndex = filtered.length % 2 === 0 ? 0 : 1;
-  for (let i = startIndex; i < filtered.length - 1; i += 2) {
-    pairs.push({ key: filtered[i], value: filtered[i + 1] });
-  }
-  return pairs;
-}
-
-function buildDetailImagesHtml(detailImages, productTitle) {
-  if (!detailImages.length) return '';
-  return (
-    '<div class="product-detail__images">' +
-    detailImages
-      .map(function (src, index) {
-        return (
-          '<img src="' +
-          escapeHtml(src) +
-          '" alt="' +
-          escapeHtml(productTitle) +
-          ' detail ' +
-          (index + 1) +
-          '" loading="lazy" decoding="async">'
-        );
-      })
-      .join('') +
-    '</div>'
-  );
-}
-
-function extractKeyValuePairs(detailSections) {
-  const pairs = [];
-  detailSections.forEach(function (section) {
-    const items = Array.isArray(section) && Array.isArray(section[1]) ? section[1] : [];
-    items.forEach(function (item) {
-      pairs.push.apply(pairs, parseKeyValuePairs(item));
-    });
-  });
-  return pairs;
-}
-
-function buildDetailHighlightsHtml(detailSections, descriptionItems) {
-  const items = [];
-  const seenText = new Set();
-  const seenTextCompact = new Set();
-  const seenKV = new Set();
-  const allKVPairs = extractKeyValuePairs(detailSections);
-  const tableWillRender = allKVPairs.length >= 2;
-
-  function normalizeText(text) {
-    return String(text).replace(/\s+/g, ' ').trim().toLowerCase();
-  }
-
-  function compactText(text) {
-    return String(text).toLowerCase().replace(/\s+/g, '');
-  }
-
-  function addText(content) {
-    const normalized = normalizeText(content);
-    const compact = compactText(content);
-    if (!compact) return;
-
-    if (seenTextCompact.has(compact)) return;
-
-    for (const existing of seenTextCompact) {
-      if (existing.includes(compact) && existing.length >= compact.length * 2) return;
-    }
-    seenText.add(normalized);
-    seenTextCompact.add(compact);
-    items.push({ type: 'text', content: content });
-  }
-
-  function addKV(key, value) {
-    const signature = normalizeText(key) + '::' + normalizeText(value);
-    if (seenKV.has(signature)) return;
-    seenKV.add(signature);
-    items.push({ type: 'kv', key: key, value: value });
-  }
-
-  descriptionItems.forEach(function (item) {
-    addText(item);
-  });
-
-  detailSections.forEach(function (section) {
+  detailSections.forEach((section) => {
     const itemsArr = Array.isArray(section) && Array.isArray(section[1]) ? section[1] : [];
-    itemsArr.forEach(function (item) {
-      const kvPairs = parseKeyValuePairs(item);
-      if (kvPairs.length > 0) {
-        if (!tableWillRender) {
-          kvPairs.forEach(function (pair) {
-            addKV(pair.key, pair.value);
-          });
-        }
-      } else {
-        addText(item);
-      }
+    itemsArr.forEach((item) => {
+      const p = document.createElement('p');
+      p.textContent = item;
+      article.appendChild(p);
     });
   });
 
-  if (!items.length) return '';
+  if (article.children.length > 0) {
+    highlightsDiv.appendChild(article);
+  }
 
-  return (
-    '<div class="product-detail__highlights">' +
-    '<article class="product-detail__article">' +
-    items
-      .map(function (item) {
-        if (item.type === 'kv') {
-          return (
-            '<p><strong>' + escapeHtml(item.key) + ':</strong> ' + escapeHtml(item.value) + '</p>'
-          );
-        }
-        return '<p>' + escapeHtml(item.content) + '</p>';
-      })
-      .join('') +
-    '</article></div>'
-  );
-}
+  // Build images
+  const detailImages = Array.isArray(product.detailImages)
+    ? product.detailImages.filter((src, i, arr) => typeof src === 'string' && src.trim() && arr.indexOf(src) === i)
+    : [];
 
-function buildDetailTableHtml(detailSections) {
-  const pairs = extractKeyValuePairs(detailSections);
-  if (pairs.length < 2) return '';
+  const imagesDiv = document.createElement('div');
+  imagesDiv.className = 'product-detail__images';
+  detailImages.forEach((src) => {
+    const img = document.createElement('img');
+    img.src = escapeHtml(src);
+    img.alt = escapeHtml(product.title) + ' detail';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    imagesDiv.appendChild(img);
+  });
 
-  return (
-    '<div class="product-detail__table-wrap">' +
-    '<h3 class="product-detail__table-title">Specifications:</h3>' +
-    '<table class="product-detail__table">' +
-    '<tr><td class="product-detail__table-head">Spec Heading</td><td class="product-detail__table-head">Spec Details</td></tr>' +
-    pairs
-      .map(function (pair) {
-        return (
-          '<tr><td>' + escapeHtml(pair.key) + '</td><td>' + escapeHtml(pair.value) + '</td></tr>'
-        );
-      })
-      .join('') +
-    '</table></div>'
-  );
+  const bodyDiv = document.createElement('div');
+  bodyDiv.className = 'product-detail__body';
+
+  const contentDiv = document.createElement('div');
+  contentDiv.className = 'product-detail__content';
+
+  const contentInner = document.createElement('div');
+  contentInner.className = 'product-detail__content-inner';
+
+  const hasContent = highlightsDiv.children.length > 0 || imagesDiv.children.length > 0;
+
+  if (hasContent) {
+    if (highlightsDiv.children.length > 0) contentInner.appendChild(highlightsDiv);
+    if (imagesDiv.children.length > 0) contentInner.appendChild(imagesDiv);
+  } else {
+    const fallback = document.createElement('article');
+    fallback.className = 'product-detail__article';
+    const p = document.createElement('p');
+    p.textContent = 'No detailed description available.';
+    fallback.appendChild(p);
+    contentInner.appendChild(fallback);
+  }
+
+  contentDiv.appendChild(contentInner);
+
+  const fadeDiv = document.createElement('div');
+  fadeDiv.className = 'product-detail__fade';
+  contentDiv.appendChild(fadeDiv);
+
+  bodyDiv.appendChild(contentDiv);
+
+  const actionsDiv = document.createElement('div');
+  actionsDiv.className = 'product-detail__actions';
+  const toggleBtn = document.createElement('button');
+  toggleBtn.className = 'product-detail__view-more';
+  toggleBtn.type = 'button';
+  toggleBtn.textContent = 'VIEW MORE';
+  actionsDiv.appendChild(toggleBtn);
+  bodyDiv.appendChild(actionsDiv);
+
+  const detailSection = document.createElement('section');
+  detailSection.className = 'product-detail__section';
+  const title = document.createElement('h2');
+  title.className = 'product-detail__title';
+  title.textContent = 'Product details of ' + product.title;
+  detailSection.appendChild(title);
+  detailSection.appendChild(bodyDiv);
+
+  const reviewsSection = document.getElementById('reviews-section');
+  if (reviewsSection && reviewsSection.parentNode) {
+    reviewsSection.parentNode.insertBefore(detailSection, reviewsSection);
+  } else {
+    container.parentNode.insertBefore(detailSection, container.nextSibling);
+  }
+
+  // Init collapse
+  initDetailCollapse(contentDiv, contentInner, toggleBtn);
 }
 
 function initDetailCollapse(detailContent, detailContentInner, toggleBtn) {
@@ -248,9 +160,12 @@ function initDetailCollapse(detailContent, detailContentInner, toggleBtn) {
       if (!userInteracted && loadedCount === images.length) requestAnimationFrame(checkCollapse);
     };
     images.forEach(function (img) {
-      img.complete
-        ? loadedCount++
-        : (img.addEventListener('load', onLoad), img.addEventListener('error', onLoad));
+      if (img.complete) {
+        loadedCount++;
+      } else {
+        img.addEventListener('load', onLoad);
+        img.addEventListener('error', onLoad);
+      }
     });
     collapseTimeout = setTimeout(function () {
       if (!userInteracted) checkCollapse();
@@ -301,65 +216,10 @@ function initDetailCollapse(detailContent, detailContentInner, toggleBtn) {
     } else {
       const fullHeight = detailContentInner.scrollHeight;
       detailContent.style.maxHeight = fullHeight + 'px';
-      detailContent.offsetHeight;
+      void detailContent.offsetHeight;
       detailContent.style.maxHeight = COLLAPSED_HEIGHT + 'px';
     }
 
     toggleBtn.textContent = expanded ? 'VIEW LESS' : 'VIEW MORE';
   });
-}
-
-export function renderProductDetails(product) {
-  const existing = document.querySelector('.product-detail__section');
-  if (existing) existing.remove();
-
-  const container = document.getElementById('container');
-  if (!container) return;
-
-  const detailSections = Array.isArray(product.details) ? product.details : [];
-  const descriptionItems = splitDescription(product.description);
-
-  const detailImages = Array.isArray(product.detailImages)
-    ? product.detailImages.filter(function (src, i, arr) {
-        return typeof src === 'string' && src.trim() && arr.indexOf(src) === i;
-      })
-    : [];
-
-  const highlightsHtml = buildDetailHighlightsHtml(detailSections, descriptionItems);
-  const tableHtml = buildDetailTableHtml(detailSections);
-  const imagesHtml = buildDetailImagesHtml(detailImages, product.title);
-
-  const hasContent = highlightsHtml || tableHtml || imagesHtml;
-  const fallbackHtml =
-    '<article class="product-detail__article"><p>No detailed description available.</p></article>';
-
-  const detailSection = document.createElement('section');
-  detailSection.className = 'product-detail__section';
-  detailSection.innerHTML =
-    '<h2 class="product-detail__title">Product details of ' +
-    escapeHtml(product.title) +
-    '</h2>' +
-    '<div class="product-detail__body">' +
-    '<div class="product-detail__content">' +
-    '<div class="product-detail__content-inner">' +
-    (hasContent ? highlightsHtml + tableHtml + imagesHtml : fallbackHtml) +
-    '</div><div class="product-detail__fade"></div></div>' +
-    '<div class="product-detail__actions">' +
-    '<button class="product-detail__view-more" type="button">VIEW MORE</button>' +
-    '</div></div>';
-
-  const reviewsSection = document.getElementById('reviews-section');
-  if (reviewsSection && reviewsSection.parentNode) {
-    reviewsSection.parentNode.insertBefore(detailSection, reviewsSection);
-  } else {
-    container.parentNode.insertBefore(detailSection, container.nextSibling);
-  }
-
-  const detailContent = detailSection.querySelector('.product-detail__content');
-  const detailContentInner = detailSection.querySelector('.product-detail__content-inner');
-  const toggleBtn = detailSection.querySelector('.product-detail__view-more');
-
-  if (detailContent && detailContentInner && toggleBtn) {
-    initDetailCollapse(detailContent, detailContentInner, toggleBtn);
-  }
 }

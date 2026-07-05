@@ -1,6 +1,7 @@
 import { formatPrice } from '../utils.js';
 import { buildStarsPdpHtml } from '../rating-renderer.js';
 import { createJfyCard } from '../shared-product-card.js';
+import { cloneTemplate, setText, setSrc, clearNode } from '../template-utils.js';
 
 export function updateTitle(product) {
   document.title = product.title;
@@ -14,67 +15,59 @@ export function updatePdpChrome(product) {
     const prev = wrap.querySelector('.product-store-entry-badge');
     if (prev) prev.remove();
     if (product.mallEntryIcon) {
-      const a = document.createElement('a');
-      a.className = 'product-store-entry-badge';
-      a.href = '#';
-      a.innerHTML =
-        '<img src="' + product.mallEntryIcon + '" alt="" width="22" height="22" decoding="async">';
-      wrap.insertBefore(a, wrap.firstChild);
+      const fragment = cloneTemplate('template-pdp-mall-badge');
+      setSrc(fragment, 'img', product.mallEntryIcon);
+      wrap.insertBefore(fragment, wrap.firstChild);
     }
   }
 
   const modInst = document.getElementById('module_installment');
   if (!modInst) return;
   if (!product.installmentLine) {
-    modInst.innerHTML = '';
+    clearNode(modInst);
     return;
   }
-  modInst.innerHTML =
-    '<div class="product-info-section product-info-installment-section">' +
-    '<h6 class="section-title">Installment</h6>' +
-    '<div class="section-content product-info-installment-body">' +
-    '<span class="product-info-installment-chip">Installment</span>' +
-    '<span class="product-info-installment-cal">' +
-    '<svg width="22" height="22" viewBox="0 0 1024 1024" fill="none"><path d="M810.7 170.7H213.3c-47.1 0-85.3 38.2-85.3 85.3v512c0 47.1 38.2 85.3 85.3 85.3h597.3c47.1 0 85.3-38.2 85.3-85.3V256c0-47.1-38.2-85.3-85.3-85.3zm42.6 597.3c0 23.6-19 42.7-42.6 42.7H213.3c-23.6 0-42.7-19-42.7-42.7V341.3h682.7V768zM298.7 85.3h42.7v85.3H298.7V85.3zm384 0h42.7v85.3h-42.7V85.3z" fill="#9E9E9E"/></svg>' +
-    '</span>' +
-    '<span class="product-info-installment-desc">' +
-    product.installmentLine +
-    '</span>' +
-    '</div></div>';
+  clearNode(modInst);
+  const fragment = cloneTemplate('template-pdp-installment');
+  const desc = fragment.querySelector('.product-info-installment-desc');
+  if (desc) desc.textContent = product.installmentLine;
+  modInst.appendChild(fragment);
 }
 
 export function updatePrice(product) {
   const priceEl = document.getElementById('product-price');
   if (!priceEl) return;
 
-  let html = '';
+  clearNode(priceEl);
+
+  // Price banner
   if (product.priceBanner) {
-    html +=
-      '<img class="product-info-price-topbanner" src="' +
-      product.priceBanner +
-      '" alt="promotion">';
+    const fragment = cloneTemplate('template-pdp-price-banner');
+    setSrc(fragment, 'img', product.priceBanner);
+    priceEl.appendChild(fragment);
   }
-  html += '<div class="product-product-price">';
-  html +=
-    '<span class="notranslate product-price product-price-type-normal product-price-color-orange product-price-size-xl">';
-  html += product.currency + ' ' + formatPrice(product.price);
-  html += '</span>';
+
+  // Price
+  const fragment = cloneTemplate('template-pdp-price');
+  const currentPrice = fragment.querySelector(
+    '.product-price-type-normal.product-price-color-orange',
+  );
+  if (currentPrice) currentPrice.textContent = product.currency + ' ' + formatPrice(product.price);
 
   if (product.originalPrice && Number(product.originalPrice) > Number(product.price)) {
-    html += '<div class="origin-block">';
-    html +=
-      '<span class="notranslate product-price product-price-type-deleted product-price-color-lightgray product-price-size-xs">';
-    html += product.currency + ' ' + formatPrice(product.originalPrice);
-    html += '</span>';
+    const origPrice = fragment.querySelector('.product-price-type-deleted');
+    if (origPrice) origPrice.textContent = product.currency + ' ' + formatPrice(product.originalPrice);
 
     if (product.discount && parseFloat(product.discount) > 0) {
-      html += '<span class="product-product-price-discount">-' + product.discount + '</span>';
+      const discEl = fragment.querySelector('.product-product-price-discount');
+      if (discEl) discEl.textContent = '-' + product.discount;
     }
-    html += '</div>';
+  } else {
+    const originBlock = fragment.querySelector('.origin-block');
+    if (originBlock) originBlock.style.display = 'none';
   }
-  html += '</div>';
 
-  priceEl.innerHTML = html;
+  priceEl.appendChild(fragment);
 }
 
 export function updateRating(product) {
@@ -86,44 +79,55 @@ export function updateRating(product) {
   const ratingCount = summary ? summary.totalRatings : product.ratingCount;
 
   if (!rating) {
-    reviewSection.innerHTML =
-      '<a class="product-link product-link-size-s product-link-theme-blue product-review-summary-link">No Ratings</a>';
+    clearNode(reviewSection);
+    const a = document.createElement('a');
+    a.className = 'product-link product-link-size-s product-link-theme-blue product-review-summary-link';
+    a.textContent = 'No Ratings';
+    reviewSection.appendChild(a);
     return;
   }
 
   const starsHtml = buildStarsPdpHtml(rating);
-
-  reviewSection.innerHTML =
-    '<div class="product-review-summary-stars product-stars-size-s">' +
-    starsHtml +
-    '</div>' +
-    '<a class="product-link product-link-size-s product-link-theme-blue product-review-summary-link">' +
-    Number(ratingCount) +
-    ' Ratings</a>' +
-    '<div class="product-review-summary-divider"></div>' +
-    '<a class="product-link product-link-size-s product-link-theme-blue product-review-summary-link">' +
-    5 +
-    ' Answered Questions</a>';
+  clearNode(reviewSection);
+  const fragment = cloneTemplate('template-pdp-rating');
+  const starsEl = fragment.querySelector('.product-review-summary-stars');
+  if (starsEl) starsEl.innerHTML = starsHtml;
+  const links = fragment.querySelectorAll('.product-review-summary-link');
+  if (links[0]) links[0].textContent = Number(ratingCount) + ' Ratings';
+  if (links[1]) links[1].textContent = '5 Answered Questions';
+  reviewSection.appendChild(fragment);
 }
 
 export function updateBrand(product) {
   const brandEl = document.getElementById('product-brand');
   if (!brandEl) return;
 
+  clearNode(brandEl);
+  const fragment = cloneTemplate('template-pdp-brand');
+
   const brandName = product.brand || 'No Brand';
-  const freeShippingHtml = product.freeShipping
-    ? '<div class="product-product-brand-freeship">Free Shipping</div>'
-    : '';
-  brandEl.innerHTML =
-    '<span class="product-product-brand-name">Brand: </span>' +
-    '<a class="product-link product-link-size-s product-link-theme-blue product-product-brand-brand-link" target="_self" href="/">' +
-    brandName +
-    '</a>' +
-    '<div class="product-product-brand-divider"></div>' +
-    '<a class="product-link product-link-size-s product-link-theme-blue product-product-brand-suggestion-link" target="_self" href="/" style="max-width: calc(100% - 97px);">More Mobiles from ' +
-    brandName +
-    '</a>' +
-    freeShippingHtml;
+  const brandLink = fragment.querySelector('.product-product-brand-brand-link');
+  if (brandLink) {
+    brandLink.textContent = brandName;
+    brandLink.href = '/';
+  }
+
+  const moreLink = fragment.querySelector('.product-product-brand-suggestion-link');
+  if (moreLink) {
+    moreLink.textContent = 'More Mobiles from ' + brandName;
+    moreLink.href = '/';
+  }
+
+  const freeShip = fragment.querySelector('.product-product-brand-freeship');
+  if (freeShip) {
+    if (product.freeShipping) {
+      freeShip.textContent = 'Free Shipping';
+    } else {
+      freeShip.style.display = 'none';
+    }
+  }
+
+  brandEl.appendChild(fragment);
 }
 
 function sellerShopUrl(product) {
@@ -212,9 +216,9 @@ function fisherYatesShuffle(arr) {
   const shuffled = arr.slice();
   for (let i = shuffled.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
-    const tmp = shuffled[i];
+    const temp = shuffled[i];
     shuffled[i] = shuffled[j];
-    shuffled[j] = tmp;
+    shuffled[j] = temp;
   }
   return shuffled;
 }
@@ -229,7 +233,8 @@ export function renderRelatedProducts(products, currentId) {
 
   const relatedSection = document.createElement('div');
   relatedSection.className = 'product-related mx-auto';
-  relatedSection.innerHTML = '<h3 class="product-related-title">You may also like</h3>';
+  const titleFrag = cloneTemplate('template-pdp-related-title');
+  relatedSection.appendChild(titleFrag);
 
   const relatedGrid = document.createElement('div');
   relatedGrid.className = 'card-rec-wrapper d-flex flex-row flex-wrap';
@@ -261,32 +266,13 @@ export function renderBreadcrumb(product) {
   const path = Array.isArray(product.categoryPath) ? product.categoryPath : [];
   const items = path.concat([product.title]);
 
-  const html = items
-    .map(function (name, index) {
-      const isLast = index === items.length - 1;
-      if (isLast) {
-        return (
-          '<li class="breadcrumb-item">' +
-          '<span class="breadcrumb-item-text">' +
-          '<span class="breadcrumb-item-anchor breadcrumb-item-anchor-last">' +
-          name +
-          '</span>' +
-          '</span>' +
-          '</li>'
-        );
-      }
-      return (
-        '<li class="breadcrumb-item">' +
-        '<span class="breadcrumb-item-text">' +
-        '<span class="breadcrumb-item-anchor">' +
-        name +
-        '</span>' +
-        '<div class="breadcrumb-right-arrow"></div>' +
-        '</span>' +
-        '</li>'
-      );
-    })
-    .join('');
+  clearNode(breadcrumbList);
 
-  breadcrumbList.innerHTML = html;
+  items.forEach(function (name, index) {
+    const isLast = index === items.length - 1;
+    const fragment = cloneTemplate(isLast ? 'template-pdp-breadcrumb-last' : 'template-pdp-breadcrumb-item');
+    const anchor = fragment.querySelector('.breadcrumb-item-anchor');
+    if (anchor) anchor.textContent = name;
+    breadcrumbList.appendChild(fragment);
+  });
 }

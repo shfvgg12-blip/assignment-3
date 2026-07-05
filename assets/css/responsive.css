@@ -9,32 +9,32 @@
     aspect-ratio: 988 / 344;
   }
 
-  .jfy-item {
+  .just-for-you-item {
     width: calc((100% - 52.5px) / 6);
     margin-right: 10.5px;
   }
 
-  .jfy-item:nth-child(6n) {
+  .just-for-you-item:nth-child(6n) {
     margin-right: 0;
   }
 
-  .jfy-section .jfy-item-image {
+  .just-for-you-section .just-for-you-item-image {
     width: 100%;
     height: auto;
     aspect-ratio: 1 / 1;
   }
 
-  .flash-sale-section .jfy-item {
+  .flash-sale-section .just-for-you-item {
     width: calc((100% - 60px) / 6);
     margin-right: 12px;
     height: auto;
   }
 
-  .flash-sale-section .jfy-item:nth-child(6n) {
+  .flash-sale-section .just-for-you-item:nth-child(6n) {
     margin-right: 0;
   }
 
-  .flash-sale-section .jfy-item-image {
+  .flash-sale-section .just-for-you-item-image {
     width: 100%;
     height: auto;
     aspect-ratio: 1 / 1;
@@ -436,23 +436,23 @@
     border-bottom: 0;
   }
 
-  .jfy-item,
-  .flash-sale-section .jfy-item,
-  .product-page .product-related .jfy-item {
+  .just-for-you-item,
+  .flash-sale-section .just-for-you-item,
+  .product-page .product-related .just-for-you-item {
     width: calc((100% - 20px) / 3);
     margin-right: 10px;
     min-height: 0;
   }
 
-  .jfy-item:nth-child(6n) {
+  .just-for-you-item:nth-child(6n) {
     margin-right: 10px;
   }
 
-  .jfy-item:nth-child(3n) {
+  .just-for-you-item:nth-child(3n) {
     margin-right: 0;
   }
 
-  .jfy-section .jfy-item-image {
+  .just-for-you-section .just-for-you-item-image {
     aspect-ratio: 1 / 1;
     height: auto;
     width: 100%;
@@ -803,18 +803,18 @@
     height: 8px;
   }
 
-  .jfy-item,
-  .flash-sale-section .jfy-item,
-  .product-page .product-related .jfy-item {
+  .just-for-you-item,
+  .flash-sale-section .just-for-you-item,
+  .product-page .product-related .just-for-you-item {
     width: calc((100% - 10px) / 2);
     margin-right: 10px;
   }
 
-  .jfy-item:nth-child(3n) {
+  .just-for-you-item:nth-child(3n) {
     margin-right: 10px;
   }
 
-  .jfy-item:nth-child(2n) {
+  .just-for-you-item:nth-child(2n) {
     margin-right: 0;
   }
 

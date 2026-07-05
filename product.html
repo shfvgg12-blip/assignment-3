@@ -24,10 +24,12 @@
     <link rel="stylesheet" href="assets/css/auth-modal.css?v=8" />
     <link rel="stylesheet" href="assets/css/responsive.css" />
 
+    <script type="module" src="assets/js/site-data.js" defer></script>
+    <script type="module" src="assets/js/template-utils.js" defer></script>
     <script type="module" src="assets/js/partials/inject.js" defer></script>
     <script type="module" src="assets/js/sticky-header.js" defer></script>
     <script type="module" src="assets/js/product-detail.js" defer></script>
-    <script src="https://unpkg.com/drift-zoom@0.5.1/dist/Drift.min.js" defer></script>
+    <script src="https://unpkg.com/drift-zoom@1.5.1/dist/Drift.min.js" defer></script>
     <script type="module" src="assets/js/auth-modal.js" defer></script>
   </head>
   <body class="product-page">
@@ -716,5 +718,69 @@
     <div id="messages-button-mount"></div>
 
     <div id="auth-modal-mount"></div>
+<template id="template-product-card"><a class="just-for-you-item text-decoration-none" href=""><div class="common-img just-for-you-item-image img-w100p"><img src="" alt="" onerror="this.style.display='none'" /></div><div class="card-rec-item-desc"><div class="card-rec-title two-line-clamp"></div><div class="home-price d-flex"><div class="home-price-first-line"><span class="currency"></span><span class="price"></span><span class="home-discount"></span></div></div></div></a></template>
+
+<template id="template-card-rating"><div class="d-flex flex-row align-items-end"><div class="card-rec-ratings"><div class="card-rec-rating-layer top-layer checked" style="width:0%;"></div><div class="card-rec-rating-layer"></div></div><div class="card-rec-ratings-comment"></div></div></template>
+
+<template id="template-hot-keyword"><a href="/"></a></template>
+
+<template id="template-mega-menu-root"><li class="site-menu-root-item"><div class="site-menu-root-item-link"><span></span></div></li></template>
+<template id="template-mega-menu-sub"><li class="site-menu-sub-item"><a href="/"><span></span></a></li></template>
+<template id="template-mega-menu-grand"><li class="site-menu-grand-item"><a href="/"><span></span></a></li></template>
+
+<template id="template-pdp-mall-badge"><a class="product-store-entry-badge" href="#"><img src="" alt="" width="22" height="22" decoding="async" /></a></template>
+
+<template id="template-pdp-installment"><div class="product-info-section product-info-installment-section"><h6 class="section-title">Installment</h6><div class="section-content product-info-installment-body"><span class="product-info-installment-chip">Installment</span><span class="product-info-installment-cal"><svg width="22" height="22" viewBox="0 0 1024 1024" fill="none"><path d="M810.7 170.7H213.3c-47.1 0-85.3 38.2-85.3 85.3v512c0 47.1 38.2 85.3 85.3 85.3h597.3c47.1 0 85.3-38.2 85.3-85.3V256c0-47.1-38.2-85.3-85.3-85.3zm42.6 597.3c0 23.6-19 42.7-42.6 42.7H213.3c-23.6 0-42.7-19-42.7-42.7V341.3h682.7V768zM298.7 85.3h42.7v85.3H298.7V85.3zm384 0h42.7v85.3h-42.7V85.3z" fill="#9E9E9E"/></svg></span><span class="product-info-installment-desc"></span></div></div></template>
+
+<template id="template-pdp-price"><div class="product-product-price"><span class="notranslate product-price product-price-type-normal product-price-color-orange product-price-size-xl"></span><div class="origin-block"><span class="notranslate product-price product-price-type-deleted product-price-color-lightgray product-price-size-xs"></span><span class="product-product-price-discount"></span></div></div></template>
+
+<template id="template-pdp-price-banner"><img class="product-info-price-topbanner" src="" alt="promotion" /></template>
+
+<template id="template-pdp-rating"><div class="product-review-summary-stars product-stars-size-s"></div><a class="product-link product-link-size-s product-link-theme-blue product-review-summary-link"></a><div class="product-review-summary-divider"></div><a class="product-link product-link-size-s product-link-theme-blue product-review-summary-link"></a></template>
+
+<template id="template-pdp-brand"><span class="product-product-brand-name">Brand: </span><a class="product-link product-link-size-s product-link-theme-blue product-product-brand-brand-link" target="_self" href="/"></a><div class="product-product-brand-divider"></div><a class="product-link product-link-size-s product-link-theme-blue product-product-brand-suggestion-link" target="_self" href="/" style="max-width: calc(100% - 97px);"></a><div class="product-product-brand-freeship">Free Shipping</div></template>
+
+<template id="template-pdp-breadcrumb-item"><li class="breadcrumb-item"><span class="breadcrumb-item-text"><span class="breadcrumb-item-anchor"></span><div class="breadcrumb-right-arrow"></div></span></li></template>
+
+<template id="template-pdp-breadcrumb-last"><li class="breadcrumb-item"><span class="breadcrumb-item-text"><span class="breadcrumb-item-anchor breadcrumb-item-anchor-last"></span></span></li></template>
+
+<template id="template-pdp-color-sku-section"><div class="product-info-section sku-prop-selection"><h6 class="section-title"></h6><div class="section-content"><div class="sku-prop-content-header"><span class="sku-name"></span></div><div class="sku-prop-content sku-prop-content-color"></div></div></div><span class="product-center-target"></span></template>
+
+<template id="template-pdp-check-svg"><svg class="app-icon-glyph app-icon svg-font" viewBox="0 0 1024 1024"><use href="#appicon_checkOrange"></use></svg></template>
+
+<template id="template-pdp-color-sku"><span class="" title=""><div class="product-common-image sku-variable-img"><div class="lazyload-wrapper"><img class="image" alt="" src="" /></div></div></span></template>
+
+<template id="template-pdp-storage-sku-section"><div class="product-info-section sku-prop-selection"><h6 class="section-title"></h6><div class="section-content"><div class="sku-prop-content-header"><span class="sku-name"></span></div><div class="sku-prop-content sku-prop-content-storage"></div></div></div><span class="product-center-target"></span></template>
+
+<template id="template-pdp-storage-sku"><span class="" title=""><span class="sku-variable-name-text"></span></span></template>
+
+<template id="template-pdp-cart-instock"><button class="add-to-cart-buy-now-btn product-button product-button-type-text product-button-theme-primary product-button-size-xl" type="button"><span class="product-button-text"><span>Buy Now</span></span></button><button class="add-to-cart-buy-now-btn product-button product-button-type-text product-button-theme-orange product-button-size-xl" type="button"><span class="product-button-text"><span>Add to Cart</span></span></button></template>
+
+<template id="template-pdp-cart-outofstock"><div class="product-out-of-stock">Out of stock</div><button class="add-to-cart-buy-now-btn product-button product-button-type-text product-button-theme-wishlist product-button-size-xl" type="button"><span class="product-button-text"><span><i class="wishlist-heart">♡</i> Add to Wishlist</span></span></button></template>
+
+<template id="template-pdp-related-title"><h3 class="product-related-title">You may also like</h3></template>
+
+<template id="template-review-item"><div class="item"><div class="top"><div class="container-star star-container left" style="width: 83.125px; height: 16.625px;"></div><span class="title right"></span></div><div class="middle"><span></span><span></span></div><div class="item-content"><div class="content"></div><div class="review-image" style="display:none"><div class="review-image-list"></div></div><div class="bottom"><span class="left"><span class="left-content"><svg class="app-icon-glyph app-icon svg-font like-icon" viewBox="0 0 1024 1024"><path d="M136.533333 849.066667h140.8v-426.666667H136.533333v426.666667z m785.066667-388.266667c0-38.4-34.133333-72.533333-72.533333-72.533333h-226.133334l34.133334-162.133334V213.333333c0-12.8-4.266667-29.866667-17.066667-38.4l-38.4-38.4-230.4 234.666667c-12.8 12.8-21.333333 34.133333-21.333333 51.2v354.133333c0 38.4 34.133333 72.533333 72.533333 72.533334h320c29.866667 0 55.466667-17.066667 64-42.666667l106.666667-251.733333c4.266667-8.533333 4.266667-17.066667 4.266666-25.6v-68.266667h4.266667z"></path></svg><span class=""></span></span></span><span class="right"><span class="oper-wrap"><span><svg class="app-icon-glyph app-icon svg-font oper-icon" viewBox="0 0 1024 1024"><path d="M512 682.666667c46.933333 0 85.333333 38.4 85.333333 85.333333s-38.4 85.333333-85.333333 85.333333-85.333333-38.4-85.333333-85.333333 38.4-85.333333 85.333333-85.333333z m0-85.333334c-46.933333 0-85.333333-38.4-85.333333-85.333333s38.4-85.333333 85.333333-85.333333 85.333333 38.4 85.333333 85.333333-38.4 85.333333-85.333333 85.333333z m0-256c-46.933333 0-85.333333-38.4-85.333333-85.333333s38.4-85.333333 85.333333-85.333333 85.333333 38.4 85.333333 85.333333-38.4 85.333333-85.333333 85.333333z"></path></svg></span></span></span></div><div class="dialogs"></div></div><div class="seller-reply-wrapper" style="display:none"><div class="item-content item-content-seller-reply"><div class="item-title"><img class="seller-reply-badge" src="https://img.lazcdn.com/g/tps/tfs/TB1dNTKpqQoBKNjSZJnXXaw9VXa-24-24.png_80x80q80.png_.webp"><span></span></div><div class="content"></div><div class="bottom"><span class="left"><span class="left-content"><svg class="app-icon-glyph app-icon svg-font like-icon" viewBox="0 0 1024 1024"><path d="M136.533333 849.066667h140.8v-426.666667H136.533333v426.666667z m785.066667-388.266667c0-38.4-34.133333-72.533333-72.533333-72.533333h-226.133334l34.133334-162.133334V213.333333c0-12.8-4.266667-29.866667-17.066667-38.4l-38.4-38.4-230.4 234.666667c-12.8 12.8-21.333333 34.133333-21.333333 51.2v354.133333c0 38.4 34.133333 72.533333 72.533333 72.533334h320c29.866667 0 55.466667-17.066667 64-42.666667l106.666667-251.733333c4.266667-8.533333 4.266667-17.066667 4.266666-25.6v-68.266667h4.266667z"></path></svg><span>0</span></span></span><span class="right"><span class="oper-wrap"><span><svg class="app-icon-glyph app-icon svg-font oper-icon" viewBox="0 0 1024 1024"><path d="M512 682.666667c46.933333 0 85.333333 38.4 85.333333 85.333333s-38.4 85.333333-85.333333 85.333333-85.333333-38.4-85.333333-85.333333 38.4-85.333333 85.333333-85.333333z m0-85.333334c-46.933333 0-85.333333-38.4-85.333333-85.333333s38.4-85.333333 85.333333-85.333333 85.333333 38.4 85.333333 85.333333-38.4 85.333333-85.333333 85.333333z m0-256c-46.933333 0-85.333333-38.4-85.333333-85.333333s38.4-85.333333 85.333333-85.333333 85.333333 38.4 85.333333 85.333333-38.4 85.333333-85.333333 85.333333z"></path></svg></span></span></span></div><div class="dialogs"></div></div></div></div></template>
+
+<template id="template-review-bottom"><div class="bottom"><span class="left"><span class="left-content"><svg class="app-icon-glyph app-icon svg-font like-icon" viewBox="0 0 1024 1024"><path d="M136.533333 849.066667h140.8v-426.666667H136.533333v426.666667z m785.066667-388.266667c0-38.4-34.133333-72.533333-72.533333-72.533333h-226.133334l34.133334-162.133334V213.333333c0-12.8-4.266667-29.866667-17.066667-38.4l-38.4-38.4-230.4 234.666667c-12.8 12.8-21.333333 34.133333-21.333333 51.2v354.133333c0 38.4 34.133333 72.533333 72.533333 72.533334h320c29.866667 0 55.466667-17.066667 64-42.666667l106.666667-251.733333c4.266667-8.533333 4.266667-17.066667 4.266666-25.6v-68.266667h4.266667z"></path></svg><span class=""></span></span></span><span class="right"><span class="oper-wrap"><span><svg class="app-icon-glyph app-icon svg-font oper-icon" viewBox="0 0 1024 1024"><path d="M512 682.666667c46.933333 0 85.333333 38.4 85.333333 85.333333s-38.4 85.333333-85.333333 85.333333-85.333333-38.4-85.333333-85.333333 38.4-85.333333 85.333333-85.333333z m0-85.333334c-46.933333 0-85.333333-38.4-85.333333-85.333333s38.4-85.333333 85.333333-85.333333 85.333333 38.4 85.333333 85.333333-38.4 85.333333-85.333333 85.333333z m0-256c-46.933333 0-85.333333-38.4-85.333333-85.333333s38.4-85.333333 85.333333-85.333333 85.333333 38.4 85.333333 85.333333-38.4 85.333333-85.333333 85.333333z"></path></svg></span></span></span></div></template>
+
+<template id="template-review-image"><div class="product-common-image review-image-item"><div class="lazyload-wrapper"><div class="image" style=""></div></div></div></template>
+
+<template id="template-star-dist-row"><li><div class="container-star progress-title" style="width: 79.8px; height: 15.96px;"><div class="i-rate"></div></div><span class="progress-wrap"><div class="product-review-progress"><div class="bar bg"></div><div class="bar fg" style="--fill-percent:0;"></div></div></span><span class="percent"></span></li></template>
+
+<template id="template-pagination-prev"><button type="button" class="pager-btn pager-btn-normal pager-btn-medium pager-item prev" data-page=""><i class="ui-icon ui-icon-arrow-left ui-icon-medium ui-icon-first"></i></button></template>
+
+<template id="template-pagination-next"><button type="button" class="pager-btn pager-btn-normal pager-btn-medium pager-item next" data-page=""><i class="ui-icon ui-icon-arrow-right ui-icon-medium ui-icon-last"></i></button></template>
+
+<template id="template-pagination-page"><button type="button" class="pager-btn pager-btn-normal pager-btn-medium pager-item" data-page=""></button></template>
+
+<template id="template-pagination-ellipsis"><span class="pager-ellipsis">...</span></template>
+
+<template id="template-qna-item"><li class="qna-item"><div class="qna-item-group"><svg class="icon-font icon-font-svg svg-font qna-icon qna-icon-q" viewBox="0 0 1024 1024"><path d="M170.666667 85.333333c-46.933333 0-85.333333 38.4-85.333334 85.333334v768l170.666667-170.666667h597.333333c46.933333 0 85.333333-38.4 85.333334-85.333333V170.666667c0-46.933333-38.4-85.333333-85.333334-85.333334H170.666667z m512 320c0 34.133333-4.266667 64-17.066667 89.6-12.8 25.6-25.6 42.666667-46.933333 59.733334l59.733333 46.933333-34.133333 38.4-76.8-59.733333c-8.533333 4.266667-21.333333 4.266667-34.133334 4.266666-29.866667 0-55.466667-8.533333-76.8-21.333333s-38.4-34.133333-51.2-59.733333c-12.8-29.866667-21.333333-59.733333-21.333333-93.866667v-21.333333c0-34.133333 4.266667-64 17.066667-93.866667 12.8-25.6 29.866667-46.933333 51.2-59.733333s51.2-21.333333 81.066666-21.333334 55.466667 8.533333 76.8 21.333334 38.4 34.133333 51.2 59.733333 21.333333 59.733333 21.333334 93.866667v17.066666z m-64-17.066666c0-38.4-8.533333-72.533333-21.333334-93.866667-17.066667-21.333333-38.4-29.866667-64-29.866667s-46.933333 12.8-64 34.133334c-12.8 21.333333-21.333333 51.2-21.333333 89.6v21.333333c0 38.4 8.533333 68.266667 21.333333 89.6s38.4 34.133333 64 34.133333c29.866667 0 51.2-8.533333 64-29.866666 12.8-21.333333 21.333333-51.2 21.333334-93.866667v-21.333333z" fill="currentColor"></path></svg><div class="qna-content"></div><div class="qna-meta"></div></div><div class="qna-item-group"><svg class="icon-font icon-font-svg svg-font qna-icon qna-icon-a" viewBox="0 0 1024 1024"><path d="M853.333333 85.333333H170.666667c-46.933333 0-85.333333 38.4-85.333334 85.333334v768l170.666667-170.666667h597.333333c46.933333 0 85.333333-38.4 85.333334-85.333333V170.666667c0-46.933333-38.4-85.333333-85.333334-85.333334z m-260.266666 439.466667h-140.8l-29.866667 85.333333H358.4l136.533333-362.666666h55.466667l136.533333 362.666666h-64l-29.866666-85.333333zM469.333333 473.6h106.666667l-51.2-149.333333-55.466667 149.333333z" fill="currentColor"></path></svg><div class="qna-content"></div><div class="qna-meta"></div></div></li></template>
+
+<template id="template-qna-empty"><div class="qna-empty"><svg class="app-icon-glyph app-icon svg-font qna-empty-icon"><use xlink:href="#appicon_questionSymbol"></use></svg><div class="qna-empty-text">There are no questions yet.</div></div></template>
+
+<template id="template-qna-login-tips"><div class="qna-login-tips"><span><a class="product-link product-link-size-m product-link-theme-blue"><span>Login</span></a> or <a class="product-link product-link-size-m product-link-theme-blue"><span>Register</span></a> to ask questions</span></div></template>
+
   </body>
 </html>

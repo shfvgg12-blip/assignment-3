@@ -128,7 +128,7 @@ body.product-page {
   width: 100%;
 }
 
-.jfy-item {
+.just-for-you-item {
   background: #fff;
   margin-bottom: 20px;
   margin-right: 10.5px;
@@ -140,26 +140,26 @@ body.product-page {
   color: inherit;
 }
 
-.jfy-item:nth-child(6n) {
+.just-for-you-item:nth-child(6n) {
   margin-right: 0;
 }
 
-.jfy-item:hover {
+.just-for-you-item:hover {
   box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.25);
   cursor: pointer;
   position: relative;
   text-decoration: none;
 }
 
-.jfy-item:hover .card-rec-title,
-.jfy-item:hover .home-price,
-.jfy-item:hover .home-discount,
-.jfy-item:hover .card-rec-ratings-comment {
+.just-for-you-item:hover .card-rec-title,
+.just-for-you-item:hover .home-price,
+.just-for-you-item:hover .home-discount,
+.just-for-you-item:hover .card-rec-ratings-comment {
   text-decoration: none;
 }
 
 .home-price-deleted,
-.jfy-item:hover .home-price-deleted {
+.just-for-you-item:hover .home-price-deleted {
   text-decoration: line-through;
 }
 

@@ -1,7 +1,3 @@
-function thumbnailFor(src) {
-  return src.replace(/_720x720q80/g, '_80x80q80').replace(/_120x120q80/g, '_80x80q80');
-}
-
 function largeFor(src) {
   return src.replace(/_80x80q80/g, '_720x720q80').replace(/_120x120q80/g, '_720x720q80');
 }
@@ -21,8 +17,8 @@ export function initDrift() {
   }
 }
 
-function updateArrowDisabledState(track) {
-  const slides = Array.from(track.querySelectorAll('.gallery-thumbnail'));
+function updateArrowDisabledState(galleryTrack) {
+  const slides = Array.from(galleryTrack.querySelectorAll('.gallery-thumbnail'));
   const activeIndex = slides.findIndex(function (s) {
     return s.classList.contains('gallery-thumbnail-state-active');
   });
@@ -33,7 +29,7 @@ function updateArrowDisabledState(track) {
   if (nextBtn) nextBtn.classList.toggle('disabled', activeIndex >= slides.length - 1);
 }
 
-function createThumbnailClickHandler(mainImg, src, track) {
+function createThumbnailClickHandler(mainImg, src, galleryTrack) {
   return function () {
     const fullSrc = largeFor(src);
     if (mainImg) {
@@ -46,15 +42,15 @@ function createThumbnailClickHandler(mainImg, src, track) {
         }
       }
     }
-    track.querySelectorAll('.gallery-thumbnail').forEach(function (t) {
+    galleryTrack.querySelectorAll('.gallery-thumbnail').forEach(function (t) {
       t.classList.remove('gallery-thumbnail-state-active');
     });
     this.classList.add('gallery-thumbnail-state-active');
-    updateArrowDisabledState(track);
+    updateArrowDisabledState(galleryTrack);
   };
 }
 
-function buildThumbnailElement(src, index, product, mainImg, track) {
+function buildThumbnailElement(src, index, product, mainImg, galleryTrack) {
   const slide = document.createElement('div');
   slide.className =
     'thumb-slider-slide thumb-slider-active gallery-thumbnail' +
@@ -75,12 +71,12 @@ function buildThumbnailElement(src, index, product, mainImg, track) {
 
   wrapper.appendChild(img);
   slide.appendChild(wrapper);
-  slide.addEventListener('click', createThumbnailClickHandler(mainImg, src, track));
+  slide.addEventListener('click', createThumbnailClickHandler(mainImg, src, galleryTrack));
 
   return slide;
 }
 
-function buildVideoThumbnailElement(product, mainImg, track, index) {
+function buildVideoThumbnailElement(product, mainImg, galleryTrack, index) {
   const slide = document.createElement('div');
   slide.className =
     'thumb-slider-slide thumb-slider-active gallery-thumbnail gallery-thumbnail-video';
@@ -113,7 +109,7 @@ function buildVideoThumbnailElement(product, mainImg, track, index) {
       mainImg.src = product.videoUrl;
       mainImg.removeAttribute('data-zoom');
     }
-    track.querySelectorAll('.gallery-thumbnail').forEach(function (t) {
+    galleryTrack.querySelectorAll('.gallery-thumbnail').forEach(function (t) {
       t.classList.remove('gallery-thumbnail-state-active');
     });
     slide.classList.add('gallery-thumbnail-state-active');
@@ -130,21 +126,21 @@ export function updateGallery(product) {
     mainImg.dataset.zoom = largeFor(product.mainImage);
   }
 
-  const track = document.getElementById('gallery-track');
-  if (track) {
-    track.innerHTML = '';
+  const galleryTrack = document.getElementById('gallery-track');
+  if (galleryTrack) {
+    galleryTrack.innerHTML = '';
     let slideIndex = 0;
     if (product.videoUrl) {
-      track.appendChild(buildVideoThumbnailElement(product, mainImg, track, slideIndex++));
+      galleryTrack.appendChild(buildVideoThumbnailElement(product, mainImg, galleryTrack, slideIndex++));
     }
     product.thumbnails.forEach(function (src, i) {
-      track.appendChild(buildThumbnailElement(src, slideIndex++, product, mainImg, track));
+      galleryTrack.appendChild(buildThumbnailElement(src, slideIndex++, product, mainImg, galleryTrack));
     });
 
     const prevBtn = document.querySelector('.thumb-slider-prev');
     const nextBtn = document.querySelector('.next-slick-next');
     if (prevBtn) prevBtn.style.display = 'block';
     if (nextBtn) nextBtn.style.display = 'block';
-    updateArrowDisabledState(track);
+    updateArrowDisabledState(galleryTrack);
   }
 }
