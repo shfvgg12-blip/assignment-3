@@ -1,44 +1,65 @@
-const header = document.querySelector('.head');
-const headTop = document.querySelector('.head-top');
-const gapElement = document.querySelector('.gap-div');
-const scrollContainer = document.getElementById('main-scroll') || window;
+import { getScrollY } from './utils.js';
 
+let header, headTop, gapElement;
+let scrollContainer;
 let isCompact = false;
 let isGapHidden = false;
+let isInitialized = false;
 
-function getScrollY() {
-  return scrollContainer === window ? window.scrollY : scrollContainer.scrollTop;
+function findElements() {
+  header = document.querySelector('.head');
+  headTop = document.querySelector('.head-top');
+  gapElement = document.querySelector('.gap-div');
+  
+  const mainScroll = document.getElementById('main-scroll');
+  scrollContainer = mainScroll || window;
+  
+  return header && headTop;
 }
 
 function updateHeader() {
-  const scrollY = getScrollY();
+  const scrollY = getScrollY(scrollContainer);
 
-  if (scrollY > 0) isCompact = true;
-  else if (scrollY === 0) isCompact = false;
+  const shouldBeCompact = scrollY > 0;
+  const shouldHideGap = scrollY > 0;
 
-  if (scrollY > 0) isGapHidden = true;
-  else if (scrollY === 0) isGapHidden = false;
+  if (isCompact !== shouldBeCompact || isGapHidden !== shouldHideGap) {
+    isCompact = shouldBeCompact;
+    isGapHidden = shouldHideGap;
 
-  if (gapElement) {
-    gapElement.classList.toggle('gap-hidden', isGapHidden);
-  }
-
-  if (headTop) {
-    headTop.classList.toggle('head-top-hidden', isCompact);
-
-    if (isCompact) {
-      headTop.classList.remove('head-top-open');
-      const burger = headTop.querySelector('.head-top-burger');
-      if (burger) burger.setAttribute('aria-expanded', 'false');
+    if (gapElement) {
+      gapElement.classList.toggle('gap-hidden', isGapHidden);
     }
-  }
 
-  if (header) {
-    header.classList.toggle('head-compact', isCompact);
+    if (headTop) {
+      headTop.classList.toggle('head-top-hidden', isCompact);
+    }
+
+    if (header) {
+      header.classList.toggle('head-compact', isCompact);
+    }
   }
 }
 
-if (header || headTop || gapElement) {
-  updateHeader();
-  scrollContainer.addEventListener('scroll', updateHeader, { passive: true });
+function initStickyHeader() {
+  if (findElements()) {
+    if (!isInitialized) {
+      isInitialized = true;
+      updateHeader();
+      
+      const mainScroll = document.getElementById('main-scroll');
+      if (mainScroll) {
+        mainScroll.addEventListener('scroll', updateHeader, { passive: true });
+      }
+      window.addEventListener('scroll', updateHeader, { passive: true });
+    }
+  } else {
+    setTimeout(initStickyHeader, 100);
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initStickyHeader);
+} else {
+  initStickyHeader();
 }

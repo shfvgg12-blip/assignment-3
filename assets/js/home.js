@@ -1,5 +1,5 @@
 import Swiper from 'https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.mjs';
-import { getProductsData } from './utils.js';
+import { getProductsData, getScrollY } from './utils.js';
 import { getSiteData } from './site-data.js';
 import { cloneTemplate, setSrc, setText } from './template-utils.js';
 import { renderHomepageProducts, renderFlashSaleProducts } from './homepage-grid.js';
@@ -23,9 +23,6 @@ function initLiftNav() {
   if (!liftNav) return;
 
   const scrollContainer = document.getElementById('main-scroll') || window;
-  function getScrollY() {
-    return scrollContainer === window ? window.scrollY : scrollContainer.scrollTop;
-  }
   function scrollTo(y) {
     scrollContainer.scrollTo({ top: y, behavior: 'smooth' });
   }
@@ -66,7 +63,7 @@ function initLiftNav() {
     item.box.addEventListener('click', function () {
       const section = document.getElementById(item.id);
       if (!section) return;
-      const sectionTop = section.getBoundingClientRect().top + getScrollY() - headerHeight;
+      const sectionTop = section.getBoundingClientRect().top + getScrollY(scrollContainer) - headerHeight;
       scrollTo(sectionTop);
     });
   });

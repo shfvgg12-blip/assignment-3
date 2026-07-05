@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Online Shopping in Pakistan: Fashion, Electronics & Groceries</title>
+    <title></title>
     <link
       rel="icon"
       href="https://laz-img-cdn.alicdn.com/imgextra/i1/O1CN01V8uEDV1jdZ9U2wL90_!!6000000004571-73-tps-64-64.ico"
@@ -59,7 +59,7 @@
         <section class="flash-sale-section" id="js_flashSale">
           <div class="container-main">
             <div class="section-header">
-              <h2 class="section-title">Flash Sale</h2>
+              <h2 class="section-title" data-json="labels.home.flashSale">Flash Sale</h2>
             </div>
             <div class="card-flash-content bg-white"></div>
           </div>
@@ -68,7 +68,7 @@
         <section class="category-grid-container" id="js_categories">
           <div class="home-card container-main">
             <div class="home-card-header">
-              <h2 class="home-card-title">Categories</h2>
+              <h2 class="home-card-title" data-json="labels.home.categories">Categories</h2>
             </div>
             <div class="category-list d-flex flex-wrap" id="category-list-mount"></div>
           </div>
@@ -77,13 +77,13 @@
         <section class="just-for-you-section" id="js_justForYou">
           <div class="container-main">
             <div class="section-header">
-              <h2 class="section-title">Just For You</h2>
+              <h2 class="section-title" data-json="labels.home.justForYou">Just For You</h2>
             </div>
             <div class="home-card-content">
               <div class="card-rec-wrapper"></div>
             </div>
             <div class="just-for-you-card-load-more">
-              <div class="load-more-button">Load More</div>
+              <div class="load-more-button" data-json="labels.home.loadMore">Load More</div>
             </div>
           </div>
         </section>
@@ -105,19 +105,19 @@
       <div class="lift-nav-box">
         <div class="lift-nav-text">
           <i class="app-icon app-ic-Flashsale" icon-id="hp-flash-sale">&#xe708;</i>
-          <div class="hovered-text">Flash Sale</div>
+          <div class="hovered-text" data-json="labels.liftNavigation.flashSale">Flash Sale</div>
         </div>
       </div>
       <div class="lift-nav-box">
         <div class="lift-nav-text">
           <i class="app-icon app-ic-Categories" icon-id="hp-categories">&#xe6fd;</i>
-          <div class="hovered-text">Categories</div>
+          <div class="hovered-text" data-json="labels.liftNavigation.categories">Categories</div>
         </div>
       </div>
       <div class="lift-nav-box">
         <div class="lift-nav-text">
           <i class="app-icon app-ic-JustforYou active" icon-id="hp-just-for-you">&#xe61a;</i>
-          <div class="hovered-text">Just For You</div>
+          <div class="hovered-text" data-json="labels.liftNavigation.justForYou">Just For You</div>
         </div>
       </div>
     </div>
@@ -135,9 +135,9 @@
 
 <template id="template-sale-banner"><div class="container-main"><a href="/"><img src="" alt="" class="w-100 sale-banner-img" /></a></div></template>
 
-<template id="template-flash-header"><div class="card-flash-header-wrap d-flex align-items-center"><div class="card-flash-header-pad"><div class="fs-status-text">On Sale Now</div></div></div><a class="shop-more-btn" href="/"><span>SHOP ALL PRODUCTS</span></a></template>
+<template id="template-flash-header"><div class="card-flash-header-wrap d-flex align-items-center"><div class="card-flash-header-pad"><div class="fs-status-text" data-json="labels.home.onSaleNow">On Sale Now</div></div></div><a class="shop-more-btn" href="/"><span data-json="labels.home.shopAllProducts">SHOP ALL PRODUCTS</span></a></template>
 
-<template id="template-load-more"><div class="load-more-button">Load More</div></template>
+<template id="template-load-more"><div class="load-more-button" data-json="labels.home.loadMore">Load More</div></template>
 
 <template id="template-product-card"><a class="just-for-you-item text-decoration-none" href=""><div class="common-img just-for-you-item-image img-w100p"><img src="" alt="" onerror="this.style.display='none'" /></div><div class="card-rec-item-desc"><div class="card-rec-title two-line-clamp"></div><div class="home-price d-flex"><div class="home-price-first-line"><span class="currency"></span><span class="price"></span><span class="home-discount"></span></div></div></div></a></template>
 

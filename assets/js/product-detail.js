@@ -57,12 +57,16 @@ export function injectProductPageData(products) {
 }
 
 function init() {
-  getProductsData().then(function (d) {
-    if (!d) return;
-    injectProductPageData(d.products);
-    initReviews(d.products);
-    initQnA(d.products);
-  });
+  getProductsData()
+    .then(function (d) {
+      if (!d) return;
+      injectProductPageData(d.products);
+      initReviews(d.products);
+      initQnA(d.products);
+    })
+    .catch(function (err) {
+      console.error('Error loading product data:', err);
+    });
   initHotKeywords();
   initCategoriesDropdown();
 }

@@ -8,6 +8,11 @@ export function getCurrentProductId() {
   return Number.isNaN(n) ? null : n;
 }
 
+export function getScrollY(scrollContainer = null) {
+  const container = scrollContainer || document.getElementById('main-scroll') || window;
+  return container === window ? window.scrollY : container.scrollTop;
+}
+
 const DATA_URL = 'data/products.json';
 let dataPromise = null;
 export function getProductsData() {

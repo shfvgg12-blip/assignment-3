@@ -2,6 +2,22 @@ import { formatPrice } from '../utils.js';
 import { buildStarsPdpHtml } from '../rating-renderer.js';
 import { createJfyCard } from '../shared-product-card.js';
 import { cloneTemplate, setText, setSrc, clearNode } from '../template-utils.js';
+import { getSiteData } from '../site-data.js';
+
+// Cache for labels
+let labelsCache = null;
+async function getLabel(path) {
+  if (!labelsCache) {
+    const data = await getSiteData();
+    labelsCache = data?.labels || {};
+  }
+  const keys = path.split('.');
+  let value = labelsCache;
+  for (const k of keys) {
+    value = value?.[k];
+  }
+  return value || path;
+}
 
 export function updateTitle(product) {
   document.title = product.title;
@@ -98,7 +114,7 @@ export function updateRating(product) {
   reviewSection.appendChild(fragment);
 }
 
-export function updateBrand(product) {
+export async function updateBrand(product) {
   const brandEl = document.getElementById('product-brand');
   if (!brandEl) return;
 
@@ -121,7 +137,9 @@ export function updateBrand(product) {
   const freeShip = fragment.querySelector('.product-product-brand-freeship');
   if (freeShip) {
     if (product.freeShipping) {
-      freeShip.textContent = 'Free Shipping';
+      const label = await getLabel('product.freeShipping');
+      freeShip.textContent = label;
+      freeShip.style.display = '';
     } else {
       freeShip.style.display = 'none';
     }
