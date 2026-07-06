@@ -92,6 +92,15 @@
   margin-right: 75px;
 }
 
+/* Default: show PNG logo, hide SVG logo on desktop */
+.logo-img-desktop {
+  display: block;
+}
+
+.logo-img-mobile {
+  display: none;
+}
+
 .search-button {
   background: url(https://lzd-img-global.slatic.net/g/tps/imgextra/i4/O1CN01cwHWrW1dwuHpJheqe_!!6000000003801-2-tps-72-72.png)
     center center / 22px no-repeat #ffe1d2;

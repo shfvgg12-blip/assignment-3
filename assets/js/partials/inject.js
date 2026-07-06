@@ -4,6 +4,7 @@ import { getFooterHtml } from './footer.js';
 import { getHeaderTopHtml } from './header.js';
 import { getAuthModalHtml } from './auth-modal.js';
 import { getMessagesButtonHtml } from './messages-button.js';
+import { initAuthModal } from '../auth-modal.js';
 
 // Static hero-sidebar data
 const HERO_SIDEBAR_DATA = {
@@ -150,6 +151,9 @@ async function initPartials() {
       });
     }
   }
+
+  // Initialize auth modal after all DOM elements are injected
+  initAuthModal();
 }
 
 // Data-driven partials (categories, hero sidebar, sale banner, mega menu)

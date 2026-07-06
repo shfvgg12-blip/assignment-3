@@ -10,7 +10,7 @@
   }
 
   .just-for-you-item {
-    width: calc((100% - 52.5px) / 6);
+    /*width: calc((100% - 52.5px) / 6);*/
     margin-right: 10.5px;
   }
 
@@ -519,7 +519,7 @@
   }
 
   .product-page .product-block-product-detail {
-    padding: 0 12px;
+    padding: 12px 12px;
   }
 
   .product-page .product-block-delivery-seller {
@@ -822,10 +822,106 @@
     transform: translateY(-6px) rotate(-45deg);
   }
 
+  /* Prevent burger menu from hiding when navbar compacts on scroll */
+  .head-top.head-top-hidden {
+    display: flex !important;
+    max-height: 25px;
+    opacity: 1;
+  }
+
+  .head-top.head-top-hidden .head-top-links {
+    display: none;
+  }
+
+  .head-top.head-top-hidden .head-top-burger {
+    display: inline-flex;
+  }
+
   .logo-img {
     width: 100px;
     height: 32px;
     margin-right: 12px;
+  }
+
+  /* Responsive logo swap: hide PNG, show SVG on mobile */
+  .logo-img-desktop {
+    display: none;
+  }
+
+  .logo-img-mobile {
+    display: block;
+    width: auto;
+    height: 32px;
+    margin-right: 12px;
+  }
+
+  /* Reposition hamburger button and logo layout */
+  .head-top {
+    position: absolute;
+    left: 12px;
+    top: 28px;
+    width: auto;
+    padding: 0;
+    z-index: 10;
+    height: auto;
+    max-height: none;
+  }
+
+  .head-top-burger {
+    margin: 0;
+  }
+
+  .head-top.head-top-open {
+    position: fixed;
+    left: 0;
+    top: 0;
+    right: 0;
+    width: 100%;
+    padding: 4px 12px;
+    background: #f85606;
+    z-index: 1000;
+  }
+
+  .head-main {
+    padding-left: 44px;
+  }
+
+  .nav-logo {
+    margin-left: 0;
+  }
+
+  /* Make compacted navbar look the same as non-compacted at mobile sizes */
+  .product-page .head.head-compact .head-main,
+  .product-page .head.head-compact .product-header {
+    height: auto !important;
+    padding: 11px 12px 11px 44px !important;
+    /*gap: 8px !important;*/
+    flex-wrap: wrap !important;
+    /*align-items: center !important;*/
+    align-items: end;
+  }
+
+  .product-page .head.head-compact .nav-logo {
+    flex-shrink: 0;
+    width: auto !important;
+    height: auto !important;
+    margin-top: 0 !important;
+    margin-right: 12px !important;
+    margin-left: 0 !important;
+  }
+
+  .product-page .head.head-compact .logo-img,
+  .product-page .head.head-compact .logo-img-mobile {
+    /*width: 100px !important;
+    height: 32px !important;
+    margin-right: 12px !important;*/
+  }
+
+  .product-page .head.head-compact .head-search {
+    flex: 1;
+    min-width: 200px;
+    max-width: 100%;
+    margin-right: 0;
   }
 
   .gap-div {
@@ -835,7 +931,6 @@
   .just-for-you-item,
   .flash-sale-section .just-for-you-item,
   .product-page .product-related .just-for-you-item {
-    /*margin-right: 10px;*/
     margin: 0 7px 7px 0;
   }
 
@@ -966,7 +1061,7 @@
   .modal-container {
     width: calc(100% - 32px);
     max-width: 444px;
-    height: auto;
+    /*height: auto;*/
     max-height: 100vh;
     overflow-y: auto;
     box-sizing: border-box;
