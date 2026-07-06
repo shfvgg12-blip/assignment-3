@@ -438,10 +438,12 @@ body {
 }
 
 .footer-third .footer-inner {
+  display: block;
   overflow: hidden;
 }
 
 .footer-third .footer-left {
+  float: left;
   column-count: 2;
 }
 

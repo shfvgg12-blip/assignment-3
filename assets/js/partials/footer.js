@@ -12,7 +12,7 @@ function buildSectionLinks(links) {
 
 function buildAppStores(stores) {
   return stores.map(store => `
-    <a class="pull-left icon-${store.alt.toLowerCase().includes('apple') ? 'appStore-footer icon-appstore-footer' : store.alt.toLowerCase().includes('android') ? 'android-footer icon-appstore-footer' : 'icon-huawei-footer'}" href="${store.href}">
+    <a class="pull-left ${store.alt.toLowerCase().includes('apple') ? 'icon-appStore-footer icon-appstore-footer' : store.alt.toLowerCase().includes('android') ? 'icon-android-footer icon-appstore-footer' : 'icon-huawei-footer'}" href="${store.href}">
       <img loading="lazy" src="${store.src}" alt="${store.alt}" />
     </a>
   `).join('');
@@ -26,15 +26,29 @@ function buildPaymentMethods(methods) {
   `).join('');
 }
 
-function buildTopCategories(categories, marginClass = 'footer-categoty-margin') {
+function buildTopCategories(categories, marginClass = 'footer-categoty-margin', half = 'all') {
   let html = '';
-  for (const [title, items] of Object.entries(categories)) {
+  const entries = Object.entries(categories);
+  
+  // Find the index of "WOMEN'S FASHION" - that's where the split should be
+  const splitIndex = entries.findIndex(([title]) => title === "WOMEN'S FASHION");
+  
+  let categoriesToRender = entries;
+  if (half === 'first') {
+    // First column: everything before WOMEN'S FASHION
+    categoriesToRender = entries.slice(0, splitIndex);
+  } else if (half === 'second') {
+    // Second column: WOMEN'S FASHION and everything after
+    categoriesToRender = entries.slice(splitIndex);
+  }
+  
+  for (const [title, items] of categoriesToRender) {
     html += `
       <div class="${marginClass}"></div>
       <h4 class="footer-title-small">
         <span class="footer-title-small">${title}</span>
       </h4>
-      ${items.map((item, idx) => `<a class="footer-category-tag" href="/">${item}</a>${idx < items.length - 1 ? ', ' : ''}`).join('')}
+      ${items.map((item, idx) => `<a class="footer-category-tag" href="/">${item}</a>${idx < items.length - 1 ? ' , ' : ''}`).join('')}
     `;
   }
   return html;
@@ -58,6 +72,7 @@ function buildFollowUs(platforms) {
 }
 
 function buildSeoContent(seo) {
+  // Div 1: Title + subtitle
   let html = `
     <div class="footer-about footer-third-new">
       <h1 class="footer-title">${seo.title}</h1>
@@ -65,29 +80,48 @@ function buildSeoContent(seo) {
     </div>
   `;
 
-  seo.sections.forEach(section => {
-    // Section with only content (no title, no points): 5 divs - empty, empty, content, empty, empty
-    if (section.content && !section.title && !section.points) {
-      html += `<div class="footer-about footer-third-new"><h3 class="footer-title"></h3></div>`;
-      html += `<div class="footer-about footer-third-new"><h3 class="footer-title"></h3></div>`;
-      html += `<div class="footer-about footer-third-new"><h3 class="footer-title"></h3>${section.content}</div>`;
-      html += `<div class="footer-about footer-third-new"><h3 class="footer-title"></h3></div>`;
-      html += `<div class="footer-about footer-third-new"><h3 class="footer-title"></h3></div>`;
-    }
-    // Section with title + points: 4 divs - empty, content_with_title, empty, empty
-    else if (section.title && section.points) {
-      html += `<div class="footer-about footer-third-new"><h3 class="footer-title"></h3></div>`;
-      
-      let contentHtml = `<h3 class="footer-title">${section.title}</h3>`;
-      section.points.forEach(point => {
-        contentHtml += `<b>${point.heading}</b><br />${point.text}`;
-      });
-      html += `<div class="footer-about footer-third-new">${contentHtml}</div>`;
-      
-      html += `<div class="footer-about footer-third-new"><h3 class="footer-title"></h3></div>`;
-      html += `<div class="footer-about footer-third-new"><h3 class="footer-title"></h3></div>`;
+  // Div 2: Empty
+  html += `<div class="footer-about footer-third-new"><h3 class="footer-title"></h3></div>`;
+
+  // Div 3: Intro content (no title)
+  html += `<div class="footer-about footer-third-new"><h3 class="footer-title"></h3>${seo.sections[0].content}</div>`;
+
+  // Div 4: Empty
+  html += `<div class="footer-about footer-third-new"><h3 class="footer-title"></h3></div>`;
+
+  // Div 5: Empty
+  html += `<div class="footer-about footer-third-new"><h3 class="footer-title"></h3></div>`;
+
+  // Div 6: "What Makes Us Different" section with title + points
+  const section1 = seo.sections[1];
+  let section1Html = `<h3 class="footer-title">${section1.title}</h3>`;
+  section1.points.forEach((point, idx) => {
+    section1Html += `<b>${point.heading}</b><br />${point.text}`;
+    if (idx < section1.points.length - 1) {
+      section1Html += `<br /><br />`;
     }
   });
+  html += `<div class="footer-about footer-third-new">${section1Html}</div>`;
+
+  // Div 7: Empty
+  html += `<div class="footer-about footer-third-new"><h3 class="footer-title"></h3></div>`;
+
+  // Div 8: Empty
+  html += `<div class="footer-about footer-third-new"><h3 class="footer-title"></h3></div>`;
+
+  // Div 9: Additional points without title
+  const section2 = seo.sections[2];
+  let section2Html = '<h3 class="footer-title"></h3>';
+  section2.points.forEach((point, idx) => {
+    section2Html += `<b>${point.heading}</b><br />${point.text}`;
+    if (idx < section2.points.length - 1) {
+      section2Html += `<br /><br />`;
+    }
+  });
+  html += `<div class="footer-about footer-third-new">${section2Html}</div>`;
+
+  // Div 10: Empty
+  html += `<div class="footer-about footer-third-new"><h3 class="footer-title"></h3></div>`;
 
   return html;
 }
@@ -157,9 +191,9 @@ export async function getFooterHtml(includeThirdSection) {
     </div>
   ` : '';
 
-  // Build top categories - left uses footer-categoty-margin, right uses footer-tag-margin
-  const categoriesLeftHtml = f.topCategories ? buildTopCategories(f.topCategories, 'footer-categoty-margin') : '';
-  const categoriesRightHtml = f.topCategories ? buildTopCategories(f.topCategories, 'footer-tag-margin') : '';
+  // Build top categories - split in half between left and right columns
+  const categoriesLeftHtml = f.topCategories ? buildTopCategories(f.topCategories, 'footer-categoty-margin', 'first') : '';
+  const categoriesRightHtml = f.topCategories ? buildTopCategories(f.topCategories, 'footer-tag-margin', 'second') : '';
 
   // Build countries
   const countriesHtml = f.countries ? buildCountries(f.countries) : '';
@@ -178,7 +212,6 @@ export async function getFooterHtml(includeThirdSection) {
         <h1 class="footer-title">How Daraz Transformed Online Shopping in Pakistan</h1>
         <p>How Daraz Transformed Online Shopping in Pakistan</p>
       </div>
-      <div class="footer-about footer-third-new"><h3 class="footer-title"></h3></div>
       <div class="footer-about footer-third-new"><h3 class="footer-title"></h3></div>
       <div class="footer-about footer-third-new"><h3 class="footer-title"></h3>Daraz first made waves in Pakistan's e-commerce market after its introduction in 2012. We have since grown to become Pakistan's largest platform for online shopping with a network spread across Asia in Pakistan, Bangladesh, Sri Lanka, Myanmar, and Daraz.com.np. Our vision was to provide a safe, efficient online marketplace platform for vendors and customers across the country to come together. We started off exclusively as an online fashion retail platform and over the years expanded to become a complete one-stop solution for all your buying needs. Daraz prides itself on not being just another ecommerce venture in Asia. We work tirelessly to make sure that we provide users with the best online shopping experience and value for their purchases. Whether you shop online through our website or our online shopping mobile App, you can expect easy navigation, customized recommendations, and a smooth online shopping experience guaranteed.</div>
       <div class="footer-about footer-third-new"><h3 class="footer-title"></h3></div>
