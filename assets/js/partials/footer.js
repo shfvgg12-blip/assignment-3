@@ -1,6 +1,83 @@
 import { getSiteData } from '../site-data.js';
 import { htmlToFragment } from '../template-utils.js';
 
+// Static footer data for specific sections
+const FOOTER_APP_DOWNLOAD = {
+  icon: 'https://img.lazcdn.com/us/domino/e07f9602-da7e-4d31-9c4f-df69a2e95325_PK-60-60.png',
+  iconAlt: 'Download App',
+  title: 'Happy Shopping',
+  subtitle: 'Download App',
+  stores: [
+    {
+      src: 'https://img.lazcdn.com/us/domino/2db6633b-c83c-48b7-9f7d-1262ee87cc80_PK-126-42.png',
+      alt: 'Apple App Download',
+      href: '/'
+    },
+    {
+      src: 'https://img.lazcdn.com/us/domino/4812f06f-072d-45be-a930-640edf4caeee_PK-126-42.png',
+      alt: 'Android App Download',
+      href: '/'
+    },
+    {
+      src: 'https://img.lazcdn.com/us/domino/7d216fe8-1bac-4ac9-81d3-072a9fbf32fc_PK-126-42.png',
+      alt: 'Huawei App Download',
+      href: '/'
+    }
+  ]
+};
+
+const FOOTER_PAYMENT_METHODS = [
+  { src: 'https://img.lazcdn.com/us/domino/ee9913f8-8258-4382-b97e-e2047ce93012_PK-139-84.png', alt: 'cod' },
+  { src: 'https://img.lazcdn.com/us/domino/78355368-8518-4b88-9f8e-e5751ee0863a_PK-140-84.png', alt: 'visa' },
+  { src: 'https://img.lazcdn.com/us/domino/5ba8a652-1445-45cb-a2a5-ed6043004243_PK-63-48.png', alt: 'ms' },
+  { src: 'https://img.lazcdn.com/us/domino/dd8e0447-8052-44f3-8ab2-b24c56a2491f_PK-139-84.png', alt: 'easy-pay' },
+  { src: 'https://img.lazcdn.com/us/domino/e5c3cd93-b796-410f-9bfd-fbfdaa055149_PK-144-84.png', alt: 'daraz-wallet' },
+  { src: 'https://img.lazcdn.com/us/domino/56915ba8-b2c0-4caf-b3a1-7e0f3d2d45cf_PK-139-84.png', alt: 'jazz-cash' },
+  { src: 'https://img.lazcdn.com/us/domino/75489476-3c86-44ed-bf81-8b0579d56e1c_PK-139-84.png', alt: 'union-pay-mm' },
+  { src: 'https://img.lazcdn.com/us/domino/6668ff96-bf9a-40bd-8ce4-f7f7c0bee385_PK-144-84.png', alt: 'hbl' },
+  { src: 'https://img.lazcdn.com/us/domino/7237a412-04cc-4571-a200-44f6f847a9da_PK-144-84.png', alt: 'easy-monthly-installments' }
+];
+
+const FOOTER_VERIFIED_BY = {
+  src: 'https://img.drz.lazcdn.com/g/tps/imgextra/i4/O1CN01ZaMORP1I3qlBom0V2_!!6000000000838-2-tps-73-41.png',
+  alt: 'Daraz'
+};
+
+const FOOTER_COUNTRIES = [
+  { code: 'pk', name: 'Pakistan', flag: 'https://img.lazcdn.com/us/domino/1fe7d756-2469-4d8e-82b2-d5eb7cbad875_PK-84-84.png' },
+  { code: 'bd', name: 'Bangladesh', flag: 'https://img.lazcdn.com/us/domino/05a4ef2c-095c-407d-9295-aa45b5412de0_PK-84-84.png' },
+  { code: 'lk', name: 'Sri Lanka', flag: 'https://img.lazcdn.com/us/domino/5536488d-c32a-44eb-8307-ed6651d907da_PK-84-84.png' },
+  { code: 'mm', name: 'Myanmar', flag: 'https://img.lazcdn.com/us/domino/8896f696-b36f-4cb1-8576-2e86eed05046_PK-84-84.png' },
+  { code: 'np', name: 'Nepal', flag: 'https://img.lazcdn.com/us/domino/39f7f111-619f-47cd-993c-a551aaed15fd_PK-86-86.png' }
+];
+
+const FOOTER_FOLLOW_US = [
+  {
+    platform: 'facebook',
+    src: 'https://img.lazcdn.com/g/tps/imgextra/i3/O1CN01Wdetn224xMIRNihao_!!6000000007457-2-tps-34-34.png',
+    alt: 'facebook',
+    href: '/'
+  },
+  {
+    platform: 'x',
+    src: 'https://img.lazcdn.com/us/domino/53d2eeea-55ed-4da7-99d6-31f9814b8e3e_PK-75-76.png',
+    alt: 'X',
+    href: '/'
+  },
+  {
+    platform: 'instagram',
+    src: 'https://img.lazcdn.com/us/domino/f03a43e7-3655-4049-8c12-b1614ac2a2d4_PK-75-76.png',
+    alt: 'instagram',
+    href: '/'
+  },
+  {
+    platform: 'youtube',
+    src: 'https://img.lazcdn.com/us/domino/6bf9555a-40ae-466d-a756-907f70aa3461_PK-76-76.png',
+    alt: 'youtube',
+    href: '/'
+  }
+];
+
 function buildSectionLinks(links) {
   return links.map(link => {
     if (link.href === null) {
@@ -135,7 +212,7 @@ export async function getFooterHtml(includeThirdSection) {
   const f = data.footer;
   const seo = f.seoContent || {};
 
-  // Build sections
+  // Build sections (dynamic - from JSON)
   const sectionsHtml = f.sections ? f.sections.map(section => `
     <div class="footer-width-25">
       <h3 class="footer-title">${section.title}</h3>
@@ -145,61 +222,61 @@ export async function getFooterHtml(includeThirdSection) {
     </div>
   `).join('') : '';
 
-  // Build app download
-  const appDownloadHtml = f.appDownload ? `
+  // Build app download (static - from constant)
+  const appDownloadHtml = `
     <div class="footer-width-50">
       <div class="footer-app-downloads">
         <div class="footer-app-icon pull-left logo icon-logo-app-footer">
-          <img loading="lazy" src="${f.appDownload.icon}" alt="${f.appDownload.iconAlt}" />
+          <img loading="lazy" src="${FOOTER_APP_DOWNLOAD.icon}" alt="${FOOTER_APP_DOWNLOAD.iconAlt}" />
         </div>
         <div class="pull-left site-app-download-text">
-          <div class="title">${f.appDownload.title}</div>
-          <div class="text">${f.appDownload.subtitle}</div>
+          <div class="title">${FOOTER_APP_DOWNLOAD.title}</div>
+          <div class="text">${FOOTER_APP_DOWNLOAD.subtitle}</div>
         </div>
         <div class="pull-left footer-app-stores">
-          ${buildAppStores(f.appDownload.stores)}
+          ${buildAppStores(FOOTER_APP_DOWNLOAD.stores)}
         </div>
       </div>
       <div class="clear"></div>
     </div>
-  ` : '';
+  `;
 
   const paymentTitle = f.paymentMethodsTitle || 'Payment Methods';
   const verifiedTitle = f.verifiedByTitle || 'Verified by';
 
-  // Build payment methods
-  const paymentHtml = f.paymentMethods ? `
+  // Build payment methods (static - from constant)
+  const paymentHtml = `
     <div class="footer-width-32">
       <h3 class="footer-h3">${paymentTitle}</h3>
       <div class="payment-card-list payment-card-list-brand">
-        ${buildPaymentMethods(f.paymentMethods)}
+        ${buildPaymentMethods(FOOTER_PAYMENT_METHODS)}
       </div>
     </div>
-  ` : '';
+  `;
 
-  // Build verified by
-  const verifiedHtml = f.verifiedBy ? `
+  // Build verified by (static - from constant)
+  const verifiedHtml = `
     <div class="footer-width-32">
       <h3 class="footer-h3">${verifiedTitle}</h3>
       <div class="footer-verified">
         <div class="footer-verified-left">
           <div class="footer-verified-item">
-            <img loading="lazy" alt="${f.verifiedBy.alt}" src="${f.verifiedBy.src}" />
+            <img loading="lazy" alt="${FOOTER_VERIFIED_BY.alt}" src="${FOOTER_VERIFIED_BY.src}" />
           </div>
         </div>
       </div>
     </div>
-  ` : '';
+  `;
 
-  // Build top categories - split in half between left and right columns
+  // Build top categories - split in half between left and right columns (dynamic - from JSON)
   const categoriesLeftHtml = f.topCategories ? buildTopCategories(f.topCategories, 'footer-categoty-margin', 'first') : '';
   const categoriesRightHtml = f.topCategories ? buildTopCategories(f.topCategories, 'footer-tag-margin', 'second') : '';
 
-  // Build countries
-  const countriesHtml = f.countries ? buildCountries(f.countries) : '';
+  // Build countries (static - from constant)
+  const countriesHtml = buildCountries(FOOTER_COUNTRIES);
 
-  // Build follow us
-  const followUsHtml = f.followUs ? buildFollowUs(f.followUs) : '';
+  // Build follow us (static - from constant)
+  const followUsHtml = buildFollowUs(FOOTER_FOLLOW_US);
 
   // Build SEO content - use hardcoded HTML if seoContent is boolean true (for pixel-perfect match)
   const seoHtml = includeThirdSection && seo === true 

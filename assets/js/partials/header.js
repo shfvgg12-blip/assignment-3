@@ -1,4 +1,17 @@
-import { getSiteData } from '../site-data.js';
+// Static header data
+const HEADER_DATA = {
+  logo: 'https://lzd-img-global.slatic.net/us/domino/3b870cb043c7f8a9741cbf66329e294e.png',
+  logoAlt: 'Daraz.pk',
+  searchPlaceholder: 'Search in Daraz',
+  navLinks: [
+    { text: 'SAVE MORE ON APP', href: '/' },
+    { text: 'SELL ON DARAZ', href: '/' },
+    { text: 'HELP & SUPPORT', href: '/' },
+    { text: 'LOGIN', href: '/', class: 'auth-trigger' },
+    { text: 'SIGN UP', href: '/', class: 'signup-trigger' },
+    { text: 'زبان تبدیل کریں', href: '/', lang: 'ur', dir: 'rtl' }
+  ]
+};
 
 const cartIconSvg = `<svg width="30" height="30" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
   <path fill-rule="evenodd" clip-rule="evenodd" d="M4.51345 5H1.33325V3H6.15306L7.21972 8.33333H30.5315L27.5012 25H8.51345L4.51345 5ZM7.61972 10.3333L10.1531 23H25.832L28.135 10.3333H7.61972Z" fill="white" />
@@ -6,20 +19,17 @@ const cartIconSvg = `<svg width="30" height="30" viewBox="0 0 32 32" fill="none"
   <path d="M25.3333 29.3333C26.0696 29.3333 26.6666 28.7364 26.6666 28C26.6666 27.2636 26.0696 26.6667 25.3333 26.6667C24.5969 26.6667 23.9999 27.2636 23.9999 28C23.9999 28.7364 24.5969 29.3333 25.3333 29.3333Z" fill="white" />
 </svg>`;
 
-export async function getHeaderTopHtml(product) {
-  const data = await getSiteData();
-  const h = data?.header || {};
-
+export function getHeaderTopHtml(product) {
   const headMainClass = product ? 'head-main product-header' : 'head-main';
   const searchClass = product ? 'position-relative' : 'position-relative overflow-hidden';
   const hotKeywords = product ? '\n          <div class="hot-keywords-container d-flex"></div>' : '';
 
-  const logo = h.logo || 'https://lzd-img-global.slatic.net/us/domino/3b870cb043c7f8a9741cbf66329e294e.png';
-  const logoAlt = h.logoAlt || 'Daraz.pk';
-  const searchPlaceholder = h.searchPlaceholder || 'Search in Daraz';
+  const logo = HEADER_DATA.logo;
+  const logoAlt = HEADER_DATA.logoAlt;
+  const searchPlaceholder = HEADER_DATA.searchPlaceholder;
 
   // Build nav links
-  const navLinks = (h.navLinks || []).map(link => {
+  const navLinks = HEADER_DATA.navLinks.map(link => {
     const attrs = [];
     if (link.class) attrs.push(`class="${link.class}"`);
     if (link.lang) attrs.push(`lang="${link.lang}"`);

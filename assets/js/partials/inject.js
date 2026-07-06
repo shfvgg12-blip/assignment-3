@@ -5,6 +5,84 @@ import { getHeaderTopHtml } from './header.js';
 import { getAuthModalHtml } from './auth-modal.js';
 import { getMessagesButtonHtml } from './messages-button.js';
 
+// Static hero-sidebar data
+const HERO_SIDEBAR_DATA = {
+  logo: 'https://img.lazcdn.com/us/domino/1ee015d6a5c62fd0339c88c657c1c183.jpg_120x120q80.jpg',
+  logoAlt: 'Daraz',
+  title: 'TRY DARAZ APP',
+  starIcon: 'https://img.lazcdn.com/g/tps/imgextra/i4/O1CN01cAMOjU1zqQJZU8EbT_!!6000000006765-2-tps-19-18.png_80x80q80.png',
+  starAlt: 'Star',
+  ratedText: '4.8 Rated',
+  enjoyTips: 'Download the App now',
+  features: [
+    {
+      icon: 'https://img.lazcdn.com/g/tps/imgextra/i2/O1CN01n3PMa828kJZVuCbPp_!!6000000007970-2-tps-72-72.png_150x150q80.png',
+      alt: 'Free Shipping',
+      text: 'Free Shipping'
+    },
+    {
+      icon: 'https://img.lazcdn.com/g/tps/imgextra/i3/O1CN01J03SMW1lebTE7xkaN_!!6000000004844-2-tps-72-72.png_150x150q80.png',
+      alt: 'Vouchers',
+      text: 'Exclusive Vouchers'
+    }
+  ],
+  qrCode: 'https://img.drz.lazcdn.com/g/tps/imgextra/i2/O1CN01jHjmpl1pxcRVgFrYS_!!6000000005427-0-tps-150-150.jpg_360x360q80.jpg',
+  qrAlt: 'QR Code',
+  downloadTips: 'Download the App Now!'
+};
+
+// Generate hero-sidebar HTML from static data
+function getHeroSidebarHtml() {
+  const s = HERO_SIDEBAR_DATA;
+  
+  // Build features HTML
+  const featuresHtml = s.features.map(f => `
+    <div class="icon-item flex flex-row flex-items-center">
+      <div class="common-img badge">
+        <img src="${f.icon}" alt="${f.alt}" />
+      </div>
+      <span class="txt two-line-clamp">${f.text}</span>
+    </div>
+  `).join('');
+
+  return `
+    <div class="pc-download-module">
+      <div class="flex flex-row flex-items-center">
+        <div class="common-img logo">
+          <img src="${s.logo}" alt="${s.logoAlt}" />
+        </div>
+        <span class="title two-line-clamp">${s.title}</span>
+      </div>
+      <div class="module-content">
+        <div class="score flex flex-row flex-items-center">
+          <div class="common-img star">
+            <img src="${s.starIcon}" alt="${s.starAlt}" />
+          </div>
+          <span class="rated-txt">${s.ratedText}</span>
+        </div>
+        <div class="enjoy-tips-wrap flex flex-justify-center">
+          <span class="enjoy-tips two-line-clamp">${s.enjoyTips}</span>
+        </div>
+        <div class="free-voucher-icons">
+          ${featuresHtml}
+        </div>
+      </div>
+      <div class="module-qr">
+        <div class="content flex flex-row flex-items-center">
+          <div class="common-img qr-code-image">
+            <img src="${s.qrCode}" alt="${s.qrAlt}" />
+          </div>
+          <div class="download-btn flex flex-col flex-justify-between">
+            <a href="/" class="btn btn-1"></a>
+            <a href="/" class="btn btn-2"></a>
+          </div>
+        </div>
+        <span class="download-tips two-line-clamp">${s.downloadTips}</span>
+      </div>
+    </div>
+  `;
+}
+
 // Initialize all partials
 async function initPartials() {
   // Set page title and populate data attributes from JSON
@@ -59,7 +137,7 @@ async function initPartials() {
   const headerMount = document.getElementById('header-top-mount');
   if (headerMount) {
     const isProduct = document.body.classList.contains('product-page');
-    const html = await getHeaderTopHtml(isProduct);
+    const html = getHeaderTopHtml(isProduct);
     const fragment = htmlToFragment(html);
     headerMount.appendChild(fragment);
 
@@ -80,7 +158,14 @@ function initDataDrivenPartials() {
   const sidebarMount = document.getElementById('hero-sidebar-mount');
   const bannerMount = document.getElementById('sale-banner-mount');
 
-  if (categoryMount || sidebarMount || bannerMount) {
+  // Hero sidebar - now using static data
+  if (sidebarMount) {
+    const html = getHeroSidebarHtml();
+    const fragment = htmlToFragment(html);
+    sidebarMount.appendChild(fragment);
+  }
+
+  if (categoryMount || bannerMount) {
     getSiteData().then((data) => {
       if (!data) return;
 
@@ -94,38 +179,6 @@ function initDataDrivenPartials() {
           if (nameEl) nameEl.textContent = c.name;
           categoryMount.appendChild(fragment);
         });
-      }
-
-      // Hero sidebar
-      if (sidebarMount && data.heroSidebar) {
-        const s = data.heroSidebar;
-        const fragment = cloneTemplate('template-hero-sidebar');
-        const logo = fragment.querySelector('.common-img.logo img');
-        if (logo) { logo.src = s.logo; logo.alt = s.logoAlt || 'Daraz'; }
-        const title = fragment.querySelector('.title.two-line-clamp');
-        if (title) title.textContent = s.title;
-        const star = fragment.querySelector('.common-img.star img');
-        if (star) star.src = s.starIcon;
-        const rated = fragment.querySelector('.rated-txt');
-        if (rated) rated.textContent = s.ratedText;
-        const enjoy = fragment.querySelector('.enjoy-tips.two-line-clamp');
-        if (enjoy) enjoy.textContent = s.enjoyTips;
-        const featureContainer = fragment.querySelector('.free-voucher-icons');
-        if (featureContainer && Array.isArray(s.features)) {
-          s.features.forEach((f) => {
-            const fFrag = cloneTemplate('template-hero-sidebar-feature');
-            const fImg = fFrag.querySelector('img');
-            if (fImg) { fImg.src = f.icon; fImg.alt = f.alt || ''; }
-            const fText = fFrag.querySelector('.txt.two-line-clamp');
-            if (fText) fText.textContent = f.text;
-            featureContainer.appendChild(fFrag);
-          });
-        }
-        const qrImg = fragment.querySelector('.qr-code-image img');
-        if (qrImg) { qrImg.src = s.qrCode; qrImg.alt = s.qrAlt || 'QR Code'; }
-        const downloadTips = fragment.querySelector('.download-tips.two-line-clamp');
-        if (downloadTips) downloadTips.textContent = s.downloadTips;
-        sidebarMount.appendChild(fragment);
       }
 
       // Sale banner

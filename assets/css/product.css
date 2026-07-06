@@ -1,8 +1,8 @@
 .product-page {
   background-color: #eff0f5;
   --font-primary:
-    Roboto, 'Noto Nastaliq Urdu', 'Noto Sans Arabic', -apple-system, BlinkMacSystemFont,
-    'Helvetica Neue', Helvetica, sans-serif;
+    Roboto, "Noto Nastaliq Urdu", "Noto Sans Arabic", -apple-system,
+    BlinkMacSystemFont, "Helvetica Neue", Helvetica, sans-serif;
 }
 
 .product-main {
@@ -16,11 +16,11 @@
 .product-page {
   font-family:
     Roboto,
-    'Noto Nastaliq Urdu',
-    'Noto Sans Arabic',
+    "Noto Nastaliq Urdu",
+    "Noto Sans Arabic",
     -apple-system,
     BlinkMacSystemFont,
-    'Helvetica Neue',
+    "Helvetica Neue",
     Helvetica,
     sans-serif;
   font-size: 14px;
@@ -87,7 +87,7 @@
 }
 
 .breadcrumb-list .breadcrumb {
-  --bs-breadcrumb-divider: '';
+  --bs-breadcrumb-divider: "";
   white-space: nowrap;
   height: 48px;
   line-height: 13.8px;
@@ -115,7 +115,11 @@
   display: inline-block;
 }
 
-.breadcrumb-list .breadcrumb .breadcrumb-item .breadcrumb-item-text .breadcrumb-item-anchor {
+.breadcrumb-list
+  .breadcrumb
+  .breadcrumb-item
+  .breadcrumb-item-text
+  .breadcrumb-item-anchor {
   vertical-align: middle;
   color: #1a9cb7;
   white-space: nowrap;
@@ -129,7 +133,11 @@
   overflow: hidden;
 }
 
-.breadcrumb-list .breadcrumb .breadcrumb-item .breadcrumb-item-text .breadcrumb-item-anchor-last {
+.breadcrumb-list
+  .breadcrumb
+  .breadcrumb-item
+  .breadcrumb-item-text
+  .breadcrumb-item-anchor-last {
   color: #757575;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -140,7 +148,11 @@
   display: inline-block;
 }
 
-.breadcrumb-list .breadcrumb .breadcrumb-item .breadcrumb-item-text .breadcrumb-right-arrow {
+.breadcrumb-list
+  .breadcrumb
+  .breadcrumb-item
+  .breadcrumb-item-text
+  .breadcrumb-right-arrow {
   vertical-align: middle;
   background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAABGdBTUEAALGPC/xhBQAAAAFzUkdCAK7OHOkAAACKUExURUxpcYGBgYGBgYWFhYCAgICAgICAgIKCgv///4GBgZWVlYyMjIGBgYCAgIKCgoGBgYGBgaqqqoODg7+/v4GBgZKSko6OjoGBgYWFhYGBgYSEhIGBgZmZmYCAgIGBgYGBgYCAgICAgIGBgYCAgICAgIiIiICAgIeHh4GBgYSEhIODg4GBgYGBgYCAgPLijmAAAAAtdFJOUwCS7jCDi/E1AbYMFJrrK9ToAycEugcJtBfYG64Fp+S+vb+god0e4SLcHyPgwPJLUkAAAAB6SURBVDjLY2AYYoCdkwu/AgVdHTG8Crj5dUVE8aqQkNQVl8GrQkpDV1oYrwpVbV1ZQbwq1OV0lTnwqhAS0OXBr4KPV5cRf3AwM+myEghRNl0WihQQsoKQIwl5U0tOVwmfvKYa/qCWUsEfWYSim2CCkddVFKMs0Q5aAABM4wlSQJ87yAAAAABJRU5ErkJggg==);
   background-repeat: no-repeat;
@@ -169,12 +181,19 @@
   visibility: visible;
 }
 
-.site-nav-menu .site-menu-nav-category .site-menu-nav-menu .site-nav-menu-dropdown {
+.site-nav-menu
+  .site-menu-nav-category
+  .site-menu-nav-menu
+  .site-nav-menu-dropdown {
   visibility: inherit;
   padding: 0;
 }
 
-.site-nav-menu .site-menu-nav-category .site-menu-nav-menu .site-nav-menu-dropdown .site-menu-root {
+.site-nav-menu
+  .site-menu-nav-category
+  .site-menu-nav-menu
+  .site-nav-menu-dropdown
+  .site-menu-root {
   overflow: hidden;
 }
 
@@ -197,7 +216,10 @@
   line-height: 40px;
 }
 
-.site-nav-menu .site-menu-nav-container .site-menu-nav-category .site-menu-nav-category-label {
+.site-nav-menu
+  .site-menu-nav-container
+  .site-menu-nav-category
+  .site-menu-nav-category-label {
   cursor: pointer;
   width: 100%;
   height: 100%;
@@ -209,7 +231,10 @@
   border-radius: 0;
 }
 
-.site-nav-menu .site-menu-nav-container .site-menu-nav-category .site-menu-nav-category-text {
+.site-nav-menu
+  .site-menu-nav-container
+  .site-menu-nav-category
+  .site-menu-nav-category-text {
   color: #0f136d;
   letter-spacing: normal;
   opacity: 1;
@@ -219,7 +244,7 @@
     Roboto,
     -apple-system,
     BlinkMacSystemFont,
-    'Helvetica Neue',
+    "Helvetica Neue",
     Helvetica,
     Arial,
     sans-serif;
@@ -228,8 +253,11 @@
   line-height: 40px;
 }
 
-.site-nav-menu .site-menu-nav-container .site-menu-nav-category .site-menu-nav-category-text:after {
-  content: '';
+.site-nav-menu
+  .site-menu-nav-container
+  .site-menu-nav-category
+  .site-menu-nav-category-text:after {
+  content: "";
   display: inline-block;
   width: 16px;
   height: 16px;
@@ -302,7 +330,10 @@
   position: relative;
 }
 
-.site-nav-menu-dropdown .site-menu-root-item > .site-menu-root-item-link > span {
+.site-nav-menu-dropdown
+  .site-menu-root-item
+  > .site-menu-root-item-link
+  > span {
   color: #757575;
   cursor: pointer;
   text-overflow: ellipsis;
@@ -444,8 +475,10 @@
   background: #eceff1;
 }
 
-.site-nav-menu-dropdown .site-menu-sub-item:not(.sub-item-remove-arrow) > a:after {
-  content: '';
+.site-nav-menu-dropdown
+  .site-menu-sub-item:not(.sub-item-remove-arrow)
+  > a:after {
+  content: "";
   position: absolute;
   right: 8px;
   top: 50%;
@@ -459,12 +492,14 @@
   transition: opacity 0.12s ease;
 }
 
-.site-nav-menu-dropdown .site-menu-sub-item:not(.sub-item-remove-arrow):hover > a:after {
+.site-nav-menu-dropdown
+  .site-menu-sub-item:not(.sub-item-remove-arrow):hover
+  > a:after {
   opacity: 1;
 }
 
 .site-nav-menu-dropdown .site-menu-root-item > .site-menu-root-item-link:after {
-  content: '';
+  content: "";
   position: absolute;
   right: 8px;
   top: 50%;
@@ -491,7 +526,10 @@
   visibility: visible;
 }
 
-.site-nav-menu .site-menu-nav-container .site-menu-nav-category.label-hovered .site-menu-nav-menu {
+.site-nav-menu
+  .site-menu-nav-container
+  .site-menu-nav-category.label-hovered
+  .site-menu-nav-menu {
   visibility: visible;
 }
 
@@ -734,7 +772,7 @@
 }
 
 .guide-app-mobile:before {
-  content: '.';
+  content: ".";
   position: absolute;
   top: -3px;
   right: 2px;
@@ -765,7 +803,7 @@
 
 .guide-app-wrap:before {
   z-index: 1;
-  content: '';
+  content: "";
   background-color: #fff;
   width: 8px;
   height: 8px;
@@ -1180,7 +1218,7 @@
     Roboto,
     -apple-system,
     BlinkMacSystemFont,
-    'Helvetica Neue',
+    "Helvetica Neue",
     Helvetica,
     sans-serif;
   font-size: 22px;
@@ -1392,7 +1430,7 @@
 }
 
 .sku-prop-content-header:after {
-  content: '';
+  content: "";
   clear: both;
   display: block;
 }
@@ -1450,7 +1488,7 @@
 
 .sku-prop-content .sku-variable-img-wrap:after,
 .sku-prop-content .sku-variable-img-wrap-selected:after {
-  content: '';
+  content: "";
   vertical-align: middle;
   width: 0;
   height: 100%;
@@ -1819,13 +1857,13 @@
   src: url(//laz-g-cdn.alicdn.com/lzd/assets/0.0.7/dpl-buyeruikit/2.0.1/font_482437_i9tqljab236p3nmi.eot);
   src:
     url(//laz-g-cdn.alicdn.com/lzd/assets/0.0.7/dpl-buyeruikit/2.0.1/font_482437_i9tqljab236p3nmi.eot?#iefix)
-      format('embedded-opentype'),
+      format("embedded-opentype"),
     url(//laz-g-cdn.alicdn.com/lzd/assets/0.0.7/dpl-buyeruikit/2.0.1/font_482437_i9tqljab236p3nmi.woff)
-      format('woff'),
+      format("woff"),
     url(//laz-g-cdn.alicdn.com/lzd/assets/0.0.7/dpl-buyeruikit/2.0.1/font_482437_i9tqljab236p3nmi.ttf)
-      format('truetype'),
+      format("truetype"),
     url(//laz-g-cdn.alicdn.com/lzd/assets/0.0.7/dpl-buyeruikit/2.0.1/font_482437_i9tqljab236p3nmi.svg#articonsvg)
-      format('svg');
+      format("svg");
 }
 
 .ui-icon:before {
@@ -1845,16 +1883,16 @@
 
 @font-face {
   font-family: NextIcon;
-  src: url('//laz-g-cdn.alicdn.com/lzd/assets/0.0.7/dpl-buyeruikit/2.0.1/font_482437_i9tqljab236p3nmi.eot');
+  src: url("//laz-g-cdn.alicdn.com/lzd/assets/0.0.7/dpl-buyeruikit/2.0.1/font_482437_i9tqljab236p3nmi.eot");
   src:
-    url('//laz-g-cdn.alicdn.com/lzd/assets/0.0.7/dpl-buyeruikit/2.0.1/font_482437_i9tqljab236p3nmi.eot?#iefix')
-      format('embedded-opentype'),
-    url('//laz-g-cdn.alicdn.com/lzd/assets/0.0.7/dpl-buyeruikit/2.0.1/font_482437_i9tqljab236p3nmi.woff')
-      format('woff'),
-    url('//laz-g-cdn.alicdn.com/lzd/assets/0.0.7/dpl-buyeruikit/2.0.1/font_482437_i9tqljab236p3nmi.ttf')
-      format('truetype'),
-    url('//laz-g-cdn.alicdn.com/lzd/assets/0.0.7/dpl-buyeruikit/2.0.1/font_482437_i9tqljab236p3nmi.svg#articonsvg')
-      format('svg');
+    url("//laz-g-cdn.alicdn.com/lzd/assets/0.0.7/dpl-buyeruikit/2.0.1/font_482437_i9tqljab236p3nmi.eot?#iefix")
+      format("embedded-opentype"),
+    url("//laz-g-cdn.alicdn.com/lzd/assets/0.0.7/dpl-buyeruikit/2.0.1/font_482437_i9tqljab236p3nmi.woff")
+      format("woff"),
+    url("//laz-g-cdn.alicdn.com/lzd/assets/0.0.7/dpl-buyeruikit/2.0.1/font_482437_i9tqljab236p3nmi.ttf")
+      format("truetype"),
+    url("//laz-g-cdn.alicdn.com/lzd/assets/0.0.7/dpl-buyeruikit/2.0.1/font_482437_i9tqljab236p3nmi.svg#articonsvg")
+      format("svg");
 }
 
 .next-icon {
@@ -1879,11 +1917,11 @@
 }
 
 .next-icon-arrow-left:before {
-  content: '\E682';
+  content: "\E682";
 }
 
 .next-icon-arrow-right:before {
-  content: '\E603';
+  content: "\E603";
 }
 
 .next-slick-arrow,
@@ -1928,35 +1966,35 @@
 }
 
 .ui-icon-arrow-right:before {
-  content: '\e003';
+  content: "\e003";
 }
 
 .ui-icon-arrow-left:before {
-  content: '\e002';
+  content: "\e002";
 }
 
 .ui-icon-add:before {
-  content: '\e06f';
+  content: "\e06f";
 }
 
 .ui-icon-minus:before {
-  content: '\e070';
+  content: "\e070";
 }
 
 .product-page .ui-icon-add:before {
-  content: '+';
+  content: "+";
 }
 
 .product-page .ui-icon-minus:before {
-  content: '-';
+  content: "-";
 }
 
 .product-page .ui-icon-arrow-left:before {
-  content: '\e002';
+  content: "\e002";
 }
 
 .product-page .ui-icon-arrow-right:before {
-  content: '\e003';
+  content: "\e003";
 }
 
 .product-info-common-image {
@@ -1967,7 +2005,7 @@
 }
 
 .product-info-common-image:before {
-  content: '';
+  content: "";
   vertical-align: middle;
   width: 0;
   height: 100%;
