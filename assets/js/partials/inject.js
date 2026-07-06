@@ -142,13 +142,23 @@ async function initPartials() {
     const fragment = htmlToFragment(html);
     headerMount.appendChild(fragment);
 
-    const burger = headerMount.querySelector('.head-top-burger');
+    const burgerTop = headerMount.querySelector('.head-top-burger');
+    const burgerMain = headerMount.querySelector('.head-main-burger');
     const headTop = headerMount.querySelector('.head-top');
-    if (burger && headTop) {
-      burger.addEventListener('click', () => {
-        const open = headTop.classList.toggle('head-top-open');
-        burger.setAttribute('aria-expanded', String(open));
-      });
+    
+    // Handler for both burger buttons
+    const toggleMenu = () => {
+      const open = headTop.classList.toggle('head-top-open');
+      if (burgerTop) burgerTop.setAttribute('aria-expanded', String(open));
+      if (burgerMain) burgerMain.setAttribute('aria-expanded', String(open));
+    };
+    
+    if (burgerTop && headTop) {
+      burgerTop.addEventListener('click', toggleMenu);
+    }
+    
+    if (burgerMain && headTop) {
+      burgerMain.addEventListener('click', toggleMenu);
     }
   }
 

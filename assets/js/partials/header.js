@@ -53,6 +53,11 @@ export function getHeaderTopHtml(product) {
         </div>
       </div>
       <div class="d-flex align-items-end ${headMainClass} m-auto">
+        <button class="head-main-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="head-top-links">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
         <a href="/" class="nav-logo">
           <img src="${logo}" alt="${logoAlt}" class="logo-img logo-img-desktop" />
           ${logoSvgMobile}

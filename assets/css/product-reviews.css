@@ -24,11 +24,11 @@
 }
 
 .ui-icon-arrow-right:before {
-  content: '';
+  content: "";
 }
 
 .ui-icon-arrow-left:before {
-  content: '';
+  content: "";
 }
 
 .pager-btn {
@@ -103,7 +103,7 @@
 
 .pager-btn:after {
   text-align: center;
-  filter: 'progid:DXImageTransform.Microsoft.Alpha(Opacity=0)';
+  filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=0)";
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.5s;
@@ -178,7 +178,7 @@
 
 .pager:after {
   visibility: hidden;
-  content: ' ';
+  content: " ";
   clear: both;
   height: 0;
   font-size: 0;
@@ -270,7 +270,7 @@
 }
 
 .product-common-image:before {
-  content: '';
+  content: "";
   vertical-align: middle;
   width: 0;
   height: 100%;
@@ -530,7 +530,7 @@
 
 .product-info-review .mod-rating .content:after,
 .product-info-review .mod-rating .content:before {
-  content: '';
+  content: "";
   display: table;
 }
 
@@ -544,7 +544,7 @@
 
 .product-info-review .mod-rating .left:after,
 .product-info-review .mod-rating .left:before {
-  content: '';
+  content: "";
   display: table;
 }
 
@@ -638,7 +638,7 @@
 
 .product-info-review .mod-reviews .top:after,
 .product-info-review .mod-reviews .top:before {
-  content: '';
+  content: "";
   display: table;
 }
 
@@ -667,7 +667,7 @@
 
 .product-info-review .mod-reviews .bottom:after,
 .product-info-review .mod-reviews .bottom:before {
-  content: '';
+  content: "";
   display: table;
 }
 
@@ -709,7 +709,7 @@
 }
 
 .seller-reply-wrapper:before {
-  content: ' ';
+  content: " ";
   border-bottom: 16px solid #f8f8f8;
   border-left: 8px solid transparent;
   border-right: 8px solid transparent;
@@ -752,7 +752,10 @@
   margin: 0 4px;
 }
 
-.product-page #pagination-container.review-pagination .pager-item + .pager-item {
+.product-page
+  #pagination-container.review-pagination
+  .pager-item
+  + .pager-item {
   margin-left: 4px;
 }
 
@@ -772,13 +775,17 @@
   transition: all 0.2s ease;
 }
 
-.product-page #pagination-container.review-pagination .pager-item:hover:not([disabled]) {
+.product-page
+  #pagination-container.review-pagination
+  .pager-item:hover:not([disabled]) {
   background-color: #dadada;
   border-color: #dadada;
 }
 
 .product-page #pagination-container.review-pagination .pager-item.current,
-.product-page #pagination-container.review-pagination .pager-item.current:focus {
+.product-page
+  #pagination-container.review-pagination
+  .pager-item.current:focus {
   color: #fff;
   border-color: #1a9cb7;
   background: #1a9cb7;
@@ -801,7 +808,10 @@
 }
 
 .product-page #pagination-container.review-pagination .pager-item.prev .ui-icon,
-.product-page #pagination-container.review-pagination .pager-item.next .ui-icon {
+.product-page
+  #pagination-container.review-pagination
+  .pager-item.next
+  .ui-icon {
   display: none;
 }
 
@@ -817,19 +827,23 @@
   font-size: 18px;
   line-height: 30px;
   text-align: center;
-  content: '';
+  content: "";
 }
 
 .product-page #pagination-container.review-pagination .pager-item.prev::before {
-  content: '‹';
+  content: "‹";
 }
 
 .product-page #pagination-container.review-pagination .pager-item.next::before {
-  content: '›';
+  content: "›";
 }
 
-.product-page #pagination-container.review-pagination .pager-item.prev[disabled]::before,
-.product-page #pagination-container.review-pagination .pager-item.next[disabled]::before {
+.product-page
+  #pagination-container.review-pagination
+  .pager-item.prev[disabled]::before,
+.product-page
+  #pagination-container.review-pagination
+  .pager-item.next[disabled]::before {
   color: #d9d9d9;
 }
 
@@ -1023,6 +1037,7 @@
 .product-page .product-info-filter-sort .oper,
 .product-page .product-info-filter-sort .oper .condition {
   font-family: sans-serif;
+  white-space: nowrap;
 }
 
 .product-page .product-info-filter-sort .condition {
@@ -1210,7 +1225,7 @@ button {
 }
 
 button,
-#component [type='button'] {
+#component [type="button"] {
   appearance: button;
 }
 
@@ -1315,7 +1330,10 @@ button,
   display: block;
 }
 
-.product-page .product-block-qna .mod-title .product-info-section-title.outer-title {
+.product-page
+  .product-block-qna
+  .mod-title
+  .product-info-section-title.outer-title {
   font-size: 16px;
   font-weight: 500;
   color: #212121;
