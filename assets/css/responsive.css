@@ -882,16 +882,17 @@
   }
 
   .just-for-you-item,
-  .flash-sale-section .just-for-you-item,
-  .product-page .product-related .just-for-you-item {
+  .flash-sale-section .just-for-you-item {
     margin: 0 7px 7px 0;
   }
 
-  .just-for-you-item:nth-child(3n) {
+  .just-for-you-item:nth-child(3n),
+  .flash-sale-section .just-for-you-item:nth-child(3n) {
     margin-right: 10px;
   }
 
-  .just-for-you-item:nth-child(2n) {
+  .just-for-you-item:nth-child(2n),
+  .flash-sale-section .just-for-you-item:nth-child(2n) {
     margin-right: 0;
   }
 
@@ -901,6 +902,8 @@
 
   .product-page .product-container {
     flex-direction: column;
+    margin: 0 auto;
+    max-width: 100%;
   }
 
   .product-page .product-block-gallery {
@@ -941,6 +944,24 @@
     padding: 12px;
   }
 
+  /* Fix review images overflow - show 3 images per row at mobile */
+  .product-info-review .mod-reviews .review-image-list {
+    flex-wrap: wrap;
+    margin-left: 0;
+  }
+
+  .product-info-review .mod-reviews .review-image-item {
+    width: 80px;
+    height: 80px;
+    margin-right: 10px;
+    margin-bottom: 10px;
+  }
+
+  .product-info-review .mod-reviews .review-image-item .image {
+    width: 80px;
+    height: 80px;
+  }
+
   .product-seller-info-pc {
     display: block;
   }
@@ -965,6 +986,10 @@
   .product-page .product-related,
   .product-page .product-related.mx-auto {
     margin: 16px 0;
+    padding: 20px 20px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
   }
 
   .footer-inner {
@@ -1059,10 +1084,35 @@
     margin-top: 0;
   }
 
-  .product-page .product-related .just-for-you-item,
+  .product-page .product-related .just-for-you-item {
+    width: 100%;
+    margin: 0;
+    display: block;
+    box-sizing: border-box;
+  }
+
+  .product-page .product-related .just-for-you-item:nth-child(2n),
+  .product-page .product-related .just-for-you-item:nth-child(3n) {
+    margin: 0;
+  }
+
+  .product-page .product-related .just-for-you-item-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+
   .flash-sale-section .just-for-you-item,
   .just-for-you-item {
     width: 170px;
+  }
+
+  .product-page .product-related .card-rec-wrapper {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 0;
+    font-size: initial;
   }
 }
 
