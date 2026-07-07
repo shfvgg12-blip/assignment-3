@@ -61,6 +61,7 @@
 .modal-container * {
   font-family: inherit;
   color: inherit;
+  white-space: nowrap;
 }
 
 .modal-container a:hover {
@@ -410,7 +411,7 @@
 }
 
 .signup-terms-checkbox:checked::after {
-  content: '';
+  content: "";
   position: absolute;
   left: 5px;
   top: 2px;
