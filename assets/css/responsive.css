@@ -962,6 +962,26 @@
     height: 80px;
   }
 
+  /* Fix filter-sort bar overflow at mobile */
+  .product-info-filter-sort {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .product-info-filter-sort .title {
+    font-size: 13px;
+  }
+
+  .product-info-filter-sort .oper {
+    padding: 0 8px;
+    font-size: 12px;
+  }
+
+  .product-page .product-info-filter-sort .oper {
+    padding: 0 8px;
+    font-size: 12px;
+  }
+
   .product-seller-info-pc {
     display: block;
   }
@@ -1113,6 +1133,53 @@
     gap: 12px;
     margin: 0;
     font-size: initial;
+  }
+}
+
+@media (max-width: 368px) {
+  /* Hide "Filter:" and "Sort:" text labels on very small screens, show only icons */
+  .product-info-filter-sort .oper > span:not(.condition) {
+    display: none;
+  }
+
+  /* Reduce padding and gaps more aggressively */
+  .product-info-filter-sort {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .product-info-filter-sort .oper {
+    padding: 0 4px;
+    gap: 4px;
+  }
+
+  .product-page .product-info-filter-sort .oper {
+    padding: 0 4px;
+    gap: 4px;
+  }
+
+  /* Reduce title size and add some padding */
+  .product-info-filter-sort .title {
+    font-size: 12px;
+    padding-right: 6px;
+  }
+
+  /* Make condition text slightly smaller */
+  .product-info-filter-sort .oper .condition {
+    font-size: 11px;
+  }
+
+  .login-whatsapp-btn,
+  .signup-whatsapp-btn {
+    line-height: 15px !important;
+  }
+}
+
+@media (max-width: 375px) {
+  /* Reduce gap between icon and text to prevent wrapping on narrow screens */
+  .login-whatsapp-btn,
+  .signup-whatsapp-btn {
+    gap: 20px;
   }
 }
 

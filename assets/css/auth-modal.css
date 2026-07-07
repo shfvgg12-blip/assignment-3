@@ -61,7 +61,6 @@
 .modal-container * {
   font-family: inherit;
   color: inherit;
-  white-space: nowrap;
 }
 
 .modal-container a:hover {
