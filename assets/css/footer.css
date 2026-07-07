@@ -379,7 +379,7 @@ body {
 
 .footer-second .footer-h3 {
   color: #183544;
-  margin-bottom: 15px;
+  margin-bottom: 14px;
   font-size: 16px;
   font-weight: 400;
   line-height: 2.2em;
@@ -387,6 +387,7 @@ body {
 
 .footer-second .payment-card-list-brand {
   margin-right: 20px;
+  line-height: 14px;
 }
 
 .footer-second .payment-card-list .site-icon-payment {
@@ -496,13 +497,20 @@ body {
   display: flex;
 }
 
-.footer-fourth .footer-venture-list .footer-country-with-text .footer-country-image {
+.footer-fourth
+  .footer-venture-list
+  .footer-country-with-text
+  .footer-country-image {
   width: 28px;
   height: 28px;
 }
 
-.footer-fourth .footer-venture-list .footer-country-with-text .footer-country-text {
-  font-family: Roboto-Regular, 'Helvetica Neue', Helvetica, Tahoma, Arial, sans-serif;
+.footer-fourth
+  .footer-venture-list
+  .footer-country-with-text
+  .footer-country-text {
+  font-family:
+    Roboto-Regular, "Helvetica Neue", Helvetica, Tahoma, Arial, sans-serif;
   font-weight: 200;
   font-size: 14px;
   line-height: 16.1px;
@@ -571,8 +579,12 @@ body {
   overflow: hidden;
 }
 
-.footer-fourth .footer-venture-list .footer-country-with-text .footer-country-text {
-  font-family: Roboto-Regular, 'Helvetica Neue', Helvetica, Tahoma, Arial, sans-serif;
+.footer-fourth
+  .footer-venture-list
+  .footer-country-with-text
+  .footer-country-text {
+  font-family:
+    Roboto-Regular, "Helvetica Neue", Helvetica, Tahoma, Arial, sans-serif;
   font-weight: 200;
   font-size: 14px;
   line-height: 16.1px;

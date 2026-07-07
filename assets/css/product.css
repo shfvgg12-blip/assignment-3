@@ -250,7 +250,7 @@
     sans-serif;
   font-size: 14px;
   font-weight: 400;
-  line-height: 40px;
+  line-height: 43px;
 }
 
 .site-nav-menu
@@ -260,12 +260,12 @@
   content: "";
   display: inline-block;
   width: 16px;
-  height: 16px;
-  margin-left: 12px;
+  height: 18px;
+  margin-left: 10px;
   margin-top: 0;
   vertical-align: text-bottom;
   background-repeat: no-repeat;
-  background-size: 16px 16px;
+  background-size: 19px 19px;
   opacity: 1;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%230f136d' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   transition: transform 0.18s ease;
