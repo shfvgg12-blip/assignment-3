@@ -32,7 +32,9 @@ function updateHeader() {
     }
 
     if (headTop) {
-      headTop.classList.toggle('head-top-hidden', isCompact);
+      // Check if burger menu is open - don't hide the header top if it is
+      const isMenuOpen = headTop.classList.contains('head-top-open');
+      headTop.classList.toggle('head-top-hidden', isCompact && !isMenuOpen);
     }
 
     if (header) {
