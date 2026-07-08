@@ -1134,6 +1134,10 @@
     margin: 0;
     font-size: initial;
   }
+
+  .category-grid-container .category-item {
+    width: 50%;
+  }
 }
 
 @media (max-width: 368px) {
@@ -1175,7 +1179,7 @@
   }
 }
 
-@media (max-width: 375px) {
+@media (max-width: 416px) {
   /* Reduce gap between icon and text to prevent wrapping on narrow screens */
   .login-whatsapp-btn,
   .signup-whatsapp-btn {
